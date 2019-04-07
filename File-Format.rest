@@ -1,3 +1,11 @@
+.. _format:
+
+.. index::
+   pair: file; format
+
+File Format
+===========
+
 .. highlight:: scheme
 
 This section describes the format used by XaoS for animations, configuration
