@@ -208,18 +208,35 @@ else.
 Set the current fractal formula. `keyword` should be one of the
 following:
 
-value | meaning
--- | --
-'mandel | Standard Mandelbrot set
-'mandel3 | Mandelbrot set, power 3
-'mandel4 | Mandelbrot set, power 4
-'mandel5 | Mandelbrot set, power 5
-'mandel6 | Mandelbrot set, power 6
-'newton | Newton's approximation method
-'barnsley | First Barnsley's formula
-'octo | Fractint's octo
-'phoenix | Phoenix
-'magnet | Magnet
+keyboard shortcut | keyword | description
+-- | -- | --
+`1` | `'mandel` | Mandelbrot
+`2`-`5` | `'mandel3` - `'mandel6` | Higher-powered Mandelbrot sets
+`6` | `'newton` | Newton
+`7` | | Fourth ordered Newton
+`8` | `barnsley` | Barnsley
+`9` | | Barnsley's second fractal
+`0` | | Barnsley's third fractal
+`SHIFT-A` | `'octo` | Octo
+`SHIFT-B` | `'phoenix` | Phoenix
+`SHIFT-C` | `'magnet` | Magnet
+`SHIFT-D` | | Magnet2
+`SHIFT-E` | | Triceratops
+`SHIFT-F` | | Catseye
+`SHIFT-G` | | Mandelbar
+`SHIFT-H` | | Lambda
+`SHIFT-I` | | Manowar
+`SHIFT-J` | | Spider
+`SHIFT-K` | | Sierpinski Gasket
+`SHIFT-L` | | Sierpinski Carpet
+`SHIFT-M` | | Koch Snowflake
+`SHIFT-N` | | Spidron Hornflake
+`SHIFT-O` | | Mandelbrot^9
+`SHIFT-P` | | Beryl
+`SHIFT-Q` | | Golden Seirpenski
+`SHIFT-R` | | Circle 7
+`SHIFT-S` | | Sym Barnsley
+`SHIFT-T` | | User Defined
 
 #### Mandelbrot
 
@@ -407,29 +424,21 @@ value | meaning
 All fractals displayed by XaoS are functions with a complex parameter.
 They can be be displayed in the normal complex plane where the `x`
 coordinate is the real part of the number and the `y` is imaginary;
-but they can also be displayed differently:
+but they can also be displayed differently. The tutorial about planes 
+has some examples.
 
-value | meaning
--- | --
-*mu* | Normal complex plane (default)
-*1/mu* | Inversion--infinity is at 0 and 0 is at infinity.
-*1/(mu+0.25)* | Similar to inversion, but moves the center outside the Mandelbrot set, so it looks parabolic.
-*lambda plane*, *1/lambda*, *1/lambda-1* | Lambda plane and its inversion, and with a different center.
-*1/(mu-1.40115)* | A very interesting mode for the Mandelbrot set, this makes small things large, for easier browsing of the set's details.
+The numbers listed are used to select a plane from the scripting language.
 
-The *tutorial about planes* has some examples.
+Number | Formula | Description
+-- | -- | --
+0 | *mu* | normal mode.
+1 | *1/mu* | Inversion: infinity goes to 0 and 0 goes to infinity.
+2 | 1/(mu+0.25) | Similar to inversion, but moves the center outside of the Mandelbrot set so    that it looks parabolic.
+3 | lambda | Lambda plane.
+4 | 1/lambda | Inversion of lambda plane.
+5 | 1/lambda-1 | Inversion with moved center.
+6 | 1/(mu-1.40115) | A very interesting mode for the Mandelbrot set. It makes small things big, so you can browse the set's details easily.
 
-In the scripting language, the planes are numbered as follows:
-
-value | meaning
--- | --
-0 | *mu*
-1 | *1/mu*
-2 | *1/(mu+0.25)*
-3 | *lambda*
-4 | *1/lambda*
-5 | *1/(lambda-1)*
-6 | *1/(mu-1.40115)*
 
 **Available as**: command line option, command
 
