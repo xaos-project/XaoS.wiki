@@ -1,9 +1,22 @@
-.. _cocoa:
+.. _drivers:
 
-.. index::
-   pair: driver; Cocoa
-   pair: platform; Mac OS X
+.. index:: Platforms, Drivers
 
+Platform-specific documentation
+===============================
+
+XaoS is portable and works on many different platforms. Since not all platforms
+are exactly the same, there are some differences between the behavior of XaoS
+on different platforms. Here is documentation about each specific port.
+
+.. toctree::
+
+	cocoa
+	win32
+	dX-window
+	dX-fullscreen
+	X11
+	aa
 .. _X11:
 
 .. index::
@@ -35,7 +48,6 @@ Does not work on all visuals
 Palette rotating does not work for 8bpp pseudocolor w/o private palette
 
 X11 driver was written by Jan Hubicka and Thomas Marsh, 1997.
-
 .. index::
    pair: driver; AA-lib
    pair: platform; Unix
@@ -104,6 +116,113 @@ options. You may use them to tune parameters like gamma correction, and so on.
 See xaos -help or the AA-lib documentation for details.
 
 The AA driver was written by Jan Hubicka, 1997.
+.. _win32:
+
+.. index::
+   pair: driver; Win32
+   pair: platform; Windows
+
+Win32 driver
+============
+
+This is a driver for Windows 9x and NT. It is new since version 3.1 and because
+of some oddities of Windows API it may be rather unstable. Please report all
+bugs. In case of problems you could use the DOS version of XaoS instead.
+
+The driver should work in all bit depths, but 16 color mode is not natively
+supported by the XaoS engine. XaoS internally works in 32k colors and the
+result is converted to 16 colors by Windows. Because Windows conversion
+routines are slow and ugly, the result is slow and ugly. Please configure your
+display to another bit depth to "solve" this problem.
+
+Use -size WIDTHxHEIGHT command line option to change the default window size.
+
+This driver also maps to native Windows look and feel. There is a small problem
+with combo boxes in dialogs. They are expected to give you a choice between a
+few strings. The keyboard controls (changing choice by arrow keys) work, but
+mouse selection is broken. If you know how to solve this bug, please let me
+know.
+
+XaoS is a UNIX application and has many command line options. Some features are
+not available from the GUI. Because Windows applications can't have normal
+output, most of the critical messages are displayed in message boxes, but some
+longer messages are omitted. The most significant omission is the help about
+command line options that you can find in doc/cmdopts.txt.
+
+One thing that might be confusing is that animation rendering mode doesn't
+display anything, but only renders images. Start the rendering, and a message
+box will inform you that XaoS is entering the calculation loop. Relax and wait
+for the message box signaling the end of the loop.
+
+Note that XaoS also supports the :ref:`DirectX <dX-window>` API.
+
+Win32 driver was written by Jan Hubicka, Jan Olderdissen and Pavel Tzekov,
+1999.
+.. _dX-window:
+
+.. index::
+   pair: driver; DirectX windowed
+   pair: platform; Windows
+
+DirectX windowed driver
+=======================
+
+This is a driver for Windows 9x and NT. It is new since version 3.1 and because
+of some oddities of Windows API and kludges in DirectX it may be rather
+unstable. Please report all bugs. In case of problems you could use the DOS
+version of XaoS instead.
+
+The DirectX driver is an alternative to the windowed :ref:`win32 driver
+<win32>`. If you have DirectX installed, this driver is used by default. It has
+almost the same behaviour as the :ref:`win32 driver <win32>` so please read its
+documentation for more details. The only difference should be the display
+speed.
+
+The driver supports only hicolor and truecolor modes. There is no support for
+256 and 16 color modes because of palette collision problems. The win32 driver
+will be used in these cases by default, so this should cause no problems.
+
+If you are experiencing problems with this driver, you might want to use the
+:ref:`win32 driver <win32>` by default; to do this, use the -driver win32
+command line option.
+
+DirectX driver was written by Jan Hubicka, Jan Olderdissen and Pavel Tzekov,
+1999.
+.. _dX-fullscreen:
+
+.. index::
+   pair: driver; DirectX fullscreen
+   pair: platform; Windows
+
+DirectX fullscreen driver
+=========================
+
+This is da river for Windows 9x and NT. It is new since version 3.1 and because
+of some oddities of Windows API and kludges in DirectX it may be rather
+unstable. Please report all bugs. In case of problems you could use the DOS
+version of XaoS instead.
+
+This driver allows the Windows port of XaoS to run in full screen mode. The
+driver supports 256, 65536 and 16777216 color modes (24bpp and 32bpp) in all
+resolutions supported by DirectX. You can change graphics mode by pressing the
+= key (or by using the UI/Resize menu). If the selected mode is not supported,
+the driver will restore the previous setting.
+
+Use the -mode WIDTHxHEIGHTxDEPTH (like -mode 640x480x16) command line option to
+change graphics mode.
+
+If you want to start XaoS in DirectX, use the -driver dX-fullscreen option.
+
+See the :ref:`Win32 driver <win32>` documentation for some more Windows
+releated information.
+
+DirectX driver was written by Jan Hubicka, Jan Olderdissen and Pavel Tzekov,
+1999.
+.. _cocoa:
+
+.. index::
+   pair: driver; Cocoa
+   pair: platform; Mac OS X
 
 Mac OS X
 ========
@@ -194,108 +313,3 @@ Catseye fractal does not render properly.
     changing this setting, the fractal renders as expected.
 
 The Mac OS X driver was written by J.B. Langston, 2006-2008.
-
-.. _win32:
-
-.. index::
-   pair: driver; Win32
-   pair: platform; Windows
-
-Win32 driver
-============
-
-This is a driver for Windows 9x and NT. It is new since version 3.1 and because
-of some oddities of Windows API it may be rather unstable. Please report all
-bugs. In case of problems you could use the DOS version of XaoS instead.
-
-The driver should work in all bit depths, but 16 color mode is not natively
-supported by the XaoS engine. XaoS internally works in 32k colors and the
-result is converted to 16 colors by Windows. Because Windows conversion
-routines are slow and ugly, the result is slow and ugly. Please configure your
-display to another bit depth to "solve" this problem.
-
-Use -size WIDTHxHEIGHT command line option to change the default window size.
-
-This driver also maps to native Windows look and feel. There is a small problem
-with combo boxes in dialogs. They are expected to give you a choice between a
-few strings. The keyboard controls (changing choice by arrow keys) work, but
-mouse selection is broken. If you know how to solve this bug, please let me
-know.
-
-XaoS is a UNIX application and has many command line options. Some features are
-not available from the GUI. Because Windows applications can't have normal
-output, most of the critical messages are displayed in message boxes, but some
-longer messages are omitted. The most significant omission is the help about
-command line options that you can find in doc/cmdopts.txt.
-
-One thing that might be confusing is that animation rendering mode doesn't
-display anything, but only renders images. Start the rendering, and a message
-box will inform you that XaoS is entering the calculation loop. Relax and wait
-for the message box signaling the end of the loop.
-
-Note that XaoS also supports the :ref:`DirectX <dX-window>` API.
-
-Win32 driver was written by Jan Hubicka, Jan Olderdissen and Pavel Tzekov,
-1999.
-
-.. _dX-fullscreen:
-
-.. index::
-   pair: driver; DirectX fullscreen
-   pair: platform; Windows
-
-DirectX fullscreen driver
-=========================
-
-This is da river for Windows 9x and NT. It is new since version 3.1 and because
-of some oddities of Windows API and kludges in DirectX it may be rather
-unstable. Please report all bugs. In case of problems you could use the DOS
-version of XaoS instead.
-
-This driver allows the Windows port of XaoS to run in full screen mode. The
-driver supports 256, 65536 and 16777216 color modes (24bpp and 32bpp) in all
-resolutions supported by DirectX. You can change graphics mode by pressing the
-= key (or by using the UI/Resize menu). If the selected mode is not supported,
-the driver will restore the previous setting.
-
-Use the -mode WIDTHxHEIGHTxDEPTH (like -mode 640x480x16) command line option to
-change graphics mode.
-
-If you want to start XaoS in DirectX, use the -driver dX-fullscreen option.
-
-See the :ref:`Win32 driver <win32>` documentation for some more Windows
-releated information.
-
-DirectX driver was written by Jan Hubicka, Jan Olderdissen and Pavel Tzekov,
-1999.
-
-.. _dX-window:
-
-.. index::
-   pair: driver; DirectX windowed
-   pair: platform; Windows
-
-DirectX windowed driver
-=======================
-
-This is a driver for Windows 9x and NT. It is new since version 3.1 and because
-of some oddities of Windows API and kludges in DirectX it may be rather
-unstable. Please report all bugs. In case of problems you could use the DOS
-version of XaoS instead.
-
-The DirectX driver is an alternative to the windowed :ref:`win32 driver
-<win32>`. If you have DirectX installed, this driver is used by default. It has
-almost the same behaviour as the :ref:`win32 driver <win32>` so please read its
-documentation for more details. The only difference should be the display
-speed.
-
-The driver supports only hicolor and truecolor modes. There is no support for
-256 and 16 color modes because of palette collision problems. The win32 driver
-will be used in these cases by default, so this should cause no problems.
-
-If you are experiencing problems with this driver, you might want to use the
-:ref:`win32 driver <win32>` by default; to do this, use the -driver win32
-command line option.
-
-DirectX driver was written by Jan Hubicka, Jan Olderdissen and Pavel Tzekov,
-1999.
