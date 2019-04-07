@@ -75,7 +75,7 @@ Animation root menu.
 ### Load
 
 Load a XaoS position file (`*.xpf`). 
-See the [format description](#format) for more information.
+See the [format description](File-Format) for more information.
 
 **Available as**: menu item, command line option
 
@@ -85,7 +85,7 @@ See the [format description](#format) for more information.
 Save current state to a XaoS position file (`*.xpf`). This file is
 human-readable, and can easily be improved by hand after saving, or used as
 a base for animations.
-See the [format description](#format) for more information.
+See the [format description](File-Format) for more information.
 
 **Available as**: menu item, command line option, command
 
@@ -94,7 +94,7 @@ See the [format description](#format) for more information.
 
 Toggle recording to a XaoS animation file (`*.xaf`). This file is
 human-readable, and can easily be improved by hand after recording.
-See the [format description](#format) for more information.
+See the [format description](File-Format) for more information.
 
 From the scripting language, `(record #t)` enables recording, and
 `(record #f)` disables it.
