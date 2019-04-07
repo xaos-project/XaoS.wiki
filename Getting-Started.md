@@ -25,42 +25,6 @@ On Macs with a single button mouse, use the Mac equivalents to simulate the othe
 If you enable rotation, the first button is used to rotate the image. Also, 
 in fast Julia mode, the first button is used to change the seed.
 
-Many commonly-used functions in XaoS are accessible using keyboard shortcuts. 
-Unlike most programs, these shortcuts do not use any modifier keys such as `ctrl` or `alt`.
-
-Key | Function
--- | --
-`Up` / `Down` | increase/decrease zoom speed
-`Left` / `Right` | increase/decrease iterations
-`q` | quit
-`u` | undo last change
-`f` | in-coloring mode
-`c` | out-coloring mode
-`e` | filter
-`i` | plane
-`d` | default palette
-`p` | random palette
-`+` / `-` | shift color palette
-`y` | color cycling
-`Y` | reverse color cycling
-`Left` / `Right` | change cycling speed (while in color cycling mode)
-`m` | Mandelbrot mode
-`b` | perturbation
-`k` | periodicity checking
-`j` | fast Julia mode
-`o` | rotation
-`a` | autopilot
-`v` | VJ mode
-`r` | recalculate
-`z` | interrupt
-`/` | status
-`l` | mini-status
-`!` | command
-`h` | help
-
-All functions are available from the menu, which may only be displayed
-when you move the mouse to the top of the screen/window. As a reminder, 
-shortcut keys are displayed next to the menu items they trigger.
 
 ## Animated Tutorials
 
