@@ -1,9 +1,9 @@
 To create a video, make an .xaf file first (the easiest way to do this is to
 use the **record** function in the **File** menu). Then you need to render the
-animation. XaoS can output sequences of ordinary PNG images that can later be
+animation.  XaoS can output sequences of ordinary PNG images that can later be
 used by a video encoder.
 
-## Generating image sequences
+## Generating Images
 
 To generate an image sequence, choose **Render Animation** from the **Misc**
 menu. You can also use the following command on the command line:
@@ -36,8 +36,6 @@ lot of extra information, which increases size of video file, but because of
 the codec's lossy compression it is hard to see any difference, so it's not
 worth it.
 
-## Encoding videos
-
 Once you start it, XaoS will generate thousands of frames. They take quite some 
 time to calculate and save, and consume plenty of disk space. 
 
@@ -50,6 +48,8 @@ means of mv or symbolic linking.
 A list of all filenames is saved into the file `[basename].par`, where each line
 is the name of one frame. The names repeat here if necessary, so you can use
 this file to supply filenames to the encoder.
+
+## Encoding Videos
 
 Once XaoS has generated the .png files for each frame of the animation, you can
 use a third-party video encoder to convert the sequence of images into a video
