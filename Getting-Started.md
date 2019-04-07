@@ -136,23 +136,6 @@ number, and y is the imaginary part; but it can also be displayed in a number
 of other planes. You can select the plane to use from the **Fractal** menu, or
 by pressing `i`.
 
-Like the coloring modes, planes have cryptic names. You guessed it, they're
-mathematical formulae. Here mu means coordinates in the normal complex plane.
-If you have coordinates in 1/mu plane, and you need coordinates in the a
-complex plane (to calculate the Mandelbrot set) you simply use the coordinates
-as mu. Lambda is another plane that can be converted to mu using a similar
-formula.
-
-Plane | Description
--- | --
-mu | normal mode.
-1/mu | Inversion: infinity goes to 0 and 0 goes to infinity.
-1/(mu+0.25) | Similar to inversion, but moves the center outside of the Mandelbrot set so    that it looks parabolic.
-lambda | Lambda plane.
-1/lambda | Inversion of lambda plane.
-1/lambda-1 | Inversion with moved center.
-1/(mu-1.40115) | A very interesting mode for the Mandelbrot set. It makes small things big, so you can browse the set's details easily.
-
 ### Palettes
 
 If you think that the default XaoS colors are ugly or you are just bored by
