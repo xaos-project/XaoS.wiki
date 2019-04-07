@@ -241,7 +241,7 @@ keyboard shortcut | keyword | description
 #### Mandelbrot
 
 The Mandelbrot set is the most famous escape time fractal ever. It has the
-simple formula *z=z^2+c*. See the *tutorial chapter*.
+simple formula *z=z^2+c*. See the tutorial chapter.
 
 **Available as**: menu item, command line option
 
@@ -252,7 +252,7 @@ The Mandelbrot^3 fractal is a simple modification of the standard
 *z=z^2+c*. 
 
 Other derivations of the Mandelbrot set (Mandelbrot^4 and so on) use even
-higher powers. See the *tutorial chapter*.
+higher powers. See the tutorial chapter.
 
 **Available as**: menu item, command line option
 
@@ -260,7 +260,7 @@ higher powers. See the *tutorial chapter*.
 
 This is a less well-known fractal that Thomas discovered in Fractint.
 It has an interesting shape when displayed in the alternative 
-- planes. See the *tutorial chapter*.
+- planes. See the tutorial chapter.
 
 **Available as**: command, menu item, command line option
 
@@ -268,7 +268,7 @@ It has an interesting shape when displayed in the alternative
 
 This is Newton's approximation method for finding the roots of a polynomial. It
 uses the polynomial *x^3=1* and counts the number of iterations needed
-to reach the approximate value of the root. See the *tutorial chapter*.
+to reach the approximate value of the root. See the tutorial chapter.
 
 This fractal doesn't have Julia sets, but XaoS is able to generate Julia-like
 sets which are also very interesting (they are sometimes called ``Nova
@@ -279,14 +279,14 @@ formulae'').
 #### Barnsley1
 
 This is a formula by Michael Barnsley. It produces very nice crystalline Julia
-sets. See the *tutorial chapter*.
+sets. See the tutorial chapter.
 
 **Available as**: menu item, command line option
 
 #### Phoenix
 
 This formula produces very nice Julia sets.
-See the *tutorial chapter*.
+See the tutorial chapter.
 
 **Available as**: menu item, command line option
 
@@ -295,7 +295,7 @@ See the *tutorial chapter*.
 This is a formula that comes from theoretical physics.
 It is derived from the study of theoretical lattices in the context of magnetic
 renormalization transformations.
-See the *tutorial chapter*.
+See the tutorial chapter.
 
 **Available as**: menu item, command line option
 
@@ -307,7 +307,7 @@ you could color them in differently to make the fractal look more interesting.
 The only method available to make areas inside the set visible is to display
 the value of the latest orbit as the value of each pixel.
 
-The *tutorial on incoloring* has more information and
+The tutorial on incoloring has more information and
 examples.
 
 XaoS has many different ways to show that value. The cryptic names of the modes
@@ -329,13 +329,13 @@ value | meaning
 3 | *real/imag*
 4 | *abs(abs(c)-abs(r))*
 5 | *cos(mag)*
-6 | *mag*cos(real^2)*
+6 | *mag\*cos(real^2)*
 7 | *sin(real^2-imag^2)*
-8 | *atan(real*imag*creal*cimag)*
+8 | *atan(real\*imag\*creal\*cimag)*
 9 | squares
 10 | Truecolor. To set exact parameters for truecolor coloring use the command.
 
-**Available as**: command line option, command
+**Available as**: menu item, command line option, command
 
 ### Outside coloring mode
 **Syntax**: `(outcoloring integer)`
@@ -346,7 +346,7 @@ value of the latest orbit can be used to determine the color of each pixel, but 
 default is to use the number of iterations needed for the value at that point to become
 recognisably divergent as the color.
 
-The *tutorial on outcoloring* has more information and
+The tutorial on outcoloring has more information and
 examples.
 
 The cryptic names of the modes are mathematical formulae, where **iter**
@@ -375,7 +375,7 @@ value | meaning
 9 | smooth
 10 | True-color outcoloring mode. To set exact parameters for truecolor coloring use [`outtcoloring`](#tcolor).
 
-**Available as**: command line option, command
+**Available as**: menu item, command line option, command
 
 ### Truecolor coloring mode
 **Syntax**: `(intcoloring integer)`
@@ -389,7 +389,7 @@ and often attractive results. On 8bpp displays you need to enable the
 - palette emulator filter first to see anything, amd the quality
 won't be so good, as far fewer colors are available per parameter.
 
-The *tutorial on truecolor coloring modes* has more
+The tutorial on truecolor coloring modes has more
 information and examples.
 
 The cryptic names of the modes are always three mathematical formulae (one for
@@ -406,17 +406,17 @@ integers:
 value | meaning
 -- | --
 0 | black
-1 | *re*im* *sin(re^2)* angle
+1 | *re\*im* *sin(re^2)* angle
 2 | *sin(re)* *sin(im)* *sin(square)*
 3 | hsv
 4 | hsv2
 5 | *cos(re^c)* *cos(im^2)* *cos(square)*
 6 | *abs(re^2)* *abs(im^2)* *abs(square)*
-7 | *re*im* *re*re* *im*im*
-8 | *abs(im*cim)* *abs(re*cre)* *abs(re*cim)*
-9 | *abs(re*im-csqr)* *abs(re^2-csqr)* *abs(im^2-csqr)*
+7 | *re\*im* *re\*re* *i\m*im*
+8 | *abs(im\*cim)* *abs(re\*cre)* *abs(re\*cim)*
+9 | *abs(re\*im-csqr)* *abs(re^2-csqr)* *abs(im^2-csqr)*
 
-**Available as**: command line option, command
+**Available as**: menu item, command line option, command
 
 ### Plane
 **Syntax**: `(plane integer)`
@@ -427,18 +427,17 @@ coordinate is the real part of the number and the `y` is imaginary;
 but they can also be displayed differently. The tutorial about planes 
 has some examples.
 
-The numbers listed are used to select a plane from the scripting language.
+The numbers are used to select a plane from the scripting language.
 
-Number | Formula | Description
+Number | Name | Description
 -- | -- | --
 0 | *mu* | normal mode.
 1 | *1/mu* | Inversion: infinity goes to 0 and 0 goes to infinity.
-2 | 1/(mu+0.25) | Similar to inversion, but moves the center outside of the Mandelbrot set so    that it looks parabolic.
-3 | lambda | Lambda plane.
-4 | 1/lambda | Inversion of lambda plane.
-5 | 1/lambda-1 | Inversion with moved center.
-6 | 1/(mu-1.40115) | A very interesting mode for the Mandelbrot set. It makes small things big, so you can browse the set's details easily.
-
+2 | *1/(mu+0.25)* | Similar to inversion, but moves the center outside of the Mandelbrot set so    that it looks parabolic.
+3 | *lambda* | Lambda plane.
+4 | *1/lambda* | Inversion of lambda plane.
+5 | *1/lambda-1* | Inversion with moved center.
+6 | *1/(mu-1.40115)* | A very interesting mode for the Mandelbrot set. It makes small things big, so you can browse the set's details easily.
 
 **Available as**: command line option, command
 
@@ -833,7 +832,7 @@ Negative values are allowed and rotate anticlockwise.
 Filters are a post-calculation effect applied to the resulting image. They
 can do things like motion blurring, edge detection, emulation of palettes
 or truecolor on displays that can't handle them, and such things. There is
-a *tutorial chapter* about them.
+a tutorial chapter about them.
 
 - [Edge detection](#edge-detection)
 - [Edge detection2](#edge-detection2)
