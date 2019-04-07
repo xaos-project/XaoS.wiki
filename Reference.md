@@ -248,7 +248,7 @@ simple formula *z=z^2+c*. See the tutorial chapter.
 #### Mandelbrot^3--Mandelbrot^6 and Mandelbrot^9
 
 The Mandelbrot^3 fractal is a simple modification of the standard 
-- Mandelbrot set formula, using *z=z^3+c* instead of
+Mandelbrot set formula, using *z=z^3+c* instead of
 *z=z^2+c*. 
 
 Other derivations of the Mandelbrot set (Mandelbrot^4 and so on) use even
@@ -260,7 +260,7 @@ higher powers. See the tutorial chapter.
 
 This is a less well-known fractal that Thomas discovered in Fractint.
 It has an interesting shape when displayed in the alternative 
-- planes. See the tutorial chapter.
+planes. See the tutorial chapter.
 
 **Available as**: command, menu item, command line option
 
@@ -382,11 +382,11 @@ value | meaning
 **Syntax**: `(outtcoloring integer)`
 
 Truecolor coloring modes are similar to [incolor](#incoloring) and 
-- outcolor coloring modes; but instead of using a palette,
+outcolor coloring modes; but instead of using a palette,
 they directly calculate the red, green and blue components of the color.
 This lets you display more parameters at once, and produces interesting
 and often attractive results. On 8bpp displays you need to enable the
-- palette emulator filter first to see anything, amd the quality
+palette emulator filter first to see anything, amd the quality
 won't be so good, as far fewer colors are available per parameter.
 
 The tutorial on truecolor coloring modes has more
@@ -470,7 +470,7 @@ palette-generation algorithms and create one.
 
 Note that changing the palette in truecolor modes forces recalculation of
 the whole screen. To avoid this, you can enable the
-- palette emulation filter first.
+palette emulation filter first.
 
 **Available as**: menu item, command line option, command
 
@@ -585,7 +585,7 @@ position is used. This too is a toggle, so `B` again will disable
 perturbation by setting it to zero.
 
 This function only has an effect for certain formulae (like the
-- Mandelbrot mode.
+Mandelbrot mode.
 
 **Available as**: menu item
 **Syntax**: `(perturbation complex)`
@@ -882,7 +882,7 @@ This filter is a standard edge detection algorithm; solid areas are filled
 in black. Some fractals look very interesting with this filter (and some
 areas of some fractals just look like noise). This version of the filter produces
 relatively tight lines, so is useful at lower resolutions. The filter
-- edge detection makes thinner lines, for the high resolution modes.
+edge detection makes thinner lines, for the high resolution modes.
 
 **Available as**: menu item, command line option
 
@@ -987,7 +987,7 @@ calculation, and in higher resolutions produces a motion-blur-like effect.
 Motion blur mixes the current frame with previous ones to produce a
 motion-blur effect. It might be rather slow in 16bpp truecolor modes. The best
 results can probably be seen in 8bpp modes, so you might want to enable the
-- palette filter first.
+palette filter first.
 
 **Available as**: menu item, command line option
 
@@ -995,7 +995,7 @@ results can probably be seen in 8bpp modes, so you might want to enable the
 
 This is a standard emboss filter, as seen in programs such as the GIMP or
 Photoshop. It produces especially nice results with the smooth
-- outcoloring mode.
+outcoloring mode.
 
 **Available as**: menu item, command line option
 
@@ -1005,7 +1005,7 @@ XaoS can work in either palette or [truecolor](#truecolor) mode. Both modes
 have advantages and disadvantages. Palette mode allows effects such as palette
 rotation, while truecolor mode allows smoother [incoloring](#incoloring)
 and [outcoloring](#outcoloring) modes and the
-- truecolor coloring modes. If your display is truecolor, you
+truecolor coloring modes. If your display is truecolor, you
 can enable this filter to get palette emulation (albeit not as cheaply as in
 a real paletted mode).
 
@@ -1031,7 +1031,7 @@ XaoS can work in either [palette](#palettef) or truecolor mode. Both modes
 have advantages and disadvantages. Palette mode allows effects such as palette
 rotation, while truecolor mode allows smoother [incoloring](#incoloring)
 and [outcoloring](#outcoloring) modes and the
-- truecolor coloring modes. If your display is 8bpp, you can enable
+truecolor coloring modes. If your display is 8bpp, you can enable
 this filter to get truecolor emulation (but, obviously, not with as many colors
 as a real truecolor display).
 
@@ -1071,8 +1071,7 @@ zooming speed, the autopilot, realtime status information, and so on.
 **Syntax**: `(recalculate)`
 
 Recalculate current fractal. This should be used when the fractal on the
-screen is strange because of error propagation caused by
-- solid guessing.
+screen is strange because of error propagation caused by solid guessing.
 
 **Available as**: menu item, command line option, command
 
@@ -1178,7 +1177,6 @@ line drawing and text output functions.
 
 Display the given text on the screen. This function is mainly useful in tutorials.
 Text should be cleared by printing lots of spaces, or using the
-- 
 functions. You might also want to use the [`textposition`](#textposition)
 function to select the part of the screen to display the text on.
 
@@ -1440,7 +1438,7 @@ Clear all displayed lines. Lines can also be cleared using the
 These functions are used to animate fractal state--to zoom, unzoom and morph
 various parameters. They should be used only in animation files.
 Animations are usually performed for a time selected by an immediately following
-- timing function.
+timing function.
 For example:
 
 ```
@@ -1466,8 +1464,8 @@ It expects that the view will be changed only slightly, so recalculation is done
 with `ANIMATE` priority. This means that dynamic resolution is used by
 default.
 
-Viewport is selected by the center and two radiuses (real and imaginary). See
--  for more information.
+Viewport is selected by the center and two radiuses (real and imaginary). See [view](#view)
+for more information.
 
 **Available as**: command
 
@@ -1493,7 +1491,7 @@ For the time selected by the next [`usleep`](#usleep) or other timing function, 
 the current one to that selected by `morphview`.
 
 Viewport is selected by the center and two radiuses (real and imaginary). See
--  for more information.
+[view](#view) for more information.
 
 This function can easily be used for creating zooming/unzooming animations using position files.
 This is an example position file generated by XaoS:
@@ -1549,7 +1547,7 @@ Smoothly move the image center to another position.
 **Syntax**: `(morphangle float)`
 Smoothly rotate the image to another angle. By default rotation causes
 recalculation of the whole screen. To avoid this you need to enable 
-- fast rotate mode. Don't forget to disable it later, since
+fast rotate mode. Don't forget to disable it later, since
 it slows down other animations. 
 A simple ``rotozooming'' animation:
 
@@ -1617,9 +1615,8 @@ performing animation.
 This function's behavior is very similar to [`usleep`](#usleep),
 but the time is calculated from the number of letters currently displayed
 onscreen. If you want to wait just long enough for the user to read the subtitle,
-use this function. The user can alter the replay speed as desired using 
-- . This value can be changed during
-replay with the arrow keys.
+use this function. The user can alter the replay speed as desired using `letterspersec`.
+This value can be changed during replay with the arrow keys.
 
 **Available as**: command
 
