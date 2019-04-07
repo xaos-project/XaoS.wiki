@@ -156,7 +156,7 @@ Intel processors, XaoS uses 80-bit precision.  After a few minutes of zooming in
 fractal will stop zooming and become blocky as the precision of your CPU reaches
 its limit. If you reach this point, there is no way around it except to zoom back out
 and choose a different area. Don't worry, there are still plenty of interesting areas
-to explore since you will already have zoomed in approximately 64 051 194 700 380 384 times.
+to explore since you will already have zoomed in approximately 64,051,194,700,380,384 times.
 Algorithms with unlimited precision exist, but they are too slow for real-time zooming.
 
 ### Zooming Speed
