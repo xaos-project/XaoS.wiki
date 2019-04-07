@@ -25,6 +25,7 @@ On Macs with a single button mouse, use the Mac equivalents to simulate the othe
 If you enable rotation, the first button is used to rotate the image. Also, 
 in fast Julia mode, the first button is used to change the seed.
 
+Many XaoS functions have [keyboard shortcuts](Reference#keyboard-shortcuts) available.
 
 ## Animated Tutorials
 
@@ -55,29 +56,6 @@ Different mathematical formulas yield very different fractals.  XaoS supports ma
 formulae other than the Mandelbrot set. These formulas can be selected from the 
 **Fractal** > **Formula** menus. You may also change formula using number keys `0`-`9`
 or `SHIFT`+*letters*. 
-
-key | formula
--- | --
-1 | Mandelbrot
-2-5 | Higher-powered Mandelbrot sets
-6 | Newton
-7 | Fourth ordered Newton
-8 | Barnsley
-9 | Barnsley's second fractal
-0 | Barnsley's third fractal
-SHIFT-A | Octo
-SHIFT-B | Phoenix
-SHIFT-C | Magnet
-SHIFT-D | Magnet2
-SHIFT-E | Triceratops
-SHIFT-F | Catseye
-SHIFT-G | Mandelbar
-SHIFT-H | Lambda
-SHIFT-I | Manowar
-SHIFT-J | Spider
-SHIFT-K | Sierpinski Gasket
-SHIFT-L | Sierpinski Carpet
-SHIFT-M | Koch Snowflake
 
 ### Mandelbrot/Julia switching
 
