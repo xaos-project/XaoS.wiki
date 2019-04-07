@@ -1,0 +1,444 @@
+.. _plc:
+
+.. index::
+   pair: functions; Replay only
+
+Replay only commands
+====================
+
+Some commands, such as timing primitives or animation functions, are available
+only in animation files.
+
+.. toctree::
+
+   linemenu
+   animf
+   time
+   load
+.. _linemenu:
+.. _line:
+
+.. index::
+   pair: functions; Line drawing
+   pair: command; line
+
+Line drawing functions
+======================
+
+XaoS has support for drawing lines. These functions are available only in
+animations and could be used to show some parts of fractals or draw simple
+diagrams. See the tutorial ":tutor:`Introduction to fractals <intro.xaf>`" for examples of this feature.
+
+Lines can be drawn in **screen** coordinates, where 0,0 is the top left corner
+and 1,1 is bottom right, **scaled** coordinates, which are similar, but scaled
+to keep 0,0--1,1 rectangular, or **Fractal** coordinates, to draw a line at an
+exact position on the screen.
+
+The color of the line should be specified by the :ref:`color <color>` command.
+You might draw an arbitrary number of lines and, later, morph them. Each line
+is identified by a unique numeric key; the current key can be set using
+linekey. Commands for changing lines operate on the line with the current key.
+(Lines drawn in sequence have consecutive numbers.)
+
+For example::
+
+	(color 'red) 
+	(line 'scaled 0.3 0.5 0.7 0.5) 
+	(line 'scaled 0.3 0.5 0.7 0.5)
+	(line 'scaled 0.3 0.5 0.3 0.5) 
+	(line 'scaled 0.7 0.5 0.7 0.5) 
+	(linekey 0)
+	(morphline 'scaled 0.3 0.3 0.7 0.3) 
+	(morphline 'scaled 0.3 0.7 0.7 0.7)
+	(morphline 'scaled 0.3 0.3 0.3 0.7) 
+	(morphline 'scaled 0.7 0.3 0.7 0.7) 
+	(usleep 1000000)
+
+Creates line morphing to rectangle.
+
+.. toctree::
+
+   line
+   morphline
+   morphlastline
+   linekey
+   clearline
+   clearlines
+.. _line:
+
+.. index::
+   pair: command; line
+
+Draw line
+=========
+
+**Syntax**:(line keyword complex complex)
+
+Draw line between two points.
+``keyword`` specifies type of coordinates and should be one of the
+following: ``'fractal``, ``'screen`` or ``'scaled``.
+This function also increases the line key.
+
+*Available as*: command.. _morphline:
+
+.. index::
+   pair: command; morphline
+
+Morph line
+----------
+
+**Syntax**:(morphline keyword complex complex)
+
+Morph current line to given coordinates. keyword specifies type of coordinates
+and should be one of the following: `fractal, `screen or `scaled. The line will
+start moving at the next :ref:`timing command <time>`, and reach the final
+position before the end of it. This function also increases the line key.
+
+**Available as**: command
+.. _morphlastline:
+
+.. index::
+   pair: command; morphlastline
+
+Morph last line
+---------------
+
+**Syntax**:(morphlastline keyword complex complex)
+
+This function has the same functionality as :ref:`morphline <morphline>`, but
+it doesn't increase the line key, and touches the line with the previous key.
+This is useful when you want to move a just-drawn line--you don't need to set
+:ref:`linekey <linekey>` back.
+
+**Available as**: command
+.. _linekey:
+
+.. index::
+   pair: command; linekey
+
+Set line key
+============
+
+**Syntax**:(linekey integer)
+
+Set current line key.
+
+**Available as**: command
+.. _clearline:
+
+.. index::
+   pair: command; clearline
+
+Clear line
+==========
+
+**Syntax**:(clearline)
+
+Clear current line. This function also increases the line key.
+
+**Available as**: command
+.. _clearlines:
+
+.. index::
+   pair: command; clearlines
+
+Clear all lines
+===============
+
+**Syntax**:(clearlines)
+
+Clear all displayed lines. Lines can also be cleared using the clearscreen or
+display commands available from the :ref:`Misc menu <misc>`.
+
+**Available as**: command
+.. _animf:
+
+.. index::
+   pair: functions; animation
+
+Animation functions
+===================
+
+These functions are used to animate fractal state--to zoom, unzoom and morph
+various parameters. They should be used only in animation files. Animations are
+usually performed for a time selected by an immediately following :ref:`timing
+function <time>`. For example::
+
+	(view 0 0 1 1)
+	(morphview 0 0 2 2)
+	(usleep 5000000)
+
+Will do a 5 second long unzooming animation.
+
+.. toctree::
+
+   animateview
+   smoothmorph
+   morphview
+   morphjulia
+   moveview
+   morphangle
+   zoom
+.. _animateview:
+
+.. index::
+   pair: command; animateview
+
+Animate view
+============
+
+**Syntax**:(animateview float float float float)
+
+This function is almost identical to function :ref:`view <uiview>`. It expects
+that the view will be changed only slightly, so recalculation is done with
+ANIMATE priority. This means that dynamic resolution is used by default.
+
+Viewport is selected by the center and two radiuses (real and imaginary). See
+:ref:`view <uiview>` for more information.
+
+**Available as**: command
+.. _smoothmorph:
+
+.. index::
+   pair: command; morphview
+
+Smooth Morphing
+===============
+
+**Syntax**:(morphview keystring starttime endtime) 
+
+This function lets you
+smoothly start and stop morphing. Specify starttime and stoptime as nonzero,
+and morphing will speed up and slow down for that number of usecs.
+
+The keystring is used to select what morphing you want to control. It is one of
+the following:
+
+'view
+
+    control :ref:`morphview <morphview>`
+
+'angle
+
+    control :ref:`morphangle <morphangle>`
+
+'julia
+
+    control :ref:`morphjulia <morphjulia>`
+
+'line
+
+    control :ref:`morphline <morphline>`
+.. _morphview:
+
+.. index::
+   pair: command; morphview
+
+Morph view
+==========
+
+**Syntax**:(morphview float float float float) For the time selected by the
+next :ref:`usleep <usleep>` or other timing function, the viewpoint is smoothly
+morphed from the current one to that selected by morphview.
+
+Viewport is selected by the center and two radiuses (real and imaginary). See
+:ref:`view <uiview>` for more information.
+
+This function can easily be used for creating zooming/unzooming animations
+using position files. This is an example position file generated by XaoS::
+
+	(initstate)
+	(defaultpalette 0)
+	(formula 'mandel)
+	(view -1.64128273713 -5.50393226816E-05 9.69332308848E-08 9.69332308834E-08)
+
+By replacing the view command with morphview and adding usleep you can create a
+zooming animation::
+
+	(initstate)
+	(defaultpalette 0)
+	(formula 'mandel)
+	(morphview -1.64128273713 -5.50393226816E-05 9.69332308848E-08 9.69332308834E-08)
+	(usleep 10000000)
+
+**Available as**: command
+.. _morphjulia:
+
+.. index::
+   pair: command; morphjulia
+
+Morph Julia
+===========
+
+**Syntax**:(morphjulia complex) For the time selected by the next :ref:`usleep
+<usleep>` or other timing function, the Julia seed is smoothly interpolated
+from the current one to that selected by morphjulia. By default this will cause
+recalculation of the whole screen. To avoid this, use :ref:`fast Julia mode
+<fastjulia>`.
+
+A simple animation morphing Julia seed in the X axis:
+
+(initstate) (fastjulia #t) (juliaseed -2 0) (morphjulia 2 0) (usleep 2000000)
+
+**Available as**: command
+.. _moveview:
+
+.. index::
+   pair: command; moveview
+
+Move view
+=========
+
+**Syntax**:(moveview complex) 
+
+Smoothly move the image center to another position.
+
+**Available as**: command
+.. _morphangle:
+
+.. index::
+   pair: command; morphangle
+
+Morph angle
+===========
+
+**Syntax**:(morphangle float) Smoothly rotate the image to another angle. By
+default rotation causes recalculation of the whole screen. To avoid this you
+need to enable :ref:`fast rotate mode <rotate>`. Don't forget to disable it
+later, since it slows down other animations.
+
+A simple "rotozooming" animation::
+
+	(initstate) 
+	(fastrotate #t) 
+	(morphview -1.64128273713 -5.50393226816E-05 9.69332308848E-08 9.69332308834E-08) 
+	(morphangle 300) 
+	(usleep 10000000) 
+	(wait)
+	(fastrotate #f)
+
+**Available as**: command
+.. _zoom:
+.. _unzoom:
+.. _stop:
+
+.. index::
+   pair: functions; Zooming
+   pair: command; zoomcenter
+   pair: command; zoom
+   pair: command; unzoom
+   pair: command; stop
+
+Zooming functions
+=================
+
+The functions for zooming/unzooming were created mainly for recording
+animations. In manually created animation files, it is easier to use
+:ref:`morphview <morphview>`.
+
+**Syntax**:(zoomcenter complex) This function sets the center to zoom in on.
+The center is given as a position in fractal coordinates.
+
+**Available as**: command
+
+**Syntax**:(zoom) Start zooming to the area specified by zoomcenter.
+
+The speed of zooming should be controlled by the function :ref:`speed <speed>`
+or in a more exact way by maxstep and speedup.
+
+**Syntax**:(unzoom)
+
+Start unzooming from the area specified by zoomcenter.
+
+**Available as**: command
+
+**Syntax**:(stop) Stop zooming or unzooming.
+
+**Available as**: command
+.. _time:
+
+.. index::
+   pair: functions; Timing
+
+Timing functions
+================
+
+Timing functions are used to control the animation replay daemon. It can wait
+for a given time, or wait until calculation is complete. The animation
+functions are controlled by such waiting; animations that are running while
+delays start keep running through the delay.
+
+.. toctree::
+
+   usleep
+   textsleep
+   wait
+.. _usleep:
+
+.. index:
+   pair: command; usleep
+
+Usleep
+======
+
+**Syntax**:(usleep integer)
+
+This function waits for a given amount of time (in usec) before processing the
+next command. The screen is recalculated and displayed at the beginning of
+usleep if necessary necessary. The remaining time is spent in waiting or
+performing animation.
+
+**Available as**: command
+.. _textsleep:
+
+.. index::
+   pair: command; textsleep
+
+Wait for text
+=============
+
+**Syntax**:(textsleep)
+
+This function's behavior is very similar to :ref:`usleep <usleep>`, but the
+time is calculated from the number of letters currently displayed onscreen. If
+you want to wait just long enough for the user to read the subtitle, use this
+function. The user can alter the replay speed as desired using
+:ref:`letterspersec <letterspersec>`. This value can be changed during replay
+with the arrow keys.
+
+**Available as**: command
+.. _wait:
+
+.. index:
+   pair: command; wait
+
+Wait for complete image
+=======================
+
+**Syntax**:(wait)
+
+Wait until the image is complete. You should always use this function after
+zooming or unzooming when dynamic resolution is in use. This ensures that the
+image calculation will be complete so the user can see the result before the
+animation continues. It may also be useful in combination with filters like
+:ref:`motion blur <blur>`.
+
+This function deadlocks if used with :ref:`animation functions <animf>`; don't
+do that.
+
+**Available as**: command
+.. _load:
+
+.. index::
+   pair: command; load
+
+Include file
+============
+
+**Syntax**:(load file)
+
+This function lets you include another file in your script. It works similarly
+to #include in C or load in Scheme. The file is searched for in the same
+directory as the current source file.
+
+**Available as**: command
