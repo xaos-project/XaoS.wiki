@@ -28,7 +28,7 @@ in fast Julia mode, the first button is used to change the seed.
 Many commonly-used functions in XaoS are accessible using keyboard shortcuts. 
 Unlike most programs, these shortcuts do not use any modifier keys such as `ctrl` or `alt`.
 
-key | function
+Key | Function
 -- | --
 `Up` / `Down` | increase/decrease zoom speed
 `Left` / `Right` | increase/decrease iterations
