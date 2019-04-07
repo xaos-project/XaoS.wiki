@@ -412,7 +412,7 @@ value | meaning
 4 | hsv2
 5 | *cos(re^c)* *cos(im^2)* *cos(square)*
 6 | *abs(re^2)* *abs(im^2)* *abs(square)*
-7 | *re\*im* *re\*re* *i\m*im*
+7 | *re\*im* *re\*re* *im\*im*
 8 | *abs(im\*cim)* *abs(re\*cre)* *abs(re\*cim)*
 9 | *abs(re\*im-csqr)* *abs(re^2-csqr)* *abs(im^2-csqr)*
 
