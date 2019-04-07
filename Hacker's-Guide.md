@@ -1,74 +1,32 @@
-This is Info file xaosdev.info, produced by Makeinfo version 1.68 from
-the input file xaosdev.texinfo.
+**Note**: Conversion to Markdown formatting is a work in progress.  Please excuse the mess.
 
-INFO-DIR-SECTION Graphics
-START-INFO-DIR-ENTRY
-* XaoS: (xaosdev).               The fast real-time interactive fractal zoomer
-                                  (developers documentation
-END-INFO-DIR-ENTRY
-
-   (C) 1997 Jan Hubicka
-
-   Permission is granted to make and distribute verbatim copies of this
-manual provided the copyright notice and this permission notice are
-preserved on all copies.
-
-
-File: xaosdev.info,  Node: Top,  Prev: (dir),  Up: (dir)
-
-XaoS 3.1
-********
-
-                                An real-time interactive fractal zoomer
-                                                         Hacker's guide
-                                                           May 14, 1998
-
-   This manual contains documentation for those who are interested in
+This manual contains documentation for those who are interested in
 studying and improving XaoS sources or using them in other programs.
 It includes description of algorithm and documentation of those parts
 of XaoS I think they should be useful for someone.
 
-* Menu:
+## Overview of the XaoS design
 
-* design::		Overview of the XaoS design
-* driver::		Driver API description
-* gui-driver::		Writing user interface driver
-* eui::			Writing an external user interface
-* ui-helper::		UI helper library
-* xthreads::		XaoS thread library
-* filters::		Filters
-* algorithm::		Algorithm description
-* timerlib::		The timer library
-* registry::		XaoS function registry
-* index::		Function command and variable index
-
-
-File: xaosdev.info,  Node: design,  Next: driver,  Prev: Top,  Up: Top
-
-Overview of the XaoS design
-***************************
-
-   Whole sources of XaoS are designed into several "libraries" (some of
+Whole sources of XaoS are designed into several "libraries" (some of
 them are not really libraries, but added into other's, but should be
 separated easily).
 
-   Understanding to the main philosophy should help you to navigate in
+Understanding to the main philosophy should help you to navigate in
 the sources.  I also expect that many of the lower level stuff should
 be useful in the other projects, since it is designed to be fairly
 generic.
 
-   So here is an overview from the lowest level stuff to the highest.
+So here is an overview from the lowest level stuff to the highest.
 
-Palette and image library
-=========================
+### Palette and image library
 
-   Sources are in directory `src/filter'. The aim of palette library is
+Sources are in directory `src/filter`. The aim of palette library is
 to provide relatively abstract interface to the various visuals and
 hide differences in the hardware and driver implementation. Fixedcolor,
 pseudocolor, grayscale and truecolor visuals should be handled in the
 almost same way.
 
-   It provides the structure `palette', which contains actual palette.
+It provides the structure `palette`, which contains actual palette.
 You might allocate new colors here (you give RGB value and
 corresponding pixel is returned), interpolate colors where possible,
 cycle colors and so on.  Every palette also consist from the two
@@ -77,152 +35,139 @@ for example to GUI possibility to allocate statically colors for its
 texts and dialogs, while rest of palette is under control of different
 parts of XaoS.
 
-   This library also contain set of functions to allocate different
+This library also contain set of functions to allocate different
 palettes used by other parts. I expected that different parts of XaoS
 should use same palette. Nothing similar happened yet, but functions
 are kept here.
 
-   The image library is built at the top of palette library. It extends
+The image library is built at the top of palette library. It extends
 functionality for handling actual image data. Each image is represented
 by one or two frame-buffers (it is useful for double-buffering). One
 frame-buffer is called current and other old. They should be flipped by
 special function.  Program can draw into both of them.
 
-   Frame-buffers are hold as the set of pointers to the scan-lines.
+Frame-buffers are hold as the set of pointers to the scan-lines.
 This brings better flexibility, because tricks like sub-windows, or
 flipped bitmaps are possible. Also speeds up, since you should avoid
 one multiplication.
 
-   The last significant information image structure hold is of course
+The last significant information image structure hold is of course
 bpp depth.  It is counted in bytes, and should be 0-4. Where 0 is used
 for 1bit bitmaps.
 
-Filter library
-==============
+### Filter library
 
-   Source are available in `src/filter'. This library controls the
+Source are available in `src/filter`. This library controls the
 process of creation of the image. It handles an queue of the filters,
 where each filter should modify the image. There are two special filter
 at the beginning and end of queue. The first filter is usually the
 actual fractal engine which creates image, while the terminal filter is
 usually user interface helper library.
 
-Xthread library
-===============
+### Xthread library
 
-   This library provides interface to various multi-threading libraries
+This library provides interface to various multi-threading libraries
 (currently the BeOS, plan9 and POSIX implementations are available). It
 allows to run various function paraelly and some synchronization
 primitives (semaphores). It is simple, but has all the functionality
 required for the XaoS engine.
 
-Fractal library
-===============
+### Fractal library
 
-   Source are available in `src/engine/', headers in `fractal.h'.  This
+Source are available in `src/engine/`, headers in `fractal.h`.  This
 library contains the actual fractal calculation routines. It operates
 with fractal context, which contains informations like current formula,
 seed for julia, palette etc.
 
-   Functions for calculating the various fractal types and various
+Functions for calculating the various fractal types and various
 coloring modes are available here.
 
-Zooming engine and other filters.
-=================================
+### Zooming engine and other filters.
 
-   Source are available in `src/engine/'.  This is the actual zooming
+Source are available in `src/engine/`.  This is the actual zooming
 engine filter. It is done in fairly independent way at fractal library,
 so it should be possibly used for zooming other stuff.  (it was already
 used for zooming large scale images containing maps of Hungary).
 
-   All other filter has their special file, where is implementation and
+All other filter has their special file, where is implementation and
 structure containing all functions exported from the filter to user
-interface. They are registered in the file `ui_helper'.  One other
+interface. They are registered in the file `ui_helper`.  One other
 terminal filter is implemented--Julia morpher. Other filters adds
 special effects (such as motion blur), or does conversions (such as
 rotation, dithering etc.)
 
-Timer library
-=============
+### Timer library
 
-   This library provides many of very useful timing primitives. Such as
+This library provides many of very useful timing primitives. Such as
 timers, etc. Currently it is used by some other programs too.
 
-xio library
-===========
+### xio library
 
-   This library aims to provide united interface to file-system. Some
+This library aims to provide united interface to file-system. Some
 strange systems (such as MacOS) has file-system API done in much
 different way than in UNIX. They don't have names in string, and uses
 special structures etc.
 
-xshl library
-============
+### xshl library
 
-   Xshl stands for XaoS simple hypertext library. It contains fairly
+Xshl stands for XaoS simple hypertext library. It contains fairly
 universal engine parsing an xshl language. It is similar to HTML with
 some additions and many restrictions. It should render this texts for
 the proportional/non-proportional fonts and various sizes.
 
-help library
-============
+### help library
 
-   it is built at the top of xshl and xio libraries. It should read
+It is built at the top of xshl and xio libraries. It should read
 help files, wick contains an chapters. Parse chapter with given keyword
 etc.
 
-xmenu library
-=============
+### xmenu library
 
-   This is the XaoS function registry. All functions from UI-Helper
+This is the XaoS function registry. All functions from UI-Helper
 library are registered in the registry. From this registry the menus,
 dialogs, command line options and scripting language are built.
 
-Catalog library
-===============
+### Catalog library
 
-   This is library for handling an message catalogs. It should read
+This is library for handling an message catalogs. It should read
 catalog and convert the keyword into actual message.
 
-PNG library
-===========
+### PNG library
 
-   This library provides the function for saving an image from Image
+This library provides the function for saving an image from Image
 library to the file (in PNG format). Other formats should be added as
 well if required.
 
-UI-helper library
-=================
+### UI-helper library
 
-   This library controls all the low-level stuff and provides an high
+This library controls all the low-level stuff and provides an high
 level interface to it. It has functions for playing animations,
 zooming/UN-zooming and such. It heavily uses all the described
 libraries. It don't implement functions for handling menus and such,
 but makes great help for such implementations, because of the function
 registry database.
 
-Ugly interface
-==============
+### Ugly interface
 
-   This is currently the only real user interface for XaoS (there is
+This is currently the only real user interface for XaoS (there is
 also an second, wich is used for rendering animations, but it is not
 user interface, how users expect it). It is built at the top of
 UI-helper library and provides functions for drawing menus, dialogs and
 such.  It has drivers for many platforms, and it should be easily
 ported to the others.
 
-   In the future, it should be quite easily to extended to let drivers
+In the future, it should be quite easily to extended to let drivers
 specify their own menu/dialog handling code, so it should be possible
 to give it an "native" look of given platform.
 
-   It has also an function, where an GUI drawing routines are disabled.
+It has also an function, where an GUI drawing routines are disabled.
 Function registry database is transfered trough pipe to external
 program, wick should build the menus and act as external user
 interface. It then back sends an commands in the scripting language
 representing things, that user done.  So it is an another way, how to
 give native look to ugly interface.
 
-   Ugly interface has also one serious limitation--for the historical
+Ugly interface has also one serious limitation--for the historical
 reasons it is coded to handle just one window (rest of XaoS probably
 can do multiple windows--untested). So in windowed environments it is
 impossible to open multiple menus with fractals. At the other hand,
@@ -231,13 +176,9 @@ They should just start multiple XaoS engines. This will bring extra
 robustness, multitasking and some other advantages, so it is the
 proffered way. Thats why I don't plan to remove this limitation yet.
 
-
-File: xaosdev.info,  Node: driver,  Next: gui-driver,  Prev: design,  Up: Top
+## Driver API description
 
-Driver API description
-**********************
-
-   To port successfully XaoS to some platform you need:
+To port successfully XaoS to some platform you need:
 
    * ANSI C compatible optimizing compiler. Note that optimizing
      compiler is really required, since XaoS is coded to be good target
@@ -248,7 +189,7 @@ Driver API description
      C, Borland C, Microsoft C etc...), has serious problems.  They
      generate incorrect code or crash during compilation. I highly
      recommend to use GNU C compiler. Even some versions of GNU C has
-     problems. Please read `compilers.txt' for more information.
+     problems. Please read `compilers.txt` for more information.
 
    * Fast way to avoid division by zero/overflow and other floating
      point exception. XaoS is carefully coded to not to crash in this
@@ -265,9 +206,9 @@ Driver API description
 
      XaoS don't depend at IEEE arithmetic. Result in such cases should
      me mostly undefined. XaoS usually works well with compiler's
-     switches for inexact math enabled (such as `-ffast-math' in GNU).
+     switches for inexact math enabled (such as `-ffast-math` in GNU).
      But no guarantees. For example at Alphas this is not true--since
-     they usually generates exceptions then.  Also `-mno-ieee-fp' at
+     they usually generates exceptions then.  Also `-mno-ieee-fp` at
      Intel don't work. This is due to gcc bug. Gcc in some cases reverse
      the condition when this switch is enabled. I've made patch to fix this
      problem and hope that it will get to egcs or gcc soon.
@@ -278,17 +219,17 @@ Driver API description
      download AA-lib (http://www.ta.jcu.cz/aa) and read porting chapter
      of AAlib manual. Graphics device must one of:
 
-        * 8bits per pixel with user definable palette `C256', static
-          palette `FIXEDCOLOR', or static grayscale `GRAYSCALE'
+        * 8bits per pixel with user definable palette `C256`, static
+          palette `FIXEDCOLOR`, or static grayscale `GRAYSCALE`
 
         * 16bits per pixel with arbitrary bits per each color
-          `TRUECOLOR'
+          `TRUECOLOR`
 
         * 24bits per pixel with 8 bits per each color, arbitrary order
-          `TRUECOLOR24'
+          `TRUECOLOR24`
 
         * 32bits per pixel with arbitrary order of colors, where each
-          colors fit to exactly one byte `TRUECOLOR'
+          colors fit to exactly one byte `TRUECOLOR`
 
         * 1bits per pixel bitmap with both orders (Least or Most
           significant bit first)
@@ -299,22 +240,24 @@ Driver API description
      never supported internally by XaoS, since I expect they will be
      slower than 8bpp, so XaoS will internally work in 8bpp and then
      image should be converted. Contact me if you want to write such
-     converter. (For bitmap there already exists--see `dither.c'.
+     converter. (For bitmap there already exists--see `dither.c`.
 
-   * Some way to save images. By default XaoS uses `pnglib', which is
+   * Some way to save images. By default XaoS uses `pnglib`, which is
      ported to many platforms, but there is still many others. If your
      system has some standard image format, which is easier to handle
-     than `.png', contact me and I will show you, how to add such
-     support to XaoS (see `png.c').
+     than `.png`, contact me and I will show you, how to add such
+     support to XaoS (see `png.c`).
 
    * Stdio compatible library (this is problem at Mac or BeOS). XaoS
      has the abstract layer at the top of stdio, so it should use other
      input/output libraries too. You might write just another
-     implementation if it's library called `xio'. See `xio.h'.
+     implementation if it's library called `xio`. See `xio.h`.
 
    Ugly interface is designed to make writing of new drivers as easy as
 possible.  You need to write just few functions to fill following table:
-(use file `ui_template' for starting of writing new driver from scrath)
+(use file `ui_template` for starting of writing new driver from scratch)
+
+```
      struct ui_driver {
        char *name;
        int (*init)(void);            /*initializing function. returns 0 if fail*/
@@ -350,11 +293,11 @@ possible.  You need to write just few functions to fill following table:
        int rmask, gmask, bmask;
        struct gui_driver gui_driver;
      };
+```
 
-Functions
-=========
+### Functions
 
-   Ui uses following functions to communicate with driver:
+Ui uses following functions to communicate with driver:
 
  - Function: init
      function that initializes driver and returns 1 if success and 0 if
@@ -375,44 +318,44 @@ Functions
           here returns current positions of mouse
 
     *B
-          returns mask of `BUTTON1',`BUTTON2',`BUTTON3' for mouse
+          returns mask of `BUTTON1`,`BUTTON2`,`BUTTON3` for mouse
           buttons
 
     *K
           returns mask for cursor keys
-         `1'
+         `1`
                left
 
-         `2'
+         `2`
                right
 
-         `4'
+         `4`
                up
 
-         `8'
-               down             function also calls `ui_key' (ASCII
+         `8`
+               down             function also calls `ui_key` (ASCII
      character) and ui_resize if required.      For special keys use
-     `UIKEY_UP', `UIKEY_DOWN', etc. See     `ui.h' for complete lists
+     `UIKEY_UP`, `UIKEY_DOWN`, etc. See     `ui.h` for complete lists
      of this constants.
 
      note in case of problems freeing/allocating inside processevents
-     you may     call `ui_call_resize' that calls resize later outside
+     you may     call `ui_call_resize` that calls resize later outside
      this function
 
  - Function: uninit
      Unitialises driver--called before exit.
 
  - Function: set_range (UI_PALETTE *PALETTE, INT START, INT END)
-     This is an preffered way to set palette (second way is `set_color')
-     when `imagetype' is `UI_C256' (256 color with palette) one of this
+     This is an preffered way to set palette (second way is `set_color`)
+     when `imagetype` is `UI_C256` (256 color with palette) one of this
      two functions is required. In truecolor modes they are unused. In
      case direct access to palette is possible at your platform, define
      this one. Function is expected to set all color cells between
-     START to END to colors defined in PALETTE. `Ui_palette' is array
-     of UI_RGB. `Palette[0]' is color for entry number START. `Ui_rgb'
-     is an array of `char'.  `Palette[0][0]' is red field of entry
-     number START, `Palette[0][1]' is green and `Palette[0][2]' is
-     blue. `0' means black and `255' means full intensity. Use `NULL'
+     START to END to colors defined in PALETTE. `Ui_palette` is array
+     of UI_RGB. `Palette[0]` is color for entry number START. `Ui_rgb`
+     is an array of `char`.  `Palette[0][0]` is red field of entry
+     number START, `Palette[0][1]` is green and `Palette[0][2]` is
+     blue. `0` means black and `255` means full intensity. Use `NULL`
      if your driver don't support this call.
 
  - Function: set_color (INT R, INT G, INT B, INT INIT)
@@ -421,15 +364,15 @@ Functions
      receives RGB value   of color, and returns index of color cell
      with this color or -1 if no more   color cells available. An INIT
      parameter is set to 1, when first entry   of palette is allocated,
-     `set_color' is expected to free all color   entries previously
-     allocated. Use `NULL' if your driver don't support   this call
+     `set_color` is expected to free all color   entries previously
+     allocated. Use `NULL` if your driver don't support   this call
 
- - Function: print (INT `x',INT `y', CHAR *`text')
+ - Function: print (INT `x`,INT `y`, CHAR *`text`)
      prints text to screen at position x/y. This function is a bit
      archaistic   (XaoS now uses in the most cases its own functions
      drawing directly to the   buffer), but in some
      cases--initialization messages or calculation,   functions are
-     unusable, so we still need this primitive. In the `C256'   mode
+     unusable, so we still need this primitive. In the `C256`   mode
      you might rely, that first allocated color is always black and
      second   is white.
 
@@ -456,24 +399,23 @@ Functions
  - Function: mousetype (INT TYPE)
      This function is used to change mouse cursor. It receives
      following values:
-    `NORMALMOUSE'
+    `NORMALMOUSE`
           This mouse is usually displayed at screen, when UI waits for
           user      commands
 
-    `WAITMOUSE'
+    `WAITMOUSE`
           This mouse is displayed when UI is busy(should be famous wait
           clocks)      or you may use mouse defined in
           ui_dos--mandelbrot set
 
-    `REPLAYMOUSE'
+    `REPLAYMOUSE`
           This mouse is displayed during replay. Should be none at
           fullscreen      drivers, since blinking mouse cursor during
           replay looks ugly. At      windowed system disabling mouse
           looks ugly, so it should be some funny      cursor.
      You should use NULL if your driver don't support this.
 
-Other information
-=================
+### Other information
 
    Also some additional variables are used to inform ui about driver.
 All this values can be changed by init functions in case they are
@@ -497,19 +439,19 @@ MAXENTRIES;
 
 IMAGETYPE
      defines type of image. Should be one of following values:
-    `UI_C256'
+    `UI_C256`
           classical 256 color with palette scheme used by most older
           graphics     adapters. You should use it also for
           static-color schemes but they are     not supported well in
           current version.
 
-    `UI_TRUECOLOR'
+    `UI_TRUECOLOR`
           32bpp truecolor mode
 
-    `UI_TRUECOLOR24'
+    `UI_TRUECOLOR24`
           24bpp truecolor mode.
 
-    `UI_TRUECOLOR16'
+    `UI_TRUECOLOR16`
           16bpp truecolor mode
 
    FOLLOWING PART IS NOT REQUIRED TO MAKE FIRST VERSION OF DRIVER
@@ -526,25 +468,25 @@ PARAMS
               {NULL,0,NULL,NULL}  /*this is MUST be last option field*/
             };
 
-     every line is one parameters. List ends with `{NULL,0,NULL,NULL}'.
+     every line is one parameters. List ends with `{NULL,0,NULL,NULL}`.
       First filed is option name.    Second field is type of parameter:
-    `P_SWITCH'
+    `P_SWITCH`
           no parameter--variable is just set to 1 if option
 
-    `P_NUMBER'
+    `P_NUMBER`
           integer number
 
-    `P_STRING'
+    `P_STRING`
           string
 
-    `P_FLOAT'
+    `P_FLOAT`
           floating point number (variable is float)     Third is
      pointer to variable that is changed if option is set.    It is for
-     example `int*' for `P_NUMBER' or `P_SWITCH' and so on..    Last
-     one is help text. Displayed by `ui -h'
+     example `int*` for `P_NUMBER` or `P_SWITCH` and so on..    Last
+     one is help text. Displayed by `ui -h`
 
 WIDTH,HEIGHT
-     see FLAGS. May be set to `0.0, 0.0' for the beginning
+     see FLAGS. May be set to `0.0, 0.0` for the beginning
 
 MAXWIDTH,MAXHEIGHT
      see FLAGS. May be set to 0,0 for the beginning
@@ -556,11 +498,11 @@ FLAGS
 
      Flags are uppercase constants and should be set by following way:
 
-     `ASYNC_PALETTE | RANDOM_PALETTE_SIZE'
+     `ASYNC_PALETTE | RANDOM_PALETTE_SIZE`
 
      following switches are supported:
 
-    `RANDOM_PALETTE_SIZE'
+    `RANDOM_PALETTE_SIZE`
           random size of palette. This is used in X where palette is
           shared between     programs. By default xaos allocates all
           available colors up to 256. This     is not very nice to
@@ -570,16 +512,16 @@ FLAGS
           Also when this variable is off XaoS expects that allays same
           number of     colors is available.
 
-    `UPDATE_AFTER_RESIZE'
+    `UPDATE_AFTER_RESIZE`
           recalculate and redraw screen even if its size is not changed.
              In case that resize procedure destroys data in buffers
 
-    `RESIZE_COMMAND'
+    `RESIZE_COMMAND`
           Some drivers (mainly the fullscreen ones) may in the function
-          `get_size'     ask user for the size and color depth. It
+          `get_size`     ask user for the size and color depth. It
           should be nice to let user change this parameter     at
           runtime. I.E force XaoS to reinitialize his images. This is
-          done by     `ui_resize' call. This call in windowed drivers
+          done by     `ui_resize` call. This call in windowed drivers
           is called by the     external event. But in fullscreen
           drivers you need key/menu item for this.      You might add
           this function directly into XaoS's function registry (see
@@ -594,20 +536,20 @@ FLAGS
      their shape     (do not make them wide on 640x200 resolution etc.)
         So minimally one of the following values should be defined.
       (they are sorted in order I prefer them)
-    `SCREENSIZE'
+    `SCREENSIZE`
           values width/height specifies exact size of screen/window in
           centimeters
 
-    `PIXELSIZE'
+    `PIXELSIZE`
           values width/height specifies exact size of one pixel in
           centimeters      This is better for windowed environments
           where window size is often changed
 
-    `FULLSCREEN'
+    `FULLSCREEN`
           driver runs fullscreen. XaoS automatically uses default
           screen size      (29.0cm x 21.5cm)
 
-    `RESOLUTION'
+    `RESOLUTION`
           driver does not know exact screen size. But knows resolution
           used.       (it is in variables width/height) XaoS
           automatically calculates      pixel width
@@ -615,13 +557,13 @@ FLAGS
      Of course default width and height can be changed by command line
      options.     You may also use combinations like:
 
-    `SCREENSIZE | FULLSCREEN'
+    `SCREENSIZE | FULLSCREEN`
           the best for fullscreen drivers
 
-    `PIXELSIZE | RESOLUTION'
+    `PIXELSIZE | RESOLUTION`
           the best for windowed drivers
 
-    `FULLSCREEN'
+    `FULLSCREEN`
           for fullscreen drivers than have no idea about screen size...
                 do not forget to set WIDTH, HEIGHT, MAXWIDTH,
      MAXHEIGHT fields if required.
@@ -629,22 +571,17 @@ FLAGS
 GUI_DRIVER
      See next section for description.
 
-Registering driver
-==================
+### Registering driver
 
-   Than just register driver to `driver.c' and you may compile :) You
-may use `ui_template.c' as driver template..
+   Than just register driver to `driver.c` and you may compile :) You
+may use `ui_template.c` as driver template..
 
    You may also look at xthreads library description if you are porting
 XaoS to some SMP platform.
 
    Please let me know if you want to start code some driver.
 
-
-File: xaosdev.info,  Node: gui-driver,  Next: eui,  Prev: driver,  Up: Top
-
-Writting GUI driver
-*******************
+## Writing GUI driver
 
    XaoS have builtin GUI. Many operating systems have native gui
 toolkits and XaoS default GUI might look strange there. To avoid this
@@ -666,13 +603,13 @@ programs sharing one window should be problem (like on Windows).
         void (*help)(struct uih_context *c, char *name);
      };
 
-   All function have `uih_context' parameter. You don't need to worry
+   All function have `uih_context` parameter. You don't need to worry
 about it's contents. Just pass it to the called functions that require
 it. This parameter is for multiple window support, that is not
 implemented yet.
 
-   The `setrootmenu' function expected to draw root menu according to
-the menu called `name'. To get menu fields you might use following
+   The `setrootmenu` function expected to draw root menu according to
+the menu called `name`. To get menu fields you might use following
 piece of code:
      #include <ui.h>
      #include <xmenu.h>
@@ -705,22 +642,24 @@ piece of code:
      	 item->key contains hotkey (one letter string in current
      	 implementation)
         }
-   Once field is selected, call function `ui_menuactivate(item, NULL)'
-where `item' is pointer to `menuitem' record of selected field.
+   Once field is selected, call function `ui_menuactivate(item, NULL)`
+where `item` is pointer to `menuitem` record of selected field.
 
-   Function `enabledisable' is called when checkbox or radiobutton
-state is changed. The `name' parameter match to `item->shortname' of
+   Function `enabledisable` is called when checkbox or radiobutton
+state is changed. The `name` parameter match to `item->shortname` of
 changed field.  So you need to browse all created menus, compare
-`item->shortname' and in case it match, call `menu_enabled' to obtain
+`item->shortname` and in case it match, call `menu_enabled` to obtain
 new state. For radiobuttons only enable events are noticed. Your code
 is expected to automatically disable all other radiobuttons in the same
 submenu.
 
-   function `menu' works in similar way to `setrootmenu' but displays
+   function `menu` works in similar way to `setrootmenu` but displays
 popup menu.
 
-   Function `dialog' is called for dialogs. The function should look
+   Function `dialog` is called for dialogs. The function should look
 like:
+
+```
      menuitem *item = menu_findcommand(name);
      menudialog *dialog = menu_getdialog(uih, item);
      int i;
@@ -743,18 +682,20 @@ like:
               retype dialog[i].defstr to char ** to get pointer to NULL terminated
      	 array of the choices.
      }
+```
+
    Once dialog is filled by user, gui_driver is expected to allocate
-array of union `dialogparam' `dialogparam':
+array of union `dialogparam` `dialogparam`:
      dialogparam *p = calloc (sizeof (*p), nitems);
-   fill selected values. `p[i].dint' is used to pass integer value, or
-number of DIALOG_CHOICE selection, `p[i].number' is used for floating
-point number, `p[i].dstring' for strings and filenames,
-`p[i].dcoord[0]' and `p[i].dcoord[1]' for complex values.
+   fill selected values. `p[i].dint` is used to pass integer value, or
+number of DIALOG_CHOICE selection, `p[i].number` is used for floating
+point number, `p[i].dstring` for strings and filenames,
+`p[i].dcoord[0]` and `p[i].dcoord[1]` for complex values.
 
    The string values are expected to be in separate malloced chunks.
-Once array is filled, call `ui_menuactivate(item, p)'.
+Once array is filled, call `ui_menuactivate(item, p)`.
 
-   The function `help' is used to display help about given topic.  To
+   The function `help` is used to display help about given topic.  To
 implement it you might eighter convert XaoS help file to some native
 format, or use xshl library to render help page for you. To render xshl
 page use:
@@ -778,17 +719,17 @@ page use:
      lines = help_make (name, getwidth, textheight, largetextheight);
      if (lines == NULL)
        lines = help_make ("main", getwidth, textheight, largetextheight);
-   Now you might use `lines' to draw the help. It is pointer to the
+   Now you might use `lines` to draw the help. It is pointer to the
 arraw of structures:
      struct xshl_line {
        int y;
        struct xshl_item *first;
      };
-   `y' is possition of the line from beggining of text and first is
+   `y` is possition of the line from beggining of text and first is
 pointer to the blocks of texts on the line. Last line contains NULL
 pointer in the first section.
 
-   `first' is linked list of the structures:
+   `first` is linked list of the structures:
      struct xshl_item {
        struct xshl_context c;
        char *text;
@@ -797,22 +738,18 @@ pointer in the first section.
        struct xshl_item *next;
      };
 
-   you might draw text `text' on the possition `x' (and `y' from the
-line record) using style described by `xshl_context':
+   you might draw text `text` on the possition `x` (and `y` from the
+line record) using style described by `xshl_context`:
      struct xshl_context {
      	  int flags;
      	  char *linktext;
      };
-   `flags' have same meaning as in `getwidth' section. `linktext' is
+   `flags` have same meaning as in `getwidth` section. `linktext` is
 name of the next help page in case field have XSHL_LINK atribute.
 
-   As an example of `gui_driver' see win32 driver code.
+   As an example of `gui_driver` see win32 driver code.
 
-
-File: xaosdev.info,  Node: eui,  Next: ui-helper,  Prev: gui-driver,  Up: Top
-
-Writting an external user interface
-***********************************
+## Writting an external user interface
 
    This part describes, how to make an external user interface--it is
 the separate program, which makes an window with all menus and dialogs.
@@ -825,7 +762,7 @@ busy.
 
    The X window provides a way, when program draws into other's
 window--"master" program creates window and sub-window, where he wants
-to have fractal, then calls engine with `-windowid' NUMBER_OF_WINDOW
+to have fractal, then calls engine with `-windowid` NUMBER_OF_WINDOW
 parameters. It instead of creating new window uses specified window.
 Most famous example of such cooperation is probably
 ghostscript/ghostview.
@@ -838,8 +775,7 @@ it should work at most platforms, I expect.
 another window, like most of animation players, or Imagemagick have. In
 fact external GUI should be very similar to Imagemagick style.
 
-basic concept
-=============
+### basic concept
 
    The UI implementation has function to disable it's GUI functions.
 Because of the function registry, all it's menus and dialogs are
@@ -851,14 +787,13 @@ and sends it trough pipe.
    This commands should be created automatically from the database, as
 well as menus and dialogs, so UI don't need to have special code for
 various XaoS features. At the beginning it should use XaoS' command
-`(print_menus)' to force him to send information about database, then
+`(print_menus)` to force him to send information about database, then
 build menus using this information.
 
    For this you need just some equivalent to UNIX pipes, so again I
 expect it is doable at most platforms.
 
-starting XaoS as slave process
-==============================
+### starting XaoS as slave process
 
    One of the first thinks, engine needs to do is to initialize XaoS in
 right mode to work as slave process. For this you need to do several
@@ -872,37 +807,37 @@ thinks:
      coded into it. But it is not recommended, since it will make
      problems with future adding new features)
 
-   Opening pipe is done via `-pipe' option. It takes one parameter,
-which is name of FIFO you want use. If you specify "`-'", XaoS will
+   Opening pipe is done via `-pipe` option. It takes one parameter,
+which is name of FIFO you want use. If you specify "`-`", XaoS will
 read input from stdin.
 
-   To disable XaoS GUI use option `-nogui'. This will disable all menus,
+   To disable XaoS GUI use option `-nogui`. This will disable all menus,
 dialogs and help text.
 
-   To read menu hiearchy just add `-print_menus' parameter and then
+   To read menu hiearchy just add `-print_menus` parameter and then
 parse XaoS's output. This will print the whole hierarchy. In case you
 are building menus at the time, they are selected, you might prefer
-usage of the command `print_menu'. It prints just one menu without it's
+usage of the command `print_menu`. It prints just one menu without it's
 sub-menus, so it's output should be directly used for building it. It
 takes one string parameter, which is name of menu you want to print. To
-print root menu use `"root"'.  Option should look like this:
-`-print_menu root'.
+print root menu use `"root"`.  Option should look like this:
+`-print_menu root`.
 
-   Under X Window you need also specify the `-windowid'. Also the
-`-shared' is quite recommended. Otherwise in pseudocolor visuals XaoS
+   Under X Window you need also specify the `-windowid`. Also the
+`-shared` is quite recommended. Otherwise in pseudocolor visuals XaoS
 will create it's own colormap, wich will most probably collide with
 UI's colormap and XaoS or UI will have false colors. If you have any
 idea, how to avoid this, let me know.
 
    You might also let user to specify some extra parameters from the
 command line. You should simple add the to the end of command line. The
-`-nogui' and `-print_menus' commands must be first for the simple
+`-nogui` and `-print_menus` commands must be first for the simple
 reason: XaoS parses it's command line in the early initialization
-stages. Some commands (like `-print_menus') should be processed at this
-time, while others (like `-loadpos' needs to have working engine. This
+stages. Some commands (like `-print_menus`) should be processed at this
+time, while others (like `-loadpos` needs to have working engine. This
 commands are queued and processed later, once engine is  initialized.
-In case some such command is before `-print_menus' XaoS will decide to
-keep same order of commands, so it will queue `-print_menus' too. This
+In case some such command is before `-print_menus` XaoS will decide to
+keep same order of commands, so it will queue `-print_menus` too. This
 will case, that menus will be printed much later and startup will be
 slower.
 
@@ -911,40 +846,40 @@ look like:
 
      xaos -nogui -print_menus -windowid <id> -share -pipe - [OTHER OPTIONS]
 
-Parsing the menu structure
-==========================
+### Parsing the menu structure
 
    The structure is printed menu by menu. Each menu contains an header,
-some entries and `endmenu'. Whole listing from `print_menus' is
-terminated by `endmenus'.
+some entries and `endmenu`. Whole listing from `print_menus` is
+terminated by `endmenus`.
 
-   The header starts with `menu' and then contains an identifier of menu
+   The header starts with `menu` and then contains an identifier of menu
 and full name. Such as:
 
      menu "fractal" "Fractal"
 
    Then each entry has its own line. It starts by type, which should be
-`submenu' or `menuentry'.
+`submenu` or `menuentry`.
 
-   `submenu' has similar format to header--fullname of menu and
+   `submenu` has similar format to header--fullname of menu and
 identifier.
 
-   `menuentry' adds next few fields. It has an type of entry, which
-should be `normal', `radio' or `checkbox'. `radio' and `checkbox' are
-followed by `on' or `off' specifying whether it is enabled or disabled.
+   `menuentry` adds next few fields. It has an type of entry, which
+should be `normal`, `radio` or `checkbox`. `radio` and `checkbox` are
+followed by `on` or `off` specifying whether it is enabled or disabled.
 The radio-buttons don't have explicit information about groups they
 belongs to. For now I just expect, that each menu contains just one
 such group, so it is clear.
 
    Then set of flags should follow. Currently two flags are defined.
-`dialog', wich specifies, that function has dialog, and
-`dialogatdisable'. By default, dialog for check-boxed functions are
+`dialog`, wich specifies, that function has dialog, and
+`dialogatdisable`. By default, dialog for check-boxed functions are
 displayed just in case they are enabled. The second flag reverses this
-behaviour. It is now used for `mandlebrot' function, which behaves in
+behaviour. It is now used for `mandlebrot` function, which behaves in
 this style. When you disable it, user is prompted for the Julia seed.
 
    So specification should look like this:
 
+```
      menu fractal "Fractal"
      submenu "formulae" "mformula"
      submenu "Incoloring mode" "mincoloring"
@@ -956,17 +891,17 @@ this style. When you disable it, user is prompted for the Julia seed.
      menuentry "View" "uiview" normal dialog
      menuentry "Reset to defaults" "initstate" normal
      endmenu
+```
 
-Activating functions and dialogs
-================================
+### Activating functions and dialogs
 
    Once the menu structure is built and user selects some item, it
-should be activated. It is done by simple command: `(NAME)'. Once "`)'"
+should be activated. It is done by simple command: `(NAME)`. Once "`)`"
 is sent, command is executed by XaoS.
 
-   Check-boxed functions has one extra parameter--`#t' to enable them
-and `#f' to disable. So if you want enable item `autopilot' send:
-`autopilot #t'
+   Check-boxed functions has one extra parameter--`#t` to enable them
+and `#f` to disable. So if you want enable item `autopilot` send:
+`autopilot #t`
 
    Radio-buttons don't have any such special parameter--because
 disabling radio-button is nonsense.
@@ -974,45 +909,45 @@ disabling radio-button is nonsense.
    In case, item has flag dialog enabled, engine expects that UI will
 make dialog first, ask user of values and then call function with
 parameters.  UI needs first to know, what parameters function expect.
-It is done by sending command `(print_dialog "NAME")'.  XaoS replies
+It is done by sending command `(print_dialog "NAME")`.  XaoS replies
 with dialog specification very similar to menu specification.
 
-   It has header `dialog' followed by the name of function. Then one
-dialog entry per line is sent. it is started by `dialogentry' followed
+   It has header `dialog` followed by the name of function. Then one
+dialog entry per line is sent. it is started by `dialogentry` followed
 by question UI should display. The is type, which should be one of the
 following:
-`integer'
-     Integer number such as `123'
+`integer`
+     Integer number such as `123`
 
-`float'
-     Floating point number such as `123.123'
+`float`
+     Floating point number such as `123.123`
 
-`string'
-     String such as `"ahoj"'
+`string`
+     String such as `"ahoj"`
 
-`keyword'
-     String such as `'ahoj'. The keywords are mostly similar to string,
+`keyword`
+     String such as ``ahoj'. The keywords are mostly similar to string,
      except they can not contain space. They are used for example for
      specifying formula type. Strings are used for printing texts etc.
 
-`inputfile'
+`inputfile`
 
-`outputfile'
-     Here UI should display file selection dialogs. With `outputfile'
+`outputfile`
+     Here UI should display file selection dialogs. With `outputfile`
      it is also good idea to check, whether file exist and in this case
      make some overwriting dialog too.
 
-`onoff'
-     Boolean value (`#f', or `#t')
+`onoff`
+     Boolean value (`#f`, or `#t`)
 
-`complex'
-     Complex value--two floating point numbers such as `123.123 123.123'
+`complex`
+     Complex value--two floating point numbers such as `123.123 123.123`
 
-`choice'
+`choice`
      Choice between some keywords. Those keywords are send after
-     `choice' in enclosed the `{' `}'.  Last information at the line is
+     `choice` in enclosed the `{` `}`.  Last information at the line is
 the default value in the same format as examples above. For files, the
-default value is in format `"[PREFIX]*[EXTENSION]"'.
+default value is in format `"[PREFIX]*[EXTENSION]"`.
 
    Some examples:
 
@@ -1031,15 +966,14 @@ default value is in format `"[PREFIX]*[EXTENSION]"'.
      enddialog
 
    To activate function, send command which contain function name,
-possible `#t'/`#f' in check-boxes and parameters in the same order as
+possible `#t`/`#f` in check-boxes and parameters in the same order as
 in dialog, same format as in examples, separated by the space. Such as:
 
      (uiview 0 0 0.5 0)
      (load "text.xpf")
      (color 'white)
 
-Synchronization
-===============
+### Synchronization
 
    In some cases, XaoS can change radio-box and check-box values. (like
 when user pressed a key, or loaded some file). So all changes are sent
@@ -1067,8 +1001,7 @@ help. Then XaoS sends commands:
    All this commands should be taken into account by GUI, or should be
 ignored.
 
-help
-====
+### help
 
    XaoS's help is in the simple hypertext language. In order to
 simplify it's parsing I've made an xshl and help libraries. So making
@@ -1080,20 +1013,16 @@ of help window should be quite easy. Just call help function:
    and you will receive of listings of text with positions, where to
 print into window.
 
-   `command' parameter is topic of help. `getwidth' function is
-function, wich returns width of given text. `width' is width of window,
-`smallheight' is height of small font and `bigheight' is height of big
+   `command` parameter is topic of help. `getwidth` function is
+function, wich returns width of given text. `width` is width of window,
+`smallheight` is height of small font and `bigheight` is height of big
 font.
 
    Please ask me for more details if necessary.
 
    And thats all. Good luck with coding.
 
-
-File: xaosdev.info,  Node: ui-helper,  Next: xthreads,  Prev: eui,  Up: Top
-
-UI-helper library
-*****************
+## UI-helper library
 
    UI helper library takes care to all XaoS' engine functions and
 features and gives the higher level API, which is quite easy to
@@ -1105,17 +1034,16 @@ your program as an library, you will probably want to use this library.
    It's API has many calls and features. This section gives just brief
 overview of it's calls. Please ask me about details.
 
-initialization
-==============
+### initialization
 
    To initialize ui helper library, you need to prepare an palette and
-image.  Palette is created using palette library calls `createpalette'.
+image.  Palette is created using palette library calls `createpalette`.
 Creating truecolor palette should look like this:
 
        struct palette *pal = createpalette (0, 0, TRUECOLOR, 0, 0, NULL,
                                             NULL, NULL, NULL);
 
-   For details about creating palettes see `ui.c' or ask me.
+   For details about creating palettes see `ui.c` or ask me.
 
    To create image call:
 
@@ -1123,17 +1051,18 @@ Creating truecolor palette should look like this:
                                              pixelwidth, pixelheight);
 
    This creates image in the memory. If you want to create it in your
-own buffers, you might use `create_image_cont' or `create_image' calls.
-Again see `ui.c'.
+own buffers, you might use `create_image_cont` or `create_image` calls.
+Again see `ui.c`.
 
    Then it is time to fire up main library:
 
        struct uih_context *uih = uih_mkcontext (0, img, passfunc,
                                                 NULL, NULL);
 
-   The `passfunc' is called when engine is calculating. It might process
+   The `passfunc` is called when engine is calculating. It might process
 events and display process information. It should look like this:
 
+```
      static int
      ui_passfunc (struct uih_context *c, int display, char *text, float percent)
      {
@@ -1152,7 +1081,9 @@ events and display process information. It should look like this:
            /*display it */
          }
      }
-   It might set `uih->interrupt', if it wants to interrupt current
+```
+
+   It might set `uih->interrupt`, if it wants to interrupt current
 calculation.
 
    You also might load the catalog file in order to make tutorials
@@ -1163,8 +1094,7 @@ working:
    Since this ui_helper library is fully functional and you might enter
 the main loop.
 
-main loop
-=========
+### main loop
 
    UI helper library does an timing primitives. So it expect an
 standard form of the main loop. It asks the program to display changed
@@ -1190,10 +1120,9 @@ purposes too.
          /*and repeat*/
        }
 
-calling functions
-=================
+### calling functions
 
-   UI helper library has many functions declared in `ui_helper.h' for
+   UI helper library has many functions declared in `ui_helper.h` for
 various actions. There is too much of them to describe, but their names
 are quite informative, so I hope you will not have problems.
 
@@ -1202,12 +1131,13 @@ for you.  You will just draw menus and dialogs based at this registry
 and automatically all features will be available. So if you are writing
 an ordinary user interface, this is the preffered way.
 
-   Note that `ui_helper' library is not reentrant, so you can't call
-most of this function from the `passfunc'. If you are using registry,
+   Note that `ui_helper` library is not reentrant, so you can't call
+most of this function from the `passfunc`. If you are using registry,
 activating function handles this automatically and queues functions
 when necessary.  To process them you need to flush queue in the main
 loop as follows:
 
+```
      static void
      processbuffer (void)
      {
@@ -1220,23 +1150,20 @@ loop as follows:
            menu_menuactivate (item, d);
          }
      }
+```
 
-closing library
-===============
+### closing library
 
    This is done using:
 
        uih_freecontext (uih);
 
    One implementation of user interface at the top is ugly interface.
-See dirrectory `src/ui'. Another, much simpler is `render.c', which does
+See dirrectory `src/ui`. Another, much simpler is `render.c`, which does
 animation rendering.
 
-
-File: xaosdev.info,  Node: xthreads,  Next: filters,  Prev: ui-helper,  Up: Top
 
-XaoS thread library
-*******************
+## XaoS thread library
 
    This description should be useful for those, who want to port XaoS
 into multiprocessor platforms and those, who want to implement some
@@ -1263,7 +1190,7 @@ to system library for threads.
      ETHREAD to 1 and NTHREADS to n. THREADS parameter should be set to
      0--auto-detection or number of threads users wants. In case threads
      is set to 1, threading library is disabled and following functions
-     are mapped into those nothread_ equivalents defined in `xthread.h'.
+     are mapped into those nothread_ equivalents defined in `xthread.h`.
 
      Note that threads are not identical--there is main thread (one
      that called xth_init) that communicates with drivers, controls
@@ -1281,8 +1208,8 @@ to system library for threads.
      threads are ready and start FUNCTION at all threads including
      control one with following parameters: DATA--this parameter is
      same as DATA passed to xth_function, TASKINFO--pointer to structure
-     taskinfo, that is platform depended (defined in `xthread.h') but
-     must have at least field `n', that holds number of thread (control
+     taskinfo, that is platform depended (defined in `xthread.h`) but
+     must have at least field `n`, that holds number of thread (control
      thread has 0 and other numbers in range 1 - NTHREADS). Next two
      parameters is range of image, function is expected to do action.
      Xth_function is expected to divided RANGE into NTHREADS equal
@@ -1310,7 +1237,7 @@ to system library for threads.
 
  - Function: void xth_nthread (struct taskinfo *S)
      This function should be used to determine number of current
-     thread. Do not use `taskinfo->n' instead since in case threads are
+     thread. Do not use `taskinfo->n` instead since in case threads are
      disabled, it should be defined to 0 and that allows optimizer to
      perform better optimizations.  This function should be called by
      all threads.
@@ -1318,7 +1245,7 @@ to system library for threads.
  - Function: void xth_lock (int N)
 
  - Function: void xth_unlock (int N)
-     Lock/unlock lock number N. At least `MAXSEMAPHORS' locks must be
+     Lock/unlock lock number N. At least `MAXSEMAPHORS` locks must be
      available.
 
      Note that locks are used always for very short fragments of code
@@ -1329,7 +1256,7 @@ to system library for threads.
 
  - Function: void xth_sleep (int N, int L)
      It is expected to atomically unlock lock L and sleep in queue N.
-     At least `MAXCONDS' queues must be available.  After it is waked
+     At least `MAXCONDS` queues must be available.  After it is waked
      up, lock L again. This mechanism is used by calculation of new
      image algorithm, but it is designed to minimize its calls, so I
      expect they should be called once or twice.
@@ -1346,11 +1273,7 @@ to system library for threads.
  - Function: void xth_wakeall (int N)
      Similar to wakeup but wake up all threads.
 
-
-File: xaosdev.info,  Node: filters,  Next: algorithm,  Prev: xthreads,  Up: Top
-
-Filters
-*******
+## Filters
 
    This is a brief description of filter system used internally by XaoS.
 Filters in XaoS provides an object oriented interface to every part of
@@ -1410,8 +1333,7 @@ descriptive name should be just wasting of time and disk space.
    Flags field is kept for future enhancements and is expected to be 0
 for now.
 
-Creating / destroying of instance
-=================================
+### Creating / destroying of instance
 
    Functions getinstance and destroyinstance are equivalents to
 constructor and destructor in OOP. Getinstance is expected to create
@@ -1467,8 +1389,7 @@ like:
      }
    The meaning of destroyinheredimage will be described later.
 
-Initialization
-==============
+### Initialization
 
    During initialization phaste each filter says to his parent what kind
 of images it supports (this should depend on images supported by his
@@ -1499,34 +1420,34 @@ parent should pass image with two buffers too.
 
    Supported mask is mask of supported image types by filter. Image
 types are following:
-`C256'
+`C256`
      An normal 8bpp image with palette
 
-`TRUECOLOR24'
+`TRUECOLOR24`
      An 24bpp truecolor image with 8bits for each color.
 
-`TRUECOLOR16'
+`TRUECOLOR16`
      An 16bpp truecolor image
 
-`TRUECOLOR'
+`TRUECOLOR`
      An 32bpp truecolor image with 8bits for each color.
 
-`LARGEITER'
+`LARGEITER`
      An 16bpp image but w/o colors. It is expected to hold number of
      iterations   it should be also tought as 16bpp grayscale image
 
-`SMALLITER'
-     Similar to `LARGEITER' but 8bpp
+`SMALLITER`
+     Similar to `LARGEITER` but 8bpp
 
    In case you don't worry about palettes, allocations of colors and
 you do just some operation with bitmap, so you worry just about depth
-of image you should use mask of following: `MASK1BPP' for 8 bit images,
-`MASK2BPP' for 16bit and so on.
+of image you should use mask of following: `MASK1BPP` for 8 bit images,
+`MASK2BPP` for 16bit and so on.
 
    The latest field of requirements structure is flags. It mask from
 following constants:
 
-`IMAGEDATA'
+`IMAGEDATA`
      in case your filter requires data from previous frame untouched.
      In case   this is not set, filters should reuse your image and
      change it. But some   filters like and motion blur or zooming
@@ -1560,7 +1481,7 @@ how calculation continues. Image is an image expected to be filled by
 image in calculation phaste. Fractalc is pointer to structure that will
 contain information about fractal during calculation(like formula type
 etc...) Flags is mask of following constants:
-`DATALOST'
+`DATALOST`
      this is set in case, that data in image was lost(image was cleared
      or  resized or freshly allocated). Filters that uses data from
      previous frames  should take care to this flag. Zooming engine for
@@ -1588,21 +1509,21 @@ using function:
      interrupt initialization and return 0 too.
 
      An FLAGS parameter is mask of following constants:
-    `IMAGEDATA'
+    `IMAGEDATA`
           in case your filter requires data from previous frame
 
-    `TOUCHDATA'
+    `TOUCHDATA`
           In case your filter touches data in output image. This is
           very usual but   there is some filters (like interlace or
           subwindow that don't)
 
-    `NEWIMAGE'
+    `NEWIMAGE`
           Set in case your filter can not deal with shared images
           (images that have   input data in same memory are as output)
      WIDTH and HEIGHT should be set to 0 in case you want same
      width/height as in parent image or width and height of image you
      want to pass to child.  PALETTE is palette of image you want to
-     pass. Set to `NULL' if palette should be inhered from parent's
+     pass. Set to `NULL` if palette should be inhered from parent's
      image (usual).  PIXELWIDTH and PIXELHEIGHT specifies physical size
      of pixel in centimeters.  If set to 0 they are inhered from
      parent's image.
@@ -1634,12 +1555,11 @@ this is changed just in case you still have access to fractal palette.
 Some parent should redirect palette before. Than this function does
 nothing.
 
-Caluclation
-===========
+### Caluclation
 
    Main calculation is done using doit function. It is expected to call
 child's calculation function when required and apply filter at output.
-It receives flags. Only flag in `INTERRUPTIBLE' for now. It is mainly
+It receives flags. Only flag in `INTERRUPTIBLE` for now. It is mainly
 for zooming engine so I do not describe it here. But filter is expected
 to pass this flag to child. Next parameter is time in milliseconds that
 expired since last doit call. It should be used to calculate speed of
@@ -1647,63 +1567,62 @@ animation.
 
    Calculation loops returns flags. Flags is mask from following
 constants:
-`ANIMATION'
+`ANIMATION`
      in case filter performs some animation and expect that calculation
      will be  called again soon
 
-`CHANGED'
+`CHANGED`
      in case something changed in output image (usual)
 
-`INEXACT'
-     This is enabled by zooming engine in `INTERRUPTIBLE' mode in case
+`INEXACT`
+     This is enabled by zooming engine in `INTERRUPTIBLE` mode in case
      that time  exceeded.
 
    An doit function changes image. Image structure contains following
 fields significant for you:
-`bytesperpixel'
+`bytesperpixel`
      number of bytes per pixel (image depth)
 
-`palette'
+`palette`
      palette of image.
 
-`currlines'
+`currlines`
      array of pointers to beginnings of every scanline of image
 
-`oldlines'
+`oldlines`
      array of pointers like currlines but for previous image in case
      doublebuffering is enabled
 
-`nimages'
+`nimages`
      set to 2 in case doublebuffering is active
 
-`flipimage'
+`flipimage`
      pointer to function that flips oldlines and currlines.
 
    palette structure contains following significant fields:
 
-`type'
-     type of palette/image (`C256', `TRUECOLOR' etc...)
+`type`
+     type of palette/image (`C256`, `TRUECOLOR` etc...)
 
-`size'
+`size`
      number of allocated entries
 
-`pixels'
+`pixels`
      array of allocated entries. Conversion table from number of
      iteration  to pixel value.
 
-`rgb'
-     Rgb values for pixels (`NULL' for `TRUECOLOR', `HICOLOR' and
+`rgb`
+     Rgb values for pixels (`NULL` for `TRUECOLOR`, `HICOLOR` and
      similiar types)
 
    To make easier writing calculation loops for different depths
-`pixel8_t', `pixel16_t' and `pixel32_t' are predefined. You also can
+`pixel8_t`, `pixel16_t` and `pixel32_t` are predefined. You also can
 use include system as in edge detection filter, that lets you write
 calculation loops just once and use cpixel_t and it will be compiled
 for every bitmap depth.  See edge detection filter (engine/edge.c and
 engine/edged.c) for implementation details.
 
-Conversion
-==========
+### Conversion
 
    Convertup and convertdown functions are used for converting screen
 coordinates to position in fractal and back. Convertup is function that
@@ -1715,6 +1634,7 @@ into coordinates in parents image and call parent's convertup function.
    In case coordinates respond 1:1 you should use convertupgeneric and
 convertdowngeneric. In other case implementation should look like:
 
+```
      static void convertup(struct filter *f,int *x,int *y)
      {
          *y*=2;
@@ -1727,16 +1647,15 @@ convertdowngeneric. In other case implementation should look like:
          *x/=2;
          if(f->previous!=NULL) f->previous->action->convertdown(f->previous,x,y);
      }
+```
 
-Removing of filter
-==================
+### Removing of filter
 
    Before filter is removed from queue, removefilter function is called.
 It is expected to clean up thinks filter changed. Should be NULL in
 most cases.
 
-Registering of filter
-=====================
+### Registering of filter
 
    Once filteraction structure is filled, filter is done and you should
 try to enable it. To enable it in user interface you need to edit
@@ -1749,11 +1668,8 @@ want to be called before/after filter xy.
 
    Good luck!
 
-
-File: xaosdev.info,  Node: algorithm,  Next: timerlib,  Prev: filters,  Up: Top
 
-Algorithm description
-*********************
+## Algorithm description
 
    The main idea behind XaoS is that it is not required to calculate the
 whole image every frame. Most pixels are already calculated in the
@@ -1779,8 +1695,7 @@ randomly as in recalculated animations.
 
    * Autopilot
 
-Saving Previous Pixels
-======================
+### Saving Previous Pixels
 
    Ideally, all recalculated points should be saved and used for
 building successive frames. I could not figure out a practical way to
@@ -1834,11 +1749,9 @@ like this:
    * Calculate pixels for which there is not good approximation for
        their column but there is one for their row
 
-Approximation Algorithm
-=======================
+### Approximation Algorithm
 
-Introduction to problem
------------------------
+#### Introduction to problem
 
    You can see that the approximation algorithm is central to the
 implementation of XaoS. If the guess is incorrect the image will look
@@ -1856,8 +1769,7 @@ approximation can be attained by swapping their values.
 slower than a whole recalculation of the image. Speeds of O(n) or O(n *
 log(n)) are acceptable.
 
-Some simple algorithms to solve it
-----------------------------------
+#### Some simple algorithms to solve it
 
    Initially, a very simple algorithm was used:
 
@@ -1912,8 +1824,7 @@ lower values will do the following:
 may occur. But you may see that the normal algorithm will calculate 4
 new rows/columns but the heuristic saves all of these calculations.
 
-Current algorithms used
------------------------
+#### Current algorithms used
 
    In version 2.1 work on this heuristic was disabled after I discovered
 a surprisingly simple algorithm that solves all these problems. First I
@@ -1986,8 +1897,7 @@ distance.  Also dividing main loops into many specialized parts and
 avoiding filing unnecessary parts of table helps. So current algorithm
 in XaoS is about 5 or 6 times faster than first naive implementation.
 
-Moving Pixels to New Positions
-==============================
+### Moving Pixels to New Positions
 
    Since XaoS is using the approximation algorithm the following table
 is filled for every row/column:
@@ -2018,8 +1928,7 @@ increased the speed of XaoS about four times and made this function so
 fast that it is no longer a problem. (In fact, it takes much less
 processing than all other parts of XaoS.)
 
-Calculating New Pixels
-======================
+### Calculating New Pixels
 
    The above optimizations make XaoS very fast, but another 30% increase
 in speed is acquired by using a clever method for calculating the new
@@ -2067,8 +1976,7 @@ image.
 makes it possible to improve solid guessing at even pixels because all
 surrounding pixels are available, further reducing errors.
 
-Symmetry
-========
+### Symmetry
 
    Many fractals are horizontally or vertically symmetrical. This is
 implemented in the approximation code. When there is no good
@@ -2077,8 +1985,7 @@ available.
 
    This method primarily speeds up the initial image.
 
-Calculation of the Mandelbrot Set
-=================================
+### Calculation of the Mandelbrot Set
 
    Internal Mandelbrot calculation loop is unrolled--it calculates
 first 8 iterations using normal method and then it expects that number
@@ -2096,8 +2003,7 @@ in case, some inside set pixel has been found during solid guessing
 paste around. This is done mainly because periodicity checking version
 of loop is significantly slower.
 
-Dynamic Resolution
-==================
+### Dynamic Resolution
 
    The above optimizations often do not help enough and image
 calculation is still too slow. One option was to reduce the framerate,
@@ -2143,8 +2049,7 @@ wasting of computer resources. When image is not animating, this values
 is changed, so framerate is choose between 5FPS and 15FPS. This caused
 that images are calculated quickly after zooms stops.
 
-Autopilot
-=========
+### Autopilot
 
    Another interesting algorithm controls the autopilot. It is actually
 quite simple. Interesting parts are found at the boundaries of the set.
@@ -2161,8 +2066,7 @@ unzoom. Also detects oscillating.
 and randomly choosed points are choosed near the old one, to avoid too
 often changes of direction.
 
-SMP support
-===========
+### SMP support
 
    Since version 3.0 XaoS supports SMP. This is done using threads.
 Most of XaoS routines should be threaded easily--for example
@@ -2171,18 +2075,15 @@ proceeded by one processor.  Only unthreaded part is realloc table
 calculation routines. I don't see any way to paraelize it except it
 calculates both--x and y approximation at one time (using two
 processors).  Another interesting algorithm to paraelize is boundary
-trace. See comments `btrace.c' for discussion about current
+trace. See comments `btrace.c` for discussion about current
 implementation.  Only problem of current implementation I see is
 possibility, that calculation is divided into too many parts (realloc
 tables, move points, calculate, symmetries, dynamic resolution) and
 tasks needs to synchronize between each part. So this should be too
 slow at real SMP box.
 
-
-File: xaosdev.info,  Node: timerlib,  Next: registry,  Prev: algorithm,  Up: Top
 
-The timer library
-*****************
+## The timer library
 
    Timer library is library I did for timing in XaoS. But I found it
 useful in many other programs (like demonstrations, games, animation
@@ -2261,8 +2162,7 @@ quality of timing, how easy to use it is, speed, portability and to
 minimalize inexpected situations (like race conditions in asynchronous
 interrupts and so on)
 
-The name of game
-================
+### The name of game
 
    Timer library operates with "timers". They should be created, you
 should measure time since last reset, pause them or set "handler" and
@@ -2279,15 +2179,15 @@ other timers are checked before it is activated again. You should also
 define an multihandler--handler that is activated just once and
 receives argument how many intervals has left.
 
-   There is two special groups--`asyncgroup'. Timers in this group are
+   There is two special groups--`asyncgroup`. Timers in this group are
 activated asynchronously like from interrupt. It is not recommended to
 use it, since it brings many problems and usually isn't required. Also
-it does not work at many platforms. `Syncgroup' is the default group.
+it does not work at many platforms. `Syncgroup` is the default group.
 Program is expected to process is quite often. In case you don't need
 to use more groups, you should use this one.
 
    Time in timerlib is bit strange, since it does not flow continuously
-but jumps. It is updated every time you call `tl_updatetime'. I used
+but jumps. It is updated every time you call `tl_updatetime`. I used
 this way in order to minimize context switches but later I found this
 scheme very useful, since you should lookup timer, do something and
 then reset it and don't wory about time spend between lookup and reset
@@ -2311,8 +2211,7 @@ example when you want precalculate animation at given framerate.
 another time controlled by you. It is useful in cases you want to
 emulate fixed framerate (for animation rendering) or such.
 
-Time functions
-==============
+### Time functions
 
  - Function: void tl_update_time (void)
      Update time used by timerlib. This must be called at least once in
@@ -2321,8 +2220,7 @@ Time functions
  - Function: void tl_sleep (int TIME)
      Sleep given time. Similar to usleep at POSIX.
 
-Group functions
-===============
+### Group functions
 
  - Function: tl_group* tl_create_group (void)
      Allocate and initialize group header. Returns NULL when malloc
@@ -2334,11 +2232,10 @@ Group functions
  - Function: int tl_process_group (tl_group *GROUP, int *ACTIVATED)
      Process timers in group and activates their handlers. Returns time
      until next invocation. Main loop should sleep returned time then.
-     An ACTIVATED parameter sould be `NULL'. If it is non `NULL',
+     An ACTIVATED parameter sould be `NULL`. If it is non `NULL`,
      variable is set to number of activated handlers.
 
-Timer functions
-===============
+### Timer functions
 
  - Function: tl_timer* tl_create_timer (void)
      Create timer structure.
@@ -2348,7 +2245,7 @@ Timer functions
 
  - Function: void tl_reset_timer (tl_timer *TIMER);
      Reset timer to current time. (time of last actication of
-     `tl_update_time')
+     `tl_update_time`)
 
  - Function: int tl_lookup_timer (tl_timer *TIMER);
      Return time since last call of tl_reset_timer or last activation
@@ -2375,8 +2272,7 @@ Timer functions
  - Function: void tl_slowdown_timer (tl_timer *TIMER,int TIME)
      Time in timer is moved back for given time.
 
-Emulator functions
-==================
+### Emulator functions
 
  - Function: struct timeemulator *tl_create_emulator (void);
      This function creates new emulator--you need to create one first
@@ -2396,9 +2292,9 @@ Emulator functions
  - Function: void tl_unemulate_timer (struct timer *T);
      Disable emulated mode for the timer.
 
-Example main loop
-=================
+### Example main loop
 
+```
      while(1)
      {
        time=tl_process_group(syncgroup,activated); /*Call game control functions*/
@@ -2407,12 +2303,9 @@ Example main loop
          display();
        else tl_sleep(time);
      }
+```
 
-
-File: xaosdev.info,  Node: registry,  Next: index,  Prev: timerlib,  Up: Top
-
-XaoS function registry
-**********************
+## XaoS function registry
 
    XaoS has an ui helper library, which provides functionality provided
 by user interface. All it's useful functions are registered into
@@ -2434,18 +2327,18 @@ to XaoS' engine.
    So knowledge of this part is essential for many developers. Please
 take care for this part.
 
-   The implementation of registry is in file `xmenu.c', header is
-`xmenu.h'. Mainly for historical reasons it speaks about menus and
+   The implementation of registry is in file `xmenu.c`, header is
+`xmenu.h`. Mainly for historical reasons it speaks about menus and
 dialogs. (It was designed for the GUI at the beginning) I am keeping
 this terminology, since it is quite clean and easy to understand
 instead of talking in some cryptic abstract term.
 
-Function description
-====================
+### Function description
 
    To add function into database, you need write it's description into
 menuitem structure. It has following prototype:
 
+```
      typedef struct menuitem
        {
          char *menuname;
@@ -2461,21 +2354,22 @@ menuitem structure. It has following prototype:
          menudialog *(*dialog) (struct uih_context *);
        }
      menuitem;
+```
 
  - Variable: menuname
      Name of menu (or category) function belongs in. The root of all
-     categories is called `"root"'. XaoS alternativly uses an
-     `"animroot"' when animation replay is active. If you are adding an
+     categories is called `"root"`. XaoS alternativly uses an
+     `"animroot"` when animation replay is active. If you are adding an
      function, it is better to add it into some subcategory like as
-     `"ui"' (it will be placed into UI menu then) or create an new
+     `"ui"` (it will be placed into UI menu then) or create an new
      category for your functions if needed. It will appear as submenu
      in main menu in the UI.
 
  - Variable: key
-     Ascii code of hotkey to activate this function. Use `NULL' if none.
+     Ascii code of hotkey to activate this function. Use `NULL` if none.
 
  - Variable: name
-     Longer name of functions used in the menu entry, or `xaos --help'
+     Longer name of functions used in the menu entry, or `xaos --help`
      listing
 
  - Variable: shortname
@@ -2485,27 +2379,27 @@ menuitem structure. It has following prototype:
  - Variable: type
      type of function--this is not return type. Type should be one of
      following constants:
-    `MENU_SUBMENU'
+    `MENU_SUBMENU`
           An submenu. This is not real function, but name for submenu.
           You might fill    the KEY, NAME, SHORTNAME functions. An name
           of this new    submenu is placed in the field PPARAM.
 
-    `MENU_NOPARAM'
+    `MENU_NOPARAM`
           An normal function without any parameters. When actived,
-          function    FUNCTION with just an pointer to `uih_context'
+          function    FUNCTION with just an pointer to `uih_context`
           will be called.
 
-    `MENU_INT'
+    `MENU_INT`
           This should be used to simplify entering of more similar
           functions (handled    by just one universal function in the c
           code). This function is handled in    same way as
-          `MENU_NOPARAM', but also in one integer parameters taken
-          from `iparam' is passed.
+          `MENU_NOPARAM`, but also in one integer parameters taken
+          from `iparam` is passed.
 
-    `MENU_STRING'
-          Similar to `MENU_INT' but uses string instead of integer.
+    `MENU_STRING`
+          Similar to `MENU_INT` but uses string instead of integer.
 
-    `MENU_DIALOG'
+    `MENU_DIALOG`
           If you function needs some paramters, use dialog structure to
           describe    them. In scripting language your function will
           have parameters then, in    user interface dialog will be
@@ -2514,13 +2408,13 @@ menuitem structure. It has following prototype:
           function has just one parameter described in dialog
           structure, it    will be called in normal c way--if you want
           string parameter, one    pointer pointing to string (in
-          addition to `uih_context') will be    passed to the functions.
+          addition to `uih_context`) will be    passed to the functions.
 
           In case of multiple parameters are requested, it is
           impossible to call    function in c way without special
           wrapper for each such case. So it will    receive pointer to
-          array of `dialogparam' unions, wich contains    one entry for
-          each parameter. `dialogparam' is declared as follows:
+          array of `dialogparam` unions, wich contains    one entry for
+          each parameter. `dialogparam` is declared as follows:
                typedef union
                  {
                    char *dstring;
@@ -2532,7 +2426,7 @@ menuitem structure. It has following prototype:
                  }
                dialogparam;
 
-    `MENU_CDIALOG'
+    `MENU_CDIALOG`
           In some cases, it is useful to add some context specific
           default values    to the dialog structure. In this case you
           might use this type instead. In    this case function DIALOG
@@ -2541,79 +2435,79 @@ menuitem structure. It has following prototype:
           static storage (since it is not freed) and always must have
           the same    fields, just differ in the default values.
           Also this function must work correctly even in the case
-          pointer to    `uih_context' is `NULL', since it is often
+          pointer to    `uih_context` is `NULL`, since it is often
           called in the    initialization stages (parameter parsing
           etc.)
 
  - Variable: flags
      Flags are used to set additional information about function:
-    `MENUFLAG_CHECKBOX'
+    `MENUFLAG_CHECKBOX`
           Some features act like check-box--i.e. by one calling of
           function they are enabled, second call disables this. In menu
           it is useful to add an check-box for this function indicating
           whether feature is on or off.
 
           And thats exactly what this flag does :). You need also
-          define the function CONTROL wich return's `1' when enabled
-          and `0' when disabled.  In order to let external GUI's work
-          correctly you need also call `uih_updatemenus("name")' every
+          define the function CONTROL wich return's `1` when enabled
+          and `0` when disabled.  In order to let external GUI's work
+          correctly you need also call `uih_updatemenus("name")` every
           time state of this function changes.
 
           In the scripting language this adds an first parameter, wich
-          if `#t' or `#f'.  Engine then calls function just when it is
-          necessary. For `#t' dialog is requested, with `#f' function
-          is called just as `NOPARAM'. I.e.  dialog is displayed just
+          if `#t` or `#f`.  Engine then calls function just when it is
+          necessary. For `#t` dialog is requested, with `#f` function
+          is called just as `NOPARAM`. I.e.  dialog is displayed just
           when enabling feature.
 
-    `MENUFLAG_DIALOGATDISABLE'
+    `MENUFLAG_DIALOGATDISABLE`
           In checkbox display dialog when this feature is disabled
           instead when enabled.
 
-    `MENUFLAG_RADIO'
+    `MENUFLAG_RADIO`
           Other features act like radio-button. Control function in
-          this case receives same parameter as defined for `MENU_INT'
-          or `MENU_STRING' types and is expected to return `1' when
-          enabled. You also need to call `uih_updatemenus' when
+          this case receives same parameter as defined for `MENU_INT`
+          or `MENU_STRING` types and is expected to return `1` when
+          enabled. You also need to call `uih_updatemenus` when
           changed. No special parameter is added in the scripting
           language.
 
-    `MENUFLAG_INTERRUPT'
+    `MENUFLAG_INTERRUPT`
           Interrupt current calculation when this function called (it
           is used by functions with causes recalculation of screen)
 
-    `MENUFLAG_INCALC'
+    `MENUFLAG_INCALC`
           By default XaoS queues functions and calls later when they
           are activated in caluclation. This flag disables this feature.
 
-    `MENUFLAG_ATSTARTUP'
+    `MENUFLAG_ATSTARTUP`
           By default XaoS queues functions and calls later when they
           are activated as command line parameters (in time engine is
           not fully initialized yet).  This flag disables this feature.
 
-    `MENUFLAG_NOMENU'
+    `MENUFLAG_NOMENU`
           Function will not be visible in the menu
 
-    `MENUFLAG_NOPLAY'
+    `MENUFLAG_NOPLAY`
           Function will not be available as command in scripts
 
-    `MENUFLAG_NOOPTION'
+    `MENUFLAG_NOOPTION`
           Function will not be available as command line option
 
-Initializing menuitem structure as static variable
-==================================================
+### Initializing menuitem structure as static variable
 
    In most case menuitems should be wrote as static variables. Because
 contents of this structure should change in future, please use one of
-macros defined in `xmenu.h'. They provides cleaner and easier to extend
+macros defined in `xmenu.h`. They provides cleaner and easier to extend
 way to define this entries.
 
-   For example to define `MENU_NOPARAM' function use following macro:
+   For example to define `MENU_NOPARAM` function use following macro:
 
  - Function: MENUNOP (MENUNAME, KEY, NAME, SHORTNAME, FLAGS, FUNCTION)
-   Similar macros exist for the other types too. They ends for `CB' or
-`RB' for check-boxed or radio-boxes functions. See `menu.c' for large
+   Similar macros exist for the other types too. They ends for `CB` or
+`RB` for check-boxed or radio-boxes functions. See `menu.c` for large
 example of definitions. They should look like this:
 
+```
      static menuitem menuitems[] =   /*XaoS menu specifications */
      {
        SUBMENU ("", NULL, "Root menu", "root"),
@@ -2622,12 +2516,14 @@ example of definitions. They should look like this:
                 "print_menus", MENUFLAG_NOMENU|MENUFLAG_NOPLAY|MENUFLAG_ATSTARTUP,
                 uih_printallmenus),
                 ...
+```
 
-Dialog description
-==================
+### Dialog description
 
    Dialog description is similar to menuitem. It is array of following
 structures:
+
+```
      typedef struct dialog
        {
          char *question;
@@ -2638,26 +2534,31 @@ structures:
          number_t deffloat2;
        }
      menudialog;
-   It is terminated by QUESTION pointer set to `NULL'.
+
+```
+
+   It is terminated by QUESTION pointer set to `NULL`.
 
    The QUESTION contains string ui should display when is asking for
 this field.
 
-   TYPE should be one of following values: `DIALOG_INT',
-`DIALOG_FLOAT', `DIALOG_STRING', `DIALOG_KEYSTRING' (the difference
+   TYPE should be one of following values: `DIALOG_INT`,
+`DIALOG_FLOAT`, `DIALOG_STRING`, `DIALOG_KEYSTRING` (the difference
 between string and keystring is, that in scripting language string is
-passed as `"hello"', but keystring is passed as scheme keyword as
-`'hello'), `DIALOG_IFILE' (input file), `DIALOG_OFILE', `DIALOG_CHOICE'
-(choice between different keystrings), `DIALOG_ONOFF' (boolean
-parameter), `DIALOG_COORD' (two floats--complex number)
+passed as `"hello"`, but keystring is passed as scheme keyword as
+``hello'), `DIALOG_IFILE` (input file), `DIALOG_OFILE`, `DIALOG_CHOICE`
+(choice between different keystrings), `DIALOG_ONOFF` (boolean
+parameter), `DIALOG_COORD` (two floats--complex number)
 
    Set to corresponding DEF* field for default value. In case of files
-use string in the format `"[PREFIX]*[EXTENSION]"'. For type
-`DIALOG_CHOICE' set DEFSTR to pointer to array of strings terminated by
-`NULL' entry.
+use string in the format `"[PREFIX]*[EXTENSION]"`. For type
+`DIALOG_CHOICE` set DEFSTR to pointer to array of strings terminated by
+`NULL` entry.
 
-   To write dialog structures again use macros defined in `xmenu.h'
+   To write dialog structures again use macros defined in `xmenu.h`
 like:
+
+```
      DIALOGSTR(question,default)
    The definition should look like:
 
@@ -2668,9 +2569,9 @@ like:
        DIALOGFLOAT ("Angle:", 0),
        {NULL}
      };
+```
 
-Modifying registry
-==================
+### Modifying registry
 
  - Function: void menu_add (menuitem *ITEM, int N);
      Add array of N items to the database.
@@ -2678,8 +2579,7 @@ Modifying registry
  - Function: void menu_delete (menuitem *ITEMS, int N);
      Remove array of N items from database.
 
-Querying registry
-=================
+### Querying registry
 
  - Function: menuitem* menu_findkey (char *KEY, char *ROOT);
      Find item for given key. ROOT is menu where to start (submenus are
@@ -2692,7 +2592,7 @@ Querying registry
      Long name for the short name of menu
 
  - Function: menuitem* menu_item (char *MENU, int N);
-     Nth entry of the MENU. Return `NULL' if no more entries available.
+     Nth entry of the MENU. Return `NULL` if no more entries available.
 
  - Function: int menu_enabled (menuitem *ITEM, struct uih_context *C);
      Check whether given item is activated (for check-boxed and
@@ -2710,159 +2610,7 @@ Querying registry
      Check whether item is available as one of entries of ROOT (or it's
      submenus)
 
-
-File: xaosdev.info,  Node: index,  Prev: registry,  Up: Top
-
-Index of functions, variables, types and constants
-**************************************************
-
-* Menu:
-
-* alloc_buffers:                         driver.
-* ANIMATION:                             filters.
-* C256 <1>:                              filters.
-* C256:                                  driver.
-* CHANGED:                               filters.
-* createfilter:                          filters.
-* display:                               driver.
-* ethreads:                              xthreads.
-* filter:                                filters.
-* filteraction:                          filters.
-* FIXEDCOLOR <1>:                        filters.
-* FIXEDCOLOR:                            driver.
-* flip_buffer:                           driver.
-* flush:                                 driver.
-* free_buffers:                          driver.
-* FULLSCREEN:                            driver.
-* getinstance:                           filters.
-* getsize:                               driver.
-* GRAYSCALE <1>:                         filters.
-* GRAYSCALE:                             driver.
-* image <1>:                             filters.
-* image:                                 design.
-* INEXACT:                               filters.
-* inherimage:                            filters.
-* inhermisc:                             filters.
-* init:                                  driver.
-* initdata:                              filters.
-* MASK1BPP:                              filters.
-* MAXCONDS:                              xthreads.
-* MAXSEMAPHORS:                          xthreads.
-* menu_add:                              registry.
-* menu_available:                        registry.
-* MENU_CDIALOG:                          registry.
-* menu_delete:                           registry.
-* MENU_DIALOG:                           registry.
-* menu_enabled:                          registry.
-* menu_findcommand:                      registry.
-* menu_findkey:                          registry.
-* menu_fullname:                         registry.
-* menu_getdialog:                        registry.
-* menu_havedialog:                       registry.
-* MENU_INT:                              registry.
-* menu_item:                             registry.
-* MENU_NOPARAM:                          registry.
-* MENU_STRING:                           registry.
-* MENU_SUBMENU:                          registry.
-* menudialog:                            registry.
-* MENUFLAG_ATSTARTUP:                    registry.
-* MENUFLAG_CHECKBOX:                     registry.
-* MENUFLAG_DIALOGATDISABLE:              registry.
-* MENUFLAG_INCALC:                       registry.
-* MENUFLAG_INTERRUPT:                    registry.
-* MENUFLAG_NOMENU:                       registry.
-* MENUFLAG_NOOPTION:                     registry.
-* MENUFLAG_NOPLAY:                       registry.
-* MENUFLAG_RADIO:                        registry.
-* menuitem:                              registry.
-* MENUNOP:                               registry.
-* mousetype:                             driver.
-* nthreads:                              xthreads.
-* P_FLOAT:                               driver.
-* P_NUMBER:                              driver.
-* P_STRING:                              driver.
-* P_SWITCH:                              driver.
-* palette:                               design.
-* params:                                driver.
-* PIXELSIZE:                             driver.
-* print:                                 driver.
-* processevents:                         driver.
-* RANDOM_PALETTE_SIZE:                   driver.
-* requirements:                          filters.
-* RESIZE_COMMAND:                        driver.
-* RESOLUTION:                            driver.
-* SCREENSIZE:                            driver.
-* set_color:                             driver.
-* set_range:                             driver.
-* timeemulator:                          timerlib.
-* tl_add_timer:                          timerlib.
-* tl_create_group:                       timerlib.
-* tl_create_timer:                       timerlib.
-* tl_elpased:                            timerlib.
-* tl_emulate_timer:                      timerlib.
-* tl_free_emulator:                      timerlib.
-* tl_free_group:                         timerlib.
-* tl_free_timer:                         timerlib.
-* tl_lookup_timer:                       timerlib.
-* tl_process_group:                      timerlib.
-* tl_reset_timer:                        timerlib.
-* tl_resume_timer:                       timerlib.
-* tl_set_handler:                        timerlib.
-* tl_set_interval:                       timerlib.
-* tl_set_multihandler:                   timerlib.
-* tl_sleep:                              timerlib.
-* tl_slowdown_timer:                     timerlib.
-* tl_stop_timer:                         timerlib.
-* tl_unemulate_timer:                    timerlib.
-* tl_update_time:                        timerlib.
-* TRUECOLOR <1>:                         filters.
-* TRUECOLOR:                             driver.
-* TRUECOLOR24 <1>:                       filters.
-* TRUECOLOR24:                           driver.
-* TRUECOLOR32 <1>:                       filters.
-* TRUECOLOR32:                           driver.
-* UI_C256:                               driver.
-* ui_driver:                             driver.
-* UI_FIXEDCOLOR:                         driver.
-* UI_GRAYSCALE:                          driver.
-* UI_TRUECOLOR:                          driver.
-* UI_TRUECOLOR24:                        driver.
-* UI_TRUECOLOR32:                        driver.
-* uninit:                                driver.
-* UPDATE_AFTER_RESIZE:                   driver.
-* xshl_line:                             eui.
-* xth_bgjob:                             xthreads.
-* xth_function:                          xthreads.
-* xth_init:                              xthreads.
-* xth_lock:                              xthreads.
-* xth_nthread:                           xthreads.
-* xth_sleep:                             xthreads.
-* xth_sync:                              xthreads.
-* xth_uninit:                            xthreads.
-* xth_unlock:                            xthreads.
-* xth_wakeall:                           xthreads.
-* xth_wakeup:                            xthreads.
-
-
-
-Tag Table:
-Node: Top501
-Node: design1475
-Node: driver9067
-Node: gui-driver25868
-Node: eui32613
-Node: ui-helper43320
-Node: xthreads47876
-Node: filters52923
-Node: algorithm69506
-Node: timerlib89511
-Node: registry99566
-Node: index111446
-
-End Tag Table
-
-Adding Built-in Formulas
-========================
+## Adding Built-in Formulas
 
 .. highlight:: c
 
@@ -2871,12 +2619,12 @@ and how to add one.
 
 Built-in formulas are defined in :file:`/src/engine/formulas.c`. 
 
-Defining the Formula
---------------------
+### Defining the Formula
 
 Each formula is defined by a block of ``#defines``, followed by ``#include "docalc.c"``, 
 like this::
 
+```
 	#ifdef __i386__
 	#define UNCOMPRESS
 	#endif
@@ -2898,12 +2646,12 @@ like this::
 	#define RANGE 2
 	#define RPIP
 	#include "docalc.c"
+```
 
 Every time you include :file:`docalc.c`, it means something different depending
 on how you have defined the macros. 
 
-Adding the Formula Description
-------------------------------
+### Adding the Formula Description
 
 After you have defined the macros, there are two other things are to do:
 
@@ -2937,8 +2685,7 @@ other formula descriptions.
 	16. some FLAGS, (I still don't know what they mean.)
 
 
-Adding Function Calls to the Formula
-------------------------------------
+### Adding Function Calls to the Formula
 
 When this is done, you must put your new functions in the four switch commands at the end of the file.
 
