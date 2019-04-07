@@ -18,7 +18,7 @@ Pan | `Center` or `Left+Right` | `Shift+Click`
 
 On Macs with a single button mouse, use the Mac equivalents to simulate the other buttons.  XaoS offers two additional ways to pan on a Mac:
 
-* On a Mac laptop, `swipe two fingers` across your trackpad to pan in any direction.  
+* On a Mac laptop, swipe two fingers across your trackpad to pan in any direction.  
 * If you have a Mighty Mouse, you can pan the image using your scroll ball.
 
 **Note**: The behavior of the mouse buttons can change when special modes are enabled. 
@@ -66,7 +66,7 @@ shortcut keys are displayed next to the menu items they trigger.
 
 XaoS has many built-in animated tutorials that will teach you about Fractals
 and demonstrate all of it's features. These tutorials are accessible through
-the help menu.  For each tutorial, you can watch the whole story, or skip to
+the *Help* menu.  For each tutorial, you can watch the whole story, or skip to
 the part you're interested.
 
 ## Autopilot
@@ -89,7 +89,7 @@ fractals are calculated.
 
 Different mathematical formulas yield very different fractals.  XaoS supports many
 formulae other than the Mandelbrot set. These formulas can be selected from the 
-`Fractal->Formula` menus. You may also change formula using number keys `0`-`9`
+*Fractal->Formula* menus. You may also change formula using number keys `0`-`9`
 or `SHIFT`+*letters*. 
 
 key | formula
@@ -171,28 +171,27 @@ for a while, and the details will fill in again.  Zooming out is generally slowe
 To make fractals more interesting, different coloring modes for points outside
 the set are provided. "Classical coloring mode" uses the number of iterations
 that the orbit required to escape to (nearly) infinity. You can change this
-mode from the `Fractal menu` or by pressing `c` To see more about coloring
-modes, try the tutorial on :tutor:`Incoloring modes <incolor.xaf>` from
-the XaoS features overview.
+mode from the *Fractal* menu or by pressing `c` To see more about coloring
+modes, try the tutorial on *Incoloring modes* from the XaoS features overview.
 
 Those cryptic names for coloring modes are mathematical formulae, where
-**iter** means number of iterations, **real** means real coordinate of last
-orbit, and **imag** means imaginary coordinate of last orbit.
+*iter* means number of iterations, *real* means real coordinate of last
+orbit, and *imag* means imaginary coordinate of last orbit.
 
 ### In-coloring mode
 
 In-coloring mode is similar to out-coloring, except that it changes how things
-inside the set are displayed. This can also be changed from the `Fractal`
+inside the set are displayed. This can also be changed from the *Fractal*
 menu or by pressing `f`.
 
-You might also want to see the tutorial on :tutor:`Out-coloring modes <outcolor.xaf>` from the XaoS features overview.
+You might also want to see the tutorial on *Out-coloring modes* from the XaoS features overview.
 
 ### Planes
 
 All fractals displayed by XaoS are functions with a complex parameter. It can
 be displayed in the normal complex plane, where x is the real part of the
 number, and y is the imaginary part; but it can also be displayed in a number
-of other planes. You can select the plane to use from the `Fractal` menu, or
+of other planes. You can select the plane to use from the *Fractal* menu, or
 by pressing `i`.
 
 Like the coloring modes, planes have cryptic names. You guessed it, they're
@@ -223,15 +222,15 @@ find one you like.
 
 This is a very old trick that makes the Mandelbrot set a little flashier. You
 may enable or disable it using Y. In the truecolor modes you need to enable the
-:ref:`palette emulator filter <palettef>` first. This is done via the E key, or
-from the filter menu.
+*palette emulator* filter first. This is done via the `e` key, or
+from the *Filter* menu.
 
 ### Filters
 
 Many interesting effects are done by post-calculation filters.
 XaoS has filters that do everything from embossing, through motion-blurring,
 right through to turning the fractal into a stereogram. To enable them use the
-filter menu or press `e`.
+*Filter* menu or press `e`.
 
 ## Changing resolution
 
@@ -244,7 +243,7 @@ the full screen drivers, or simply by resizing the XaoS window.
 
 XaoS sometimes has more than one driver available. You may change it on the fly
 in case you want a different one. For example, XaoS started in X11 can be
-switched at runtime to use the AA driver. This can be done from the UI menu.
+switched at runtime to use the AA driver. This can be done from the *UI* menu.
 
 This action is bit dangerous, because XaoS can crash during initialization if
 there is some problem with the driver; XaoS tries to initialize a new
