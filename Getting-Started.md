@@ -26,7 +26,7 @@ If you enable rotation, the first button is used to rotate the image. Also,
 in fast Julia mode, the first button is used to change the seed.
 
 Many commonly-used functions in XaoS are accessible using keyboard shortcuts. 
-These shortcuts do not use any modifier keys such as CTRL or ALT.
+Unlike most programs, these shortcuts do not use any modifier keys such as `ctrl` or `alt`.
 
 key | function
 -- | --
