@@ -24,23 +24,23 @@ Animation root menu.
 
 ## File
 
-- [Load](#load-xaos-position-file)
-- [Save](#save-xaos-position-file)
-- [Record](#record-animation)
-- [Replay](#replay-animation)
+- [Load](#load)
+- [Save](#save)
+- [Record](#record)
+- [Replay](#replay)
 - [Save image](#save-image)
 - [Load random example](#load-random-example)
 - [Save configuration](#save-configuration)
 - [Quit](#quit)
 
-### Load XaoS position file
+### Load
 
 Load a XaoS position file (`*.xpf`). 
 See the [format description](#format) for more information.
 
 **Available as**: menu item, command line option
 
-### Save XaoS position file
+### Save
 **Syntax**: `(savepos file)`
 
 Save current state to a XaoS position file (`*.xpf`). This file is
@@ -50,7 +50,7 @@ See the [format description](#format) for more information.
 
 **Available as**: menu item, command line option, command
 
-### Record animation
+### Record
 **Syntax**: `(record bool [ file ])`
 
 Toggle recording to a XaoS animation file (`*.xaf`). This file is
@@ -62,7 +62,7 @@ From the scripting language, `(record #t)` enables recording, and
 
 **Available as**: menu item, command line option, command
 
-### Replay animation
+### Replay
 
 Replay a XaoS animation file (`.xaf`).
 
@@ -150,33 +150,37 @@ This menu contains all functions related to fractal parameters and display;
 you can change things like the formula used, coloring modes, seeds and much
 else.
 
-- [Formulae](#formula)
-- [Incoloring mode]()
-- Outcoloring mode
-- Plane
-- Palette
-- Mandelbrot mode
-- Perturbation
-- View
-- Reset to defaults
-- True-color coloring modes
+- [Formulae](#formulae)
+- [More Formulae](#formulae)
+- [Incoloring mode](#inside-coloring-mode)
+- [Outcoloring mode](#outside-coloring-mode)
+- [True-color coloring modes](#truecolor-coloring-mode)
+- [Plane](#plane)
+- [Palette](#palette)
+- [Mandelbrot mode](#mandelbrot-julia-mode)
+- [Perturbation](#perturbation)
+- [View](#view)
+- [Reset to defaults](#reset-to-defaults)
 
 ### Formulae
 
-Each escape time fractal has its own formula. XaoS supports the following
-formulae:
+**Syntax**: `(formula keyword)`
 
-- [Mandelbrot](#mandelbrot)
-- [Mandelbrot^3](#mandelbrot3--mandelbrot6-and-mandelbrot9)
-- [Mandelbrot^4](#mandelbrot3--mandelbrot6-and-mandelbrot9)
-- [Mandelbrot^5](#mandelbrot3--mandelbrot6-and-mandelbrot9)
-- [Mandelbrot^6](#mandelbrot3--mandelbrot6-and-mandelbrot9)
+Set the current fractal formula. `keyword` should be one of the
+following:
 
-- [Octal](#octal)
-- [Newton](#newton)
-- [Barnsley1](#barnsley1)
-- [Phoenix](#phoenix)
-- [Magnet](#magnet)
+value | meaning
+-- | --
+'mandel | Standard Mandelbrot set
+'mandel3 | Mandelbrot set, power 3
+'mandel4 | Mandelbrot set, power 4
+'mandel5 | Mandelbrot set, power 5
+'mandel6 | Mandelbrot set, power 6
+'newton | Newton's approximation method
+'barnsley | First Barnsley's formula
+'octo | Fractint's octo
+'phoenix | Phoenix
+'magnet | Magnet
 
 #### Mandelbrot
 
@@ -202,7 +206,7 @@ This is a less well-known fractal that Thomas discovered in Fractint.
 It has an interesting shape when displayed in the alternative 
 - planes. See the *tutorial chapter*.
 
-**Available as**: menu item, command line option
+**Available as**: command, menu item, command line option
 
 #### Newton
 
@@ -239,27 +243,6 @@ See the *tutorial chapter*.
 
 **Available as**: menu item, command line option
 
-### Formula
-**Syntax**: `(formula keyword)`
-
-Set the current fractal formula. `keyword` should be one of the
-following:
-
-value | meaning
--- | --
-'mandel | Standard [Mandelbrot set](#mandelbrot).
-'mandel3 | [Mandelbrot set, power 3](#mandel3).
-'mandel4 | Mandelbrot set, power 4
-'mandel5 | Mandelbrot set, power 5
-'mandel6 | Mandelbrot set, power 6
-'newton | [Newton's approximation method](#newton).
-'barnsley | [First Barnsley's formula](#barnsley).
-'octo | [Fractint's octo](#octal).
-'phoenix | [Phoenix](#phoenix).
-'magnet | [Magnet](#magnet).
-
-**Available as**: command
-
 ### Inside coloring mode
 **Syntax**: `(incoloring integer)`
 
@@ -294,8 +277,7 @@ value | meaning
 7 | *sin(real^2-imag^2)*
 8 | *atan(real*imag*creal*cimag)*
 9 | squares
-10 | Truecolor. To set exact parameters for truecolor coloring use the
--  command.
+10 | Truecolor. To set exact parameters for truecolor coloring use the command.
 
 **Available as**: command line option, command
 
@@ -627,14 +609,13 @@ played with the same settings in effect.
 This menu contains functions that control calculation parameters such as
 the maximum iteration count and periodicity checking.
 
-- Solid guessing
-- Dynamic resolution
-- Periodicity checking
-- Iterations
-- Bailout
-- Fast Julia mode
-- Dynamic resolution
-- Rotation
+- [Solid guessing](#solid-guessing-range)
+- [Dynamic resolution](#dynamic-resolution)
+- [Periodicity checking](#periodicity-checking)
+- [Iterations](#iterations)
+- [Bailout](#bailout)
+- [Fast Julia mode](#fast-julia-mode)
+- [Rotation](#rotation)
 
 ### Solid guessing range
 **Syntax**: `(range integer)`
@@ -806,19 +787,17 @@ can do things like motion blurring, edge detection, emulation of palettes
 or truecolor on displays that can't handle them, and such things. There is
 a *tutorial chapter* about them.
 
-- Filter command
-- Edge detection
-- Edge detection2
-- Starfield
-- Random dot stereogram
-- Interlace filter
-- Motion blur
-- Emboss
-- Palette emulator
-- Antialiasing
-- Truecolor emulator
+- [Edge detection](#edge-detection)
+- [Edge detection2](#edge-detection2)
+- [Starfield](#starfield)
+- [Random dot stereogram](#random-dot-stereogram)
+- [Interlace filter](#interlace-filter)
+- [Motion blur](#motion-blur)
+- [Emboss](#emboss)
+- [Palette emulator](#palette-emulator)
+- [Antialiasing](#antialiasing)
+- [Truecolor emulator](#truecolor-emulator)
 
-### Filter command
 **Syntax**: `(filter keyword bool)`
 
 This command is used to enable or disable [filters](#mfilter).
@@ -1018,12 +997,12 @@ as a real truecolor display).
 This menu contains functions to control the user interface layer of XaoS:
 zooming speed, the autopilot, realtime status information, and so on.
 
-- Autopilot
-- Recalculate
-- Interrupt
-- Zooming speed
-- Status
-- Ministatus
+- [Autopilot](#autopilot)
+- [Recalculate](#recalculate)
+- [Interrupt](#interrupt)
+- [Zooming speed](#zooming-speed)
+- [Status](#status)
+- [Ministatus](#ministatus)
 
 ### Autopilot
 **Syntax**: `(autopilot bool)`
@@ -1105,16 +1084,15 @@ much you are zoomed and the framerate.
 ## Misc
 Miscellaneous functions.
 
-- Command
-- Render animation
-- Clear screen
-- Display fractal
-- Display text
-- Color
-- Horizontal text position
-- Vertical text position
-- Text position
-- Message
+- [Command](#command)
+- [Render animation](#render-anmiation)
+- [Clear screen](#clear-screen)
+- [Display fractal](#display-fractal)
+- [Display text](#display-text)
+- [Color](#color)
+- [Horizontal text position](#horizontal-text-position)
+- [Vertical text position](#vertical-text-position)
+- [Message](#message)
 
 ### Command
 
