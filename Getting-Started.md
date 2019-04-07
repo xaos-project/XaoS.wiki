@@ -117,15 +117,14 @@ SHIFT-M | Koch Snowflake
 
 ### Mandelbrot/Julia switching
 
-Most of the fractals displayed by XaoS (currently all of them) have two forms:
-Mandelbrot and Julia. Every point in a Mandelbrot set has its own Julia set. To
-see more about this correspondence, try the tutorial on Julia sets from the 
-Introduction to fractals.
+Most of the fractals displayed by XaoS have two forms: Mandelbrot and Julia. 
+Every point in a Mandelbrot set has its own Julia set. To see more about 
+this correspondence, try the tutorial on Julia sets from the Introduction to fractals.
 
 In the Mandelbrot mode, you can get a corresponding Julia by moving the mouse
-to an interesting point and pressing `m`. To get back press `m` again. Some
-fractals (Barnsley and phoenix) are already in their Julia versions, because
-the Mandelbrot ones are boring. But by pressing `m` in such fractal you should
+to an interesting point and pressing `m`. To switch back press `m` again. Some
+fractals (Barnsley and Phoenix) are already in their Julia versions, because
+the Mandelbrot forms are boring. But by pressing `m` in such fractal you should
 get the Mandelbrot version, and by choosing another point as the base point and
 pressing M again you should get a completely different fractal. The most
 interesting points for Julia sets are at the boundaries of the Mandelbrot set.
