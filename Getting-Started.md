@@ -34,8 +34,8 @@ Key | Function
 `Left` / `Right` | increase/decrease iterations
 `q` | quit
 `u` | undo last change
-`f` | incoloring mode
-`c` | outcoloring mode
+`f` | in-coloring mode
+`c` | out-coloring mode
 `e` | filter
 `i` | plane
 `d` | default palette
@@ -65,9 +65,9 @@ shortcut keys are displayed next to the menu items they trigger.
 ## Animated Tutorials
 
 XaoS has many built-in animated tutorials that will teach you about Fractals
-and demonstrate all of it's features. These tutorials are accessible through
+and demonstrate many of its features. These tutorials are accessible through
 the **Help** menu.  For each tutorial, you can watch the whole story, or skip to
-the part you're interested.
+the part you're interested in.
 
 ## Autopilot
 
@@ -201,7 +201,7 @@ complex plane (to calculate the Mandelbrot set) you simply use the coordinates
 as mu. Lambda is another plane that can be converted to mu using a similar
 formula.
 
-plane | description
+Plane | Description
 -- | --
 mu | normal mode.
 1/mu | Inversion: infinity goes to 0 and 0 goes to infinity.
@@ -211,7 +211,7 @@ lambda | Lambda plane.
 1/lambda-1 | Inversion with moved center.
 1/(mu-1.40115) | A very interesting mode for the Mandelbrot set. It makes small things big, so you can browse the set's details easily.
 
-### Palette
+### Palettes
 
 If you think that the default XaoS colors are ugly or you are just bored by
 them you can change it by pressing `p`. XaoS will automatically generate random
