@@ -299,53 +299,61 @@ possible.  You need to write just few functions to fill following table:
 
 Ui uses following functions to communicate with driver:
 
- - Function: init
+ - *Function:* `init`
+
      function that initializes driver and returns 1 if success and 0 if
      fail
 
- - Function: getsize (INT *WIDTH, INT *HEIGHT)
+ - *Function:* `getsize (INT *WIDTH, INT *HEIGHT)`
+
      returns size of screen(window) x and y
 
- - Function: processevents (INT WAIT, INT *X,INT *Y, INT *BUTTONMASK,
-          INT &KEYS)
+ - *Function:* `processevents (INT WAIT, INT *X,INT *Y, INT *BUTTONMASK, INT &KEYS)`
+
      gets new keyboard/mouse events. parameters:
-    WAIT
+ 
+    - `WAIT`
           if 1 function can wait for next event otherwise just lookup if
                     something came. This is useful on multi-tasked os
           where xaos 	   does not eats unnecesaru CPU.
 
-    *X,*Y
+    - `*X,*Y`
           here returns current positions of mouse
 
-    *B
+    - `*B`
           returns mask of `BUTTON1`,`BUTTON2`,`BUTTON3` for mouse
           buttons
 
-    *K
+    - `*K`
           returns mask for cursor keys
-         `1`
+         
+         - `1`
                left
 
-         `2`
+         - `2`
                right
 
-         `4`
+         - `4`
                up
 
-         `8`
-               down             function also calls `ui_key` (ASCII
-     character) and ui_resize if required.      For special keys use
-     `UIKEY_UP`, `UIKEY_DOWN`, etc. See     `ui.h` for complete lists
-     of this constants.
+         - `8`
+               down
+    
+    function also calls `ui_key` (ASCII character) and ui_resize if required.
+    
+    For special keys use `UIKEY_UP`, `UIKEY_DOWN`, etc. See `ui.h` for complete lists
+    of this constants.
 
-     note in case of problems freeing/allocating inside processevents
-     you may     call `ui_call_resize` that calls resize later outside
-     this function
+    note in case of problems freeing/allocating inside processevents
+    you may call `ui_call_resize` that calls resize later outside
+    this function
 
- - Function: uninit
+ - *Function:* `uninit`
+
      Unitialises driver--called before exit.
 
- - Function: set_range (UI_PALETTE *PALETTE, INT START, INT END)
+ - *Function:* `set_range (UI_PALETTE *PALETTE, INT START, INT END)`
+
      This is an preffered way to set palette (second way is `set_color`)
      when `imagetype` is `UI_C256` (256 color with palette) one of this
      two functions is required. In truecolor modes they are unused. In
@@ -358,7 +366,8 @@ Ui uses following functions to communicate with driver:
      blue. `0` means black and `255` means full intensity. Use `NULL`
      if your driver don't support this call.
 
- - Function: set_color (INT R, INT G, INT B, INT INIT)
+ - *Function:* `set_color (INT R, INT G, INT B, INT INIT)`
+
      This is an secondary way, that should be used at platforms w/o
      direct   palette access (like X11 or static color schemes). It
      receives RGB value   of color, and returns index of color cell
@@ -367,7 +376,8 @@ Ui uses following functions to communicate with driver:
      `set_color` is expected to free all color   entries previously
      allocated. Use `NULL` if your driver don't support   this call
 
- - Function: print (INT `x`,INT `y`, CHAR *`text`)
+ - *Function:* `print (INT `x`,INT `y`, CHAR *`text`)`
+
      prints text to screen at position x/y. This function is a bit
      archaistic   (XaoS now uses in the most cases its own functions
      drawing directly to the   buffer), but in some
@@ -376,43 +386,51 @@ Ui uses following functions to communicate with driver:
      you might rely, that first allocated color is always black and
      second   is white.
 
- - Function: display (VOID)
+ - *Function:* `display (VOID)`
+
      displays current buffer to screen
 
- - Function: alloc_buffers (CHAR **BUFFER1,CHAR **BUFFER2)
+ - *Function:* `alloc_buffers (CHAR **BUFFER1,CHAR **BUFFER2)`
+
      allocs two buffers that can hold screen size bitmap.    Also sets
      current buffer to BUFFER1. Since version 2.1 returns scan-line
      size in bytes(usually width) and 0 if fail. This is useful on
      systems, that   allocated bitmap bigger than
      window/screen(dividable by 4 or so)
 
- - Function: free_buffers (CHAR *BUFFER1, CHAR *BUFFER2)
+ - *Function:* `free_buffers (CHAR *BUFFER1, CHAR *BUFFER2)`
+
      frees allocated buffers
 
- - Function: flip_buffer (VOID)
+ - *Function:* `flip_buffer (VOID)`
+
      flips buffers--set current buffer to other one
 
- - Function: flush (VOID)
+ - *Function:* `flush (VOID)`
+
      This function should be used by drivers with buffered output to
      flush   output buffers. Other driver should set it to NULL.
 
- - Function: mousetype (INT TYPE)
+ - *Function:* `mousetype (INT TYPE)`
+
      This function is used to change mouse cursor. It receives
      following values:
-    `NORMALMOUSE`
+
+    - `NORMALMOUSE`
           This mouse is usually displayed at screen, when UI waits for
           user      commands
 
-    `WAITMOUSE`
+    - `WAITMOUSE`
           This mouse is displayed when UI is busy(should be famous wait
           clocks)      or you may use mouse defined in
           ui_dos--mandelbrot set
 
-    `REPLAYMOUSE`
+    - `REPLAYMOUSE`
           This mouse is displayed during replay. Should be none at
           fullscreen      drivers, since blinking mouse cursor during
           replay looks ugly. At      windowed system disabling mouse
           looks ugly, so it should be some funny      cursor.
+    
      You should use NULL if your driver don't support this.
 
 ### Other information
@@ -421,88 +439,97 @@ Ui uses following functions to communicate with driver:
 All this values can be changed by init functions in case they are
 unknown before.
 
-TEXTHEIGHT, TEXTWIDTH
+- `TEXTHEIGHT, TEXTWIDTH`
+
      width and height of your font
 
-PALETTESTART, PALETTEEND
+- `PALETTESTART, PALETTEEND`
      First and last palette entry, that should be changed. This you
      should use   to avoid changing of entries reserved for window
      system, text, mouse etc.
 
-RMASK, GMASK, BMASK
+- `RMASK, GMASK, BMASK`
+
      This fields are used in truecolor modes to specify, where each
      color is   defined
 
-MAXENTRIES;
+- `MAXENTRIES`
      Number of allocatable entries. Normally should be
      PALETTESTART-PALETTEEND
 
-IMAGETYPE
+- `IMAGETYPE`
+
      defines type of image. Should be one of following values:
-    `UI_C256`
+
+    - `UI_C256`
           classical 256 color with palette scheme used by most older
           graphics     adapters. You should use it also for
           static-color schemes but they are     not supported well in
           current version.
 
-    `UI_TRUECOLOR`
+    - `UI_TRUECOLOR`
           32bpp truecolor mode
 
-    `UI_TRUECOLOR24`
+    - `UI_TRUECOLOR24`
           24bpp truecolor mode.
 
-    `UI_TRUECOLOR16`
+    - `UI_TRUECOLOR16`
           16bpp truecolor mode
 
    FOLLOWING PART IS NOT REQUIRED TO MAKE FIRST VERSION OF DRIVER
 WORKING.  so you may skip to REGISTERING DRIVER for first read and
 return here later.
 
-PARAMS
+- `PARAMS`
+
      Using this you may define command line options for you driver.
 
      They are defined using params structure like:
+     
+     ```
             static struct params params[]={
               {"-mode",P_NUMBER,&defmode,
                 "Select graphics mode(same number as in interactive menu)"},
               {NULL,0,NULL,NULL}  /*this is MUST be last option field*/
             };
+    ```
 
      every line is one parameters. List ends with `{NULL,0,NULL,NULL}`.
       First filed is option name.    Second field is type of parameter:
-    `P_SWITCH`
+    
+    - `P_SWITCH`
           no parameter--variable is just set to 1 if option
 
-    `P_NUMBER`
+    - `P_NUMBER`
           integer number
 
-    `P_STRING`
+    - `P_STRING`
           string
 
-    `P_FLOAT`
+    - `P_FLOAT`
           floating point number (variable is float)     Third is
      pointer to variable that is changed if option is set.    It is for
      example `int*` for `P_NUMBER` or `P_SWITCH` and so on..    Last
      one is help text. Displayed by `ui -h`
 
-WIDTH,HEIGHT
+- `WIDTH,HEIGHT`
      see FLAGS. May be set to `0.0, 0.0` for the beginning
 
-MAXWIDTH,MAXHEIGHT
+- `MAXWIDTH,MAXHEIGHT`
      see FLAGS. May be set to 0,0 for the beginning
 
-FLAGS
+- `FLAGS`
      This variable says more about your driver. You may start with
      value 0.    But for final version it is recommended to read
      following chapter carefully.
 
      Flags are uppercase constants and should be set by following way:
 
-     `ASYNC_PALETTE | RANDOM_PALETTE_SIZE`
+    - `ASYNC_PALETTE | RANDOM_PALETTE_SIZE`
 
      following switches are supported:
 
-    `RANDOM_PALETTE_SIZE`
+    - `RANDOM_PALETTE_SIZE`
           random size of palette. This is used in X where palette is
           shared between     programs. By default xaos allocates all
           available colors up to 256. This     is not very nice to
@@ -512,11 +539,11 @@ FLAGS
           Also when this variable is off XaoS expects that allays same
           number of     colors is available.
 
-    `UPDATE_AFTER_RESIZE`
+    - `UPDATE_AFTER_RESIZE`
           recalculate and redraw screen even if its size is not changed.
              In case that resize procedure destroys data in buffers
 
-    `RESIZE_COMMAND`
+    - `RESIZE_COMMAND`
           Some drivers (mainly the fullscreen ones) may in the function
           `get_size`     ask user for the size and color depth. It
           should be nice to let user change this parameter     at
@@ -529,27 +556,29 @@ FLAGS
           want to make     some size selection dialog in the standard
           way, or let XaoS add his default     one. And this is done by
           this flag. See for example SVGAlib or DOG driver.
-     Screen/window size informations:
+     
+- Screen/window size informations:
 
      Xaos needs to know exact size of displayed images. This is required
         for random dot stereo-grams and also for keeping fractals in
      their shape     (do not make them wide on 640x200 resolution etc.)
         So minimally one of the following values should be defined.
       (they are sorted in order I prefer them)
-    `SCREENSIZE`
+
+    - `SCREENSIZE`
           values width/height specifies exact size of screen/window in
           centimeters
 
-    `PIXELSIZE`
+    - `PIXELSIZE`
           values width/height specifies exact size of one pixel in
           centimeters      This is better for windowed environments
           where window size is often changed
 
-    `FULLSCREEN`
+    - `FULLSCREEN`
           driver runs fullscreen. XaoS automatically uses default
           screen size      (29.0cm x 21.5cm)
 
-    `RESOLUTION`
+    - `RESOLUTION`
           driver does not know exact screen size. But knows resolution
           used.       (it is in variables width/height) XaoS
           automatically calculates      pixel width
@@ -557,18 +586,17 @@ FLAGS
      Of course default width and height can be changed by command line
      options.     You may also use combinations like:
 
-    `SCREENSIZE | FULLSCREEN`
+    - `SCREENSIZE | FULLSCREEN`
           the best for fullscreen drivers
 
-    `PIXELSIZE | RESOLUTION`
+    - `PIXELSIZE | RESOLUTION`
           the best for windowed drivers
 
-    `FULLSCREEN`
+    - `FULLSCREEN`
           for fullscreen drivers than have no idea about screen size...
-                do not forget to set WIDTH, HEIGHT, MAXWIDTH,
-     MAXHEIGHT fields if required.
+                do not forget to set WIDTH, HEIGHT, MAXWIDTH, MAXHEIGHT fields if required.
 
-GUI_DRIVER
+- `GUI_DRIVER`
      See next section for description.
 
 ### Registering driver
@@ -699,6 +727,8 @@ Once array is filled, call `ui_menuactivate(item, p)`.
 implement it you might eighter convert XaoS help file to some native
 format, or use xshl library to render help page for you. To render xshl
 page use:
+
+```
      #include <xshl.h>
      xshl_line *lines;
      int getwidth (void *data, int flags, char *text)
@@ -719,17 +749,25 @@ page use:
      lines = help_make (name, getwidth, textheight, largetextheight);
      if (lines == NULL)
        lines = help_make ("main", getwidth, textheight, largetextheight);
+```
+
    Now you might use `lines` to draw the help. It is pointer to the
 arraw of structures:
+
+```
      struct xshl_line {
        int y;
        struct xshl_item *first;
      };
+```
+
    `y` is possition of the line from beggining of text and first is
 pointer to the blocks of texts on the line. Last line contains NULL
 pointer in the first section.
 
    `first` is linked list of the structures:
+
+```
      struct xshl_item {
        struct xshl_context c;
        char *text;
@@ -737,13 +775,18 @@ pointer in the first section.
        int width;
        struct xshl_item *next;
      };
+```
 
    you might draw text `text` on the possition `x` (and `y` from the
 line record) using style described by `xshl_context`:
+
+```
      struct xshl_context {
      	  int flags;
      	  char *linktext;
      };
+```
+    
    `flags` have same meaning as in `getwidth` section. `linktext` is
 name of the next help page in case field have XSHL_LINK atribute.
 
@@ -844,7 +887,9 @@ slower.
    So the proper calling sequence for the user interface under X should
 look like:
 
+```
      xaos -nogui -print_menus -windowid <id> -share -pipe - [OTHER OPTIONS]
+```
 
 ### Parsing the menu structure
 
@@ -855,7 +900,10 @@ terminated by `endmenus`.
    The header starts with `menu` and then contains an identifier of menu
 and full name. Such as:
 
+
+```
      menu "fractal" "Fractal"
+```
 
    Then each entry has its own line. It starts by type, which should be
 `submenu` or `menuentry`.
@@ -916,34 +964,35 @@ with dialog specification very similar to menu specification.
 dialog entry per line is sent. it is started by `dialogentry` followed
 by question UI should display. The is type, which should be one of the
 following:
-`integer`
+
+- `integer`
      Integer number such as `123`
 
-`float`
+- `float`
      Floating point number such as `123.123`
 
-`string`
+- `string`
      String such as `"ahoj"`
 
-`keyword`
+- `keyword`
      String such as ``ahoj'. The keywords are mostly similar to string,
      except they can not contain space. They are used for example for
      specifying formula type. Strings are used for printing texts etc.
 
-`inputfile`
+- `inputfile`
 
-`outputfile`
+- `outputfile`
      Here UI should display file selection dialogs. With `outputfile`
      it is also good idea to check, whether file exist and in this case
      make some overwriting dialog too.
 
-`onoff`
+- `onoff`
      Boolean value (`#f`, or `#t`)
 
-`complex`
+- `complex`
      Complex value--two floating point numbers such as `123.123 123.123`
 
-`choice`
+- `choice`
      Choice between some keywords. Those keywords are send after
      `choice` in enclosed the `{` `}`.  Last information at the line is
 the default value in the same format as examples above. For files, the
@@ -951,6 +1000,7 @@ default value is in format `"[PREFIX]*[EXTENSION]"`.
 
    Some examples:
 
+```
      customdialog "uiview"
      dialogentry "center:" complex 0.000000 0.000000
      dialogentry "Radius:" float 0.000000
@@ -964,14 +1014,17 @@ default value is in format `"[PREFIX]*[EXTENSION]"`.
      customdialog "color"
      dialogentry "Color" choice {white black red }white
      enddialog
+```
 
    To activate function, send command which contain function name,
 possible `#t`/`#f` in check-boxes and parameters in the same order as
 in dialog, same format as in examples, separated by the space. Such as:
 
+```
      (uiview 0 0 0.5 0)
      (load "text.xpf")
      (color 'white)
+```
 
 ### Synchronization
 
@@ -980,8 +1033,10 @@ when user pressed a key, or loaded some file). So all changes are sent
 to GUI, wich should inform about this. They are sent to standard output
 in following format:
 
+```
      checkbox "name" on/off
      radio "name" on/off
+```
 
    So your GUI should parse this and change it's menus when necessary.
 
@@ -989,14 +1044,18 @@ in following format:
 (like when animation replay is active) root of menu structure should
 change. The XaoS sends command:
 
+```
      root "name"
+```
 
    Also user can press keys, which normally displayed menus, dialogs or
 help. Then XaoS sends commands:
 
+```
      menu "name"
      dialog "name"
      help "topic"
+```
 
    All this commands should be taken into account by GUI, or should be
 ignored.
@@ -1007,9 +1066,8 @@ ignored.
 simplify it's parsing I've made an xshl and help libraries. So making
 of help window should be quite easy. Just call help function:
 
- - Function: struct xshl_line *help_make (char *COMMAND, int GETWIDTH
-          (void *, int FLAGS, char *TEXT), int WIDTH, int SMALLHEIGHT,
-          int BIGHEIGHT);
+ - *Function:* `struct xshl_line *help_make (char *COMMAND, int GETWIDTH(void *, int FLAGS, char *TEXT), int WIDTH, int SMALLHEIGHT, int BIGHEIGHT);`
+   
    and you will receive of listings of text with positions, where to
 print into window.
 
@@ -1040,25 +1098,29 @@ overview of it's calls. Please ask me about details.
 image.  Palette is created using palette library calls `createpalette`.
 Creating truecolor palette should look like this:
 
+```
        struct palette *pal = createpalette (0, 0, TRUECOLOR, 0, 0, NULL,
                                             NULL, NULL, NULL);
+```
 
    For details about creating palettes see `ui.c` or ask me.
 
    To create image call:
 
+```
        struct *image img = create_image_mem (width, height, 2, pal,
                                              pixelwidth, pixelheight);
+```
 
    This creates image in the memory. If you want to create it in your
 own buffers, you might use `create_image_cont` or `create_image` calls.
 Again see `ui.c`.
 
    Then it is time to fire up main library:
-
+```
        struct uih_context *uih = uih_mkcontext (0, img, passfunc,
                                                 NULL, NULL);
-
+```
    The `passfunc` is called when engine is calculating. It might process
 events and display process information. It should look like this:
 
@@ -1089,7 +1151,9 @@ calculation.
    You also might load the catalog file in order to make tutorials
 working:
 
+```
        uih_loadcatalog (uih, "english");
+```
 
    Since this ui_helper library is fully functional and you might enter
 the main loop.
@@ -1104,6 +1168,7 @@ purposes too.
 
    Main loop should look like this:
 
+```
      while (1)
        {
          if (uih->display)
@@ -1119,6 +1184,7 @@ purposes too.
          }
          /*and repeat*/
        }
+```
 
 ### calling functions
 
@@ -1156,7 +1222,9 @@ loop as follows:
 
    This is done using:
 
+```
        uih_freecontext (uih);
+```
 
    One implementation of user interface at the top is ugly interface.
 See dirrectory `src/ui`. Another, much simpler is `render.c`, which does
@@ -1177,15 +1245,18 @@ to system library for threads.
 
    It has following variables:
 
- - Variable: ethreads
+ - *Variable:* `ethreads`
+
      This is set to 1 in case that threads are enabled
 
- - Variable: nthreads
+ - *Variable:* `nthreads`
+
      Number of threads
 
    It and following calls:
 
- - Function: void xth_init (int THREADS)
+ - *Function:* `void xth_init (int THREADS)`
+
      This function initializes threading library (starts threads, sets
      ETHREAD to 1 and NTHREADS to n. THREADS parameter should be set to
      0--auto-detection or number of threads users wants. In case threads
@@ -1197,11 +1268,13 @@ to system library for threads.
      calculation etc. and other tasks that are waiting to orders from
      main task. They also can't use functions from xthread library.
 
- - Function: void xth_uninit (void)
+ - *Function:* `void xth_uninit (void)`
+
      This function UN-initialize thread library--kills child threads,
      sets ETHREAD to 0 and NTHREADS to 1.
 
- - Function: void xth_function (xfunction *FUNCTION, void *data, int
+ - *Function:* `void xth_function (xfunction *FUNCTION, void *data, int`
+
           RANGE)
      This function is used in case, engine wants to perform some
      operation at image in parael. It is expected to wait until all
@@ -1220,13 +1293,15 @@ to system library for threads.
 
      This function is called approx. 5-10 times per frame
 
- - Function: void xth_sync (void)
+ - *Function:* `void xth_sync (void)`
+
      This functions waits until all threads are ready for next order
      from main task.
 
      This function is called approx 5-10 times per frame
 
- - Function: void xth_bgjob (xfunction *FUNCTION, void *DATA)
+ - *Function:* `void xth_bgjob (xfunction *FUNCTION, void *DATA)`
+
      This function is expected to behave as follows: look if there is
      any thread waiting for orders, if so, ask him to call FUNCTION
      with similar conventions as in xth_function except that range
@@ -1235,16 +1310,19 @@ to system library for threads.
 
      This function is called once per frame.
 
- - Function: void xth_nthread (struct taskinfo *S)
+ - *Function:* `void xth_nthread (struct taskinfo *S)`
+
      This function should be used to determine number of current
      thread. Do not use `taskinfo->n` instead since in case threads are
      disabled, it should be defined to 0 and that allows optimizer to
      perform better optimizations.  This function should be called by
      all threads.
 
- - Function: void xth_lock (int N)
+ - *Function:* `void xth_lock (int N)`
 
- - Function: void xth_unlock (int N)
+
+ - *Function:* `void xth_unlock (int N)`
+
      Lock/unlock lock number N. At least `MAXSEMAPHORS` locks must be
      available.
 
@@ -1254,14 +1332,16 @@ to system library for threads.
      line/row during zoom and once per approx 10 pixels during
      calculation of new image.
 
- - Function: void xth_sleep (int N, int L)
+ - *Function:* `void xth_sleep (int N, int L)`
+
      It is expected to atomically unlock lock L and sleep in queue N.
      At least `MAXCONDS` queues must be available.  After it is waked
      up, lock L again. This mechanism is used by calculation of new
      image algorithm, but it is designed to minimize its calls, so I
      expect they should be called once or twice.
 
- - Function: void xth_wakeup (int N)
+ - *Function:* `void xth_wakeup (int N)`
+
      Wake up some thread from queue N. Lock used by sleep calls is
      locked in this cases. Function should also wake up all threads if
      such operation is not supported by host API. With luck, this
@@ -1270,7 +1350,8 @@ to system library for threads.
      case of 50 threads but happens rarely at two or eight threads
      according to my tests.
 
- - Function: void xth_wakeall (int N)
+ - *Function:* `void xth_wakeall (int N)`
+
      Similar to wakeup but wake up all threads.
 
 ## Filters
@@ -1307,6 +1388,8 @@ like set_view. So in case you want to use XaoS as an calculation engine
 in your program this document is probably not for you.
 
    Each filter is defined by filter_action structures as follows:
+
+```
      struct filteraction {
        char *name;
        char *shortname;
@@ -1320,6 +1403,8 @@ in your program this document is probably not for you.
        void (*convertdown)(struct filter *f,int *x,int *y);
        void (*removefilter)(struct filter *f);
      };
+```
+
    This structure describes static filter's parameters (like its name)
 and basic set of methods required for communication with resto of XaoS.
 The name field describes filter's name like "An random dot stereo-gram
@@ -1339,6 +1424,7 @@ for now.
 constructor and destructor in OOP. Getinstance is expected to create
 and fill following structure:
 
+```
      struct filter {
        struct filter *next,*previous;
        struct queue *queue;
@@ -1354,11 +1440,14 @@ and fill following structure:
        int pos,max,incalculation,readyforinterrupt,interrupt;
        char *pass;
      };
+```
+
    Altrought this structure seems to be long and complex, most of
 fields are unused at this time and rest of them are filled
 automatically by function:
 
- - Function: struct filter * createfilter (struct filteraction *FA);
+ - *Function:* `struct filter * createfilter (struct filteraction *FA);`
+
      That should be used to create instance. Only possibly interesting
      field is data. It's pointer reserved for filter's internal use. So
      it should be pointer to filter's internal variables if required.
@@ -1367,6 +1456,7 @@ automatically by function:
      is required you should use directly createfilter at getinstance's
      place.
 
+```
      static struct filter *getinstance(struct filteraction *a)
      {
            struct filter *f = createfilter(a);    /*create filter structure*/
@@ -1376,17 +1466,20 @@ automatically by function:
            f->data=i;                             /*add pointer to internal data*/
            return (f);
      }
-
+```
    The destroyinstance is expected to free memory used by filter
 structure and all internal data of filter. To free filter structure use
 normal free(filter); So implementation of such function should look
 like:
+```
      static void destroyinstance(struct filter *f)
      {
           destroyinheredimage(f);
           free(f->data);
           free(f);
      }
+```
+
    The meaning of destroyinheredimage will be described later.
 
 ### Initialization
@@ -1409,34 +1502,39 @@ adding/removing of filter and similar operations.
 expected to take care at child's requirements it received as parameter,
 fill requirements structure and call require function of his parent
 filter.
+
+```
      struct requirements {
        int nimages;
        int supportedmask;
        int flags;
      };
+```
+
    The nimages field should be set to 1 or 2. In case it is 2, parent
 filter must pass image with two buffers. Note that in case it is 1,
 parent should pass image with two buffers too.
 
    Supported mask is mask of supported image types by filter. Image
 types are following:
-`C256`
+
+- `C256`
      An normal 8bpp image with palette
 
-`TRUECOLOR24`
+- `TRUECOLOR24`
      An 24bpp truecolor image with 8bits for each color.
 
-`TRUECOLOR16`
+- `TRUECOLOR16`
      An 16bpp truecolor image
 
-`TRUECOLOR`
+- `TRUECOLOR`
      An 32bpp truecolor image with 8bits for each color.
 
-`LARGEITER`
+- `LARGEITER`
      An 16bpp image but w/o colors. It is expected to hold number of
      iterations   it should be also tought as 16bpp grayscale image
 
-`SMALLITER`
+- `SMALLITER`
      Similar to `LARGEITER` but 8bpp
 
    In case you don't worry about palettes, allocations of colors and
@@ -1447,7 +1545,7 @@ of image you should use mask of following: `MASK1BPP` for 8 bit images,
    The latest field of requirements structure is flags. It mask from
 following constants:
 
-`IMAGEDATA`
+- `IMAGEDATA`
      in case your filter requires data from previous frame untouched.
      In case   this is not set, filters should reuse your image and
      change it. But some   filters like and motion blur or zooming
@@ -1456,6 +1554,8 @@ following constants:
 moment. Function require should also save child's require structure
 into filter->req for later use by initialize pass. So you should look
 like:
+
+```
      static int requirement(struct filter *f,struct requirements *r)
      {
        f->req=*r;    /*Save an child's requirements*/
@@ -1466,22 +1566,29 @@ like:
        return (f->next->action->requirement(f->next, r));
                      /*call parent*/
      }
+```
+
    Next pass is main initialization. It goes in opposite order(from
 parent to child) and child's infers some stuff from parent like images
 etc...  The initialize structure receives an initdata structure:
+
+```
      struct initdata {
        void (*wait_function) (struct filter *f);
        struct image *image;
        struct fractal_context *fractalc;
        int flags;
      };
+```
+
    an wait_function is function called by filter during calculation that
 lets the parent filters(usually user interface layer) to inform user
 how calculation continues. Image is an image expected to be filled by
 image in calculation phaste. Fractalc is pointer to structure that will
 contain information about fractal during calculation(like formula type
 etc...) Flags is mask of following constants:
-`DATALOST`
+
+- `DATALOST`
      this is set in case, that data in image was lost(image was cleared
      or  resized or freshly allocated). Filters that uses data from
      previous frames  should take care to this flag. Zooming engine for
@@ -1491,7 +1598,8 @@ etc...) Flags is mask of following constants:
      some filter behind was  removed.  An inhering process is done
 using function:
 
- - Function: void inhermisc (struct filter *F,struct initdata *I);
+ - *Function:* `void inhermisc (struct filter *F,struct initdata *I);`
+
      This function sets fields in filter structure like as fractalc or
      wait_func.  Inhering of image is quite complex, since new image
      needs to be prepared for child. In order to save memory it is
@@ -1499,7 +1607,8 @@ using function:
      data when passing to child. But this is not allays possible.
      Following function implements heuristic to do this:
 
- - Function: int inherimage (struct filter *F,struct initdata *DATA,
+ - *Function:* `int inherimage (struct filter *F,struct initdata *DATA,`
+
           int FLAGS, int WIDTH, int HEIGHT, struct palette *PALETTE,
           float PIXELWIDTH, float PIXELHEIGHT)
      You should call this function in your initialize pass. It fills
@@ -1533,6 +1642,8 @@ destroyinheredimage in destroyinstance function and updateinheredimage
 at the beginning of calculate function.
 
    Example implementation:
+
+```
      static int initialize(struct filter *f,struct initdata *i)
      {struct stereogramdata *s=f->data;
        inhermisc(f,i);
@@ -1540,6 +1651,8 @@ at the beginning of calculate function.
        /*initialize here*/
        return(f->previous->action->initialize(f->previous,i));
      }
+```
+
    Also note that fractal context hold pointer to fractal palette. In
 case You don't change image palette everything is OK. But in case
 child's image differs from parents image, there should be two
@@ -1567,51 +1680,53 @@ animation.
 
    Calculation loops returns flags. Flags is mask from following
 constants:
-`ANIMATION`
+
+- `ANIMATION`
      in case filter performs some animation and expect that calculation
      will be  called again soon
 
-`CHANGED`
+- `CHANGED`
      in case something changed in output image (usual)
 
-`INEXACT`
+- `INEXACT`
      This is enabled by zooming engine in `INTERRUPTIBLE` mode in case
      that time  exceeded.
 
    An doit function changes image. Image structure contains following
 fields significant for you:
-`bytesperpixel`
+
+- `bytesperpixel`
      number of bytes per pixel (image depth)
 
-`palette`
+- `palette`
      palette of image.
 
-`currlines`
+- `currlines`
      array of pointers to beginnings of every scanline of image
 
-`oldlines`
+- `oldlines`
      array of pointers like currlines but for previous image in case
      doublebuffering is enabled
 
-`nimages`
+- `nimages`
      set to 2 in case doublebuffering is active
 
-`flipimage`
+- `flipimage`
      pointer to function that flips oldlines and currlines.
 
    palette structure contains following significant fields:
 
-`type`
+- `type`
      type of palette/image (`C256`, `TRUECOLOR` etc...)
 
-`size`
+- `size`
      number of allocated entries
 
-`pixels`
+- `pixels`
      array of allocated entries. Conversion table from number of
      iteration  to pixel value.
 
-`rgb`
+- `rgb`
      Rgb values for pixels (`NULL` for `TRUECOLOR`, `HICOLOR` and
      similiar types)
 
@@ -1796,22 +1911,28 @@ was a speedup by a magnitude of four. In versions 1.1 to 2.0 many
 improvements were made to the heuristic to give it added performance.
 The following example tries to explain how complicated the problem is
 (O is the old coordinates and X is the values to be approximated):
+
+```
              X1        X2        X3        X4        X5        X6        X7
      O1 O2                    O3 O4 O5                   O6 O7 O8
+```
 
    The normal algorithm will aproximate X1 by O2, X3 by O4 but nothing
 more. For the algorithm with threshold step instead of step / 2:
 
+```
        O2 to X1
        O3 to X2
        O4 to X3
        O5 to X4
        O6 to X5
        O8 to X6
+```
 
    But this will fail with X7. The second algorithm which relies on
 lower values will do the following:
 
+```
        O1 to X1
        O3 to X2
        O4 to X3
@@ -1819,6 +1940,7 @@ lower values will do the following:
        O6 to X5
        O7 to X6
        O8 to X7
+```
 
    O1 to X1 is wrong. And there is many and many other situations that
 may occur. But you may see that the normal algorithm will calculate 4
@@ -2213,23 +2335,28 @@ emulate fixed framerate (for animation rendering) or such.
 
 ### Time functions
 
- - Function: void tl_update_time (void)
+ - *Function:* `void tl_update_time (void)`
+
      Update time used by timerlib. This must be called at least once in
      main loop otherwise time will not flow. See above.
 
- - Function: void tl_sleep (int TIME)
+ - *Function:* `void tl_sleep (int TIME)`
+
      Sleep given time. Similar to usleep at POSIX.
 
 ### Group functions
 
- - Function: tl_group* tl_create_group (void)
+ - *Function:* `tl_group* tl_create_group (void)`
+
      Allocate and initialize group header. Returns NULL when malloc
      fails.
 
- - Function: void tl_free_group (tl_group *GROUP)
+ - *Function:* `void tl_free_group (tl_group *GROUP)`
+
      Free memory storage used by group structure
 
- - Function: int tl_process_group (tl_group *GROUP, int *ACTIVATED)
+ - *Function:* `int tl_process_group (tl_group *GROUP, int *ACTIVATED)`
+
      Process timers in group and activates their handlers. Returns time
      until next invocation. Main loop should sleep returned time then.
      An ACTIVATED parameter sould be `NULL`. If it is non `NULL`,
@@ -2237,59 +2364,75 @@ emulate fixed framerate (for animation rendering) or such.
 
 ### Timer functions
 
- - Function: tl_timer* tl_create_timer (void)
+ - *Function:* `tl_timer* tl_create_timer (void)`
+
      Create timer structure.
 
- - Function: void tl_free_timer (tl_timer *TIMER)
+ - *Function:* `void tl_free_timer (tl_timer *TIMER)`
+
      Free memory storage used by timer structure
 
- - Function: void tl_reset_timer (tl_timer *TIMER);
+ - *Function:* `void tl_reset_timer (tl_timer *TIMER);`
+
      Reset timer to current time. (time of last actication of
      `tl_update_time`)
 
- - Function: int tl_lookup_timer (tl_timer *TIMER);
+ - *Function:* `int tl_lookup_timer (tl_timer *TIMER);`
+
      Return time since last call of tl_reset_timer or last activation
      of handler.
 
- - Function: void tl_set_interval (tl_timer *TIMER, int INTERVAL);
+ - *Function:* `void tl_set_interval (tl_timer *TIMER, int INTERVAL);`
 
- - Function: void tl_set_handler (tl_timer *TIMER, void (*HANDLER)
+
+ - *Function:* `void tl_set_handler (tl_timer *TIMER, void (*HANDLER)`
+
           (void *),void *userdata);
 
- - Function: void tl_set_multihandler (tl_timer *TIMER, void (*HANDLER)
+ - *Function:* `void tl_set_multihandler (tl_timer *TIMER, void (*HANDLER)`
+
           (void *,int),void *userdata);
      Handler, multihandler and interval control functions
 
- - Function: void tl_add_timer (tl_group *GROUP, tl_timer *TIMER)
+ - *Function:* `void tl_add_timer (tl_group *GROUP, tl_timer *TIMER)`
+
      Add timer to given group. Timer should be added into just one
      group.
 
- - Function: void tl_stop_timer (tl_timer *TIMER)
+ - *Function:* `void tl_stop_timer (tl_timer *TIMER)`
 
- - Function: void tl_resume_timer (tl_timer *TIMER)
+
+ - *Function:* `void tl_resume_timer (tl_timer *TIMER)`
+
      Stop and resume timer.
 
- - Function: void tl_slowdown_timer (tl_timer *TIMER,int TIME)
+ - *Function:* `void tl_slowdown_timer (tl_timer *TIMER,int TIME)`
+
      Time in timer is moved back for given time.
 
 ### Emulator functions
 
- - Function: struct timeemulator *tl_create_emulator (void);
+ - *Function:* `struct timeemulator *tl_create_emulator (void);`
+
      This function creates new emulator--you need to create one first
      before emulating.
 
- - Function: void tl_free_emulator (struct timeemulator *T);
+ - *Function:* `void tl_free_emulator (struct timeemulator *T);`
+
      Destroy emulator's data
 
- - Function: void tl_elpased (struct timeemulator *T, int ELPASED);
+ - *Function:* `void tl_elpased (struct timeemulator *T, int ELPASED);`
+
      Move emulated time.
 
- - Function: void tl_emulate_timer (struct timer *T, struct
+ - *Function:* `void tl_emulate_timer (struct timer *T, struct`
+
           timeemulator *E);
      Set timer to the emulated mode. Since now all time is controled by
      emulator E. All other behavior of timer keeps unchanged.
 
- - Function: void tl_unemulate_timer (struct timer *T);
+ - *Function:* `void tl_unemulate_timer (struct timer *T);`
+
      Disable emulated mode for the timer.
 
 ### Example main loop
@@ -2356,7 +2499,8 @@ menuitem structure. It has following prototype:
      menuitem;
 ```
 
- - Variable: menuname
+ - *Variable:* `menuname`
+
      Name of menu (or category) function belongs in. The root of all
      categories is called `"root"`. XaoS alternativly uses an
      `"animroot"` when animation replay is active. If you are adding an
@@ -2365,41 +2509,46 @@ menuitem structure. It has following prototype:
      category for your functions if needed. It will appear as submenu
      in main menu in the UI.
 
- - Variable: key
+ - *Variable:* `key`
+
      Ascii code of hotkey to activate this function. Use `NULL` if none.
 
- - Variable: name
+ - *Variable:* `name`
+
      Longer name of functions used in the menu entry, or `xaos --help`
      listing
 
- - Variable: shortname
+ - *Variable:* `shortname`
+
      One-word name of function used in command language and references
      to function.
 
- - Variable: type
+ - *Variable:* `type`
+
      type of function--this is not return type. Type should be one of
      following constants:
-    `MENU_SUBMENU`
+    
+    - `MENU_SUBMENU`
           An submenu. This is not real function, but name for submenu.
           You might fill    the KEY, NAME, SHORTNAME functions. An name
           of this new    submenu is placed in the field PPARAM.
 
-    `MENU_NOPARAM`
+    - `MENU_NOPARAM`
           An normal function without any parameters. When actived,
           function    FUNCTION with just an pointer to `uih_context`
           will be called.
 
-    `MENU_INT`
+    - `MENU_INT`
           This should be used to simplify entering of more similar
           functions (handled    by just one universal function in the c
           code). This function is handled in    same way as
           `MENU_NOPARAM`, but also in one integer parameters taken
           from `iparam` is passed.
 
-    `MENU_STRING`
+    - `MENU_STRING`
           Similar to `MENU_INT` but uses string instead of integer.
 
-    `MENU_DIALOG`
+    - `MENU_DIALOG`
           If you function needs some paramters, use dialog structure to
           describe    them. In scripting language your function will
           have parameters then, in    user interface dialog will be
@@ -2426,7 +2575,7 @@ menuitem structure. It has following prototype:
                  }
                dialogparam;
 
-    `MENU_CDIALOG`
+    - `MENU_CDIALOG`
           In some cases, it is useful to add some context specific
           default values    to the dialog structure. In this case you
           might use this type instead. In    this case function DIALOG
@@ -2439,9 +2588,10 @@ menuitem structure. It has following prototype:
           called in the    initialization stages (parameter parsing
           etc.)
 
- - Variable: flags
+ - *Variable:* `flags`
+
      Flags are used to set additional information about function:
-    `MENUFLAG_CHECKBOX`
+    - `MENUFLAG_CHECKBOX`
           Some features act like check-box--i.e. by one calling of
           function they are enabled, second call disables this. In menu
           it is useful to add an check-box for this function indicating
@@ -2459,11 +2609,11 @@ menuitem structure. It has following prototype:
           is called just as `NOPARAM`. I.e.  dialog is displayed just
           when enabling feature.
 
-    `MENUFLAG_DIALOGATDISABLE`
+    - `MENUFLAG_DIALOGATDISABLE`
           In checkbox display dialog when this feature is disabled
           instead when enabled.
 
-    `MENUFLAG_RADIO`
+    - `MENUFLAG_RADIO`
           Other features act like radio-button. Control function in
           this case receives same parameter as defined for `MENU_INT`
           or `MENU_STRING` types and is expected to return `1` when
@@ -2471,26 +2621,26 @@ menuitem structure. It has following prototype:
           changed. No special parameter is added in the scripting
           language.
 
-    `MENUFLAG_INTERRUPT`
+    - `MENUFLAG_INTERRUPT`
           Interrupt current calculation when this function called (it
           is used by functions with causes recalculation of screen)
 
-    `MENUFLAG_INCALC`
+    - `MENUFLAG_INCALC`
           By default XaoS queues functions and calls later when they
           are activated in caluclation. This flag disables this feature.
 
-    `MENUFLAG_ATSTARTUP`
+    - `MENUFLAG_ATSTARTUP`
           By default XaoS queues functions and calls later when they
           are activated as command line parameters (in time engine is
           not fully initialized yet).  This flag disables this feature.
 
-    `MENUFLAG_NOMENU`
+    - `MENUFLAG_NOMENU`
           Function will not be visible in the menu
 
-    `MENUFLAG_NOPLAY`
+    - `MENUFLAG_NOPLAY`
           Function will not be available as command in scripts
 
-    `MENUFLAG_NOOPTION`
+    - `MENUFLAG_NOOPTION`
           Function will not be available as command line option
 
 ### Initializing menuitem structure as static variable
@@ -2502,7 +2652,8 @@ way to define this entries.
 
    For example to define `MENU_NOPARAM` function use following macro:
 
- - Function: MENUNOP (MENUNAME, KEY, NAME, SHORTNAME, FLAGS, FUNCTION)
+ - *Function:* `MENUNOP (MENUNAME, KEY, NAME, SHORTNAME, FLAGS, FUNCTION)`
+
    Similar macros exist for the other types too. They ends for `CB` or
 `RB` for check-boxed or radio-boxes functions. See `menu.c` for large
 example of definitions. They should look like this:
@@ -2573,46 +2724,54 @@ like:
 
 ### Modifying registry
 
- - Function: void menu_add (menuitem *ITEM, int N);
+ - *Function:* `void menu_add (menuitem *ITEM, int N);`
+
      Add array of N items to the database.
 
- - Function: void menu_delete (menuitem *ITEMS, int N);
+ - *Function:* `void menu_delete (menuitem *ITEMS, int N);`
+
      Remove array of N items from database.
 
 ### Querying registry
 
- - Function: menuitem* menu_findkey (char *KEY, char *ROOT);
+ - *Function:* `menuitem* menu_findkey (char *KEY, char *ROOT);`
+
      Find item for given key. ROOT is menu where to start (submenus are
      searched recursively)
 
- - Function: menuitem* menu_findcommand (char *NAME);
+ - *Function:* `menuitem* menu_findcommand (char *NAME);`
+
      Find item for given short name
 
- - Function: char* menu_fullname (char *MENU);
+ - *Function:* `char* menu_fullname (char *MENU);`
+
      Long name for the short name of menu
 
- - Function: menuitem* menu_item (char *MENU, int N);
+ - *Function:* `menuitem* menu_item (char *MENU, int N);`
+
      Nth entry of the MENU. Return `NULL` if no more entries available.
 
- - Function: int menu_enabled (menuitem *ITEM, struct uih_context *C);
+ - *Function:* `int menu_enabled (menuitem *ITEM, struct uih_context *C);`
+
      Check whether given item is activated (for check-boxed and
      radio-boxed functions)
 
- - Function: int menu_havedialog (menuitem *ITEM, struct uih_context
+ - *Function:* `int menu_havedialog (menuitem *ITEM, struct uih_context`
+
           *C);
      Does this function have dialog?
 
- - Function: menu_getdialog (CONTEXT, M)
+ - *Function:* `menu_getdialog (CONTEXT, M)`
+
      Macro returns pointer to dialog structure. (function must have it,
      otherwise garbage is returned).
 
- - Function: int menu_available (menuitem *ITEM, char *ROOT);
+ - *Function:* `int menu_available (menuitem *ITEM, char *ROOT);`
+
      Check whether item is available as one of entries of ROOT (or it's
      submenus)
 
 ## Adding Built-in Formulas
-
-.. highlight:: c
 
 This provides developers an overview of how XaoS handles built-in formulas
 and how to add one.
