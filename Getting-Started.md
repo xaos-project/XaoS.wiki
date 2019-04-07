@@ -69,12 +69,23 @@ and demonstrate all of it's features. These tutorials are accessible through
 the help menu.  For each tutorial, you can watch the whole story, or skip to
 the part you're interested.
 
+## Autopilot
+
+XaoS has a special autopilot that automatically drives into interesting 
+boundaries of the set. So you can press `a`, play your favorite music, have a drink,
+and relax. Many pictures in the XaoS gallery were discovered using the autopilot.
+
+The autopilot also has some additional features. It turns back when the zoomed
+picture stops being interesting, and is able to spot when it's zoomed into a
+really boring part (or has reached the limit of floating point numbers) and
+restart zooming from the top.
+
 ## Fractal Calculations
 
 In order to get the most out of XaoS, you need to understand a few things about how
 fractals are calculated.
 
-## Fractal Formulas
+### Fractal Formulas
 
 Different mathematical formulas yield very different fractals.  XaoS supports many
 formulae other than the Mandelbrot set. These formulas can be selected from the 
@@ -223,25 +234,14 @@ XaoS has filters that do everything from embossing, through motion-blurring,
 right through to turning the fractal into a stereogram. To enable them use the
 filter menu or press `e`.
 
-### Autopilot
-
-XaoS has a special autopilot that automatically drives into interesting 
-boundaries of the set. So you can press `a`, play your favorite music, have a drink,
-and relax. Many pictures in the XaoS gallery were discovered using the autopilot.
-
-The autopilot also has some additional features. It turns back when the zoomed
-picture stops being interesting, and is able to spot when it's zoomed into a
-really boring part (or has reached the limit of floating point numbers) and
-restart zooming from the top.
-
-### Changing resolution
+## Changing resolution
 
 XaoS usually starts in a low resolution (640x480 or thereabouts) to make
 calculations faster. If you have a fast computer or you need to save bigger
 images, you may change the resolution. This can be done by pressing `=` in
 the full screen drivers, or simply by resizing the XaoS window.
 
-### Changing drivers
+## Changing drivers
 
 XaoS sometimes has more than one driver available. You may change it on the fly
 in case you want a different one. For example, XaoS started in X11 can be
