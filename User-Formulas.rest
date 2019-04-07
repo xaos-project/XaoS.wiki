@@ -26,15 +26,12 @@ Variables
 In user formulas, as shown above, three variables are available:
 
 z
-
     current sequance point Z(n)
 
 c
-
     current plane 'point'
 
 p
-
     previous sequence point Z(n-1)
 
 Constants
@@ -49,31 +46,25 @@ Functions
 Available functions are listed below:
 
 basic operations
-
     +, -, \*, /
 
 basic trigonometry
-
     sin, cos, tan, cot asin, acos, atan, acot sinh, cosh, tanh, coth
 
 Exponential and logarithmic functions
-
     exp log - natural logarithm log2, log10 logN (base, z) - logarithm of base
     N (where N is integer) logCN (base, z) - logarithm of base CN (where CN is
     complex)
 
 power functions
-
     powi - power with integer exponent (fastest) powd - power with real
     exponent powdc - power with complex exponent pow - same as powd sqr -
     square
 
 square functions
-
     sqrt - square root of a complex number rtni (z, n, i) - i-th root of n-th
     orgder
 
 other functions
-
     rand (max) - random real number in range [0, max) inv - inverse abs -
     absolute value re - real part im - imaginary part
