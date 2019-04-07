@@ -58,10 +58,9 @@ Key | Function
 `!` | command
 `h` | help
 
-All other functions are available from the menu, which (in the default
-configuration) are displayed when you move the mouse to the top of the
-screen/window. As a reminder, shortcut keys are displayed next to the menu
-items they trigger.
+All functions are available from the menu, which may only be displayed
+when you move the mouse to the top of the screen/window. As a reminder, 
+shortcut keys are displayed next to the menu items they trigger.
 
 ## Animated Tutorials
 
