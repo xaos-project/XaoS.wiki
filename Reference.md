@@ -238,6 +238,8 @@ keyboard shortcut | keyword | description
 `SHIFT-S` | | Sym Barnsley
 `SHIFT-T` | | User Defined
 
+**Available as**: command, menu item, command line option
+
 #### Mandelbrot
 
 The [Mandelbrot set](https://en.wikipedia.org/wiki/Mandelbrot_set)
@@ -259,8 +261,6 @@ This is a less well-known fractal that Thomas Marsh discovered
 in Fractint and added to XaoS.
 It has an interesting shape when displayed in the alternative 
 planes. See the **Octo** tutorial chapter.
-
-**Available as**: command, menu item, command line option
 
 #### Newton
 
@@ -288,16 +288,12 @@ This fractal was discovered by Shigehiro Ushiki, and published in an article cal
 IEEE Transactions on Circuits and Systems, Vol. 35, No. 7, July 1988, pp. 788-789. 
 This formula produces very nice Julia sets. See the *Phoenix* tutorial chapter.
 
-**Available as**: menu item, command line option
-
 #### Magnet
 
-This is a formula that comes from theoretical physics.
-It is derived from the study of theoretical lattices in the context of magnetic
-renormalization transformations.
-See the tutorial chapter.
-
-**Available as**: menu item, command line option
+This [Magnet](http://paulbourke.net/fractals/magnet/) formulas 
+come from theoretical physics. They are so-named because the formulas are
+derived from the study of magnetic phase transitions. The formulas are
+detailed in [The Beauty of Fractals](https://www.amazon.com/Beauty-Fractals-Complex-Dynamical-Systems/dp/3642617190) pp 129. See the *Magnet* tutorial chapter.
 
 ### Inside coloring mode
 **Syntax**: `(incoloring integer)`
@@ -307,8 +303,7 @@ you could color them in differently to make the fractal look more interesting.
 The only method available to make areas inside the set visible is to display
 the value of the latest orbit as the value of each pixel.
 
-The tutorial on incoloring has more information and
-examples.
+The tutorial on incoloring has more information and examples.
 
 XaoS has many different ways to show that value. The cryptic names of the modes
 are mathematical formulae, where **real** means the real part of the
