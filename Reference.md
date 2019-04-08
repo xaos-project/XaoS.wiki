@@ -213,14 +213,14 @@ keyboard shortcut | keyword | description
 `1` | `'mandel` | Mandelbrot
 `2`-`5` | `'mandel3` - `'mandel6` | Higher-powered Mandelbrot sets
 `6` | `'newton` | Newton
-`7` | | Fourth ordered Newton
+`7` | `'newton4` | Newton^4
 `8` | `'barnsley` | Barnsley
 `9` | `'barnsley2` | Barnsley's second fractal
 `0` | `'barnsley3` | Barnsley's third fractal
 `SHIFT-A` | `'octo` | Octo
 `SHIFT-B` | `'phoenix` | Phoenix
 `SHIFT-C` | `'magnet` | Magnet
-`SHIFT-D` | | Magnet2
+`SHIFT-D` | `'magnet2` | Magnet2
 `SHIFT-E` | | Triceratops
 `SHIFT-F` | | Catseye
 `SHIFT-G` | | Mandelbar
@@ -274,15 +274,19 @@ This fractal doesn't have Julia sets, but XaoS is able to generate Julia-like
 sets which are also very interesting (they are sometimes called [Nova
 Fractals](https://en.wikipedia.org/wiki/Newton_fractal#Nova_fractal)).
 
-#### Barnsley1
+#### Barnsley
 
-This is a formula by Michael Barnsley. It produces very nice crystalline Julia
-sets. See the *Barnsley's Formula* tutorial chapter.
+These three formulas were described by British Mathematician
+[Michael Barnsley](https://en.wikipedia.org/wiki/Michael_Barnsley) in his book 
+[*Fractals Everywhere*](https://www.amazon.com/Fractals-Everywhere-Michael-F-Barnsley/dp/0120790610). 
+It produces very nice crystalline Julia sets. See the *Barnsley's Formula* tutorial chapter.
 
 #### Phoenix
 
-This formula produces very nice Julia sets.
-See the tutorial chapter.
+This fractal was discovered by Shigehiro Ushiki, and published in an article called
+"[Phoenix](https://ieeexplore.ieee.org/document/1825)" in
+IEEE Transactions on Circuits and Systems, Vol. 35, No. 7, July 1988, pp. 788-789. 
+This formula produces very nice Julia sets. See the *Phoenix* tutorial chapter.
 
 **Available as**: menu item, command line option
 
