@@ -290,7 +290,7 @@ This formula produces very nice Julia sets. See the *Phoenix* tutorial chapter.
 
 #### Magnet
 
-This [Magnet](http://paulbourke.net/fractals/magnet/) formulas 
+The [Magnet](http://paulbourke.net/fractals/magnet/) formulas 
 come from theoretical physics. They are so-named because the formulas are
 derived from the study of magnetic phase transitions. The formulas are
 detailed in [The Beauty of Fractals](https://www.amazon.com/Beauty-Fractals-Complex-Dynamical-Systems/dp/3642617190) pp 129. See the *Magnet* tutorial chapter.
