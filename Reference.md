@@ -458,7 +458,7 @@ how much the palette is shifted by.
 
 Note that changing the palette in truecolor modes forces recalculation of
 the whole screen. To avoid this, you can enable the
-- palette emulation filter first.
+palette emulation filter first.
 
 **Available as**: menu item, command line option, command
 
