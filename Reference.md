@@ -513,6 +513,7 @@ To control the cycling speed, you coan use arrow keys or the
 ``**Color cycling speed**'' function.
 
 **Available as**: menu item
+
 **Syntax**: `(cyclingspeed integer)`
 
 The parameter specifies the number of skips per second. It can be negative to
@@ -558,11 +559,13 @@ those that do not, which use some Julia-like modification of the formula;
 so this function is currently usable for all fractal types.
 
 **Available as**: menu item
+
 **Syntax**: `(julia bool)`
 
 This function is used to enable/disable julia mode in animation files. 
 
 **Available as**: command line option, command
+
 **Syntax**: `(juliaseed complex)`
 
 Select the current julia seed. 
@@ -588,6 +591,7 @@ This function only has an effect for certain formulae (like the
 Mandelbrot mode.
 
 **Available as**: menu item
+
 **Syntax**: `(perturbation complex)`
 
 This is the scripting-language variation of the perturbation function. Instead
@@ -621,6 +625,7 @@ Other programs use a zoom factor instead of a radius. For these, you can set the
 radius to *2/zoom*.
 
 **Available as**: menu item
+
 **Syntax**: `(view float float float float)`
 
 This function is used to set the visible area of fractal in animation files.
@@ -631,6 +636,7 @@ area that will be visible. XaoS will size the image so that the ellipse only jus
 fits on the screen.
 
 **Available as**: command line option, command
+
 **Syntax**: `(angle float)`
 
 Set the rotation angle in degrees. By default this causes recalculation of the
@@ -778,6 +784,7 @@ Other fractal types may use other bailout values. The default
 is 4 for each types.
 
 **Available as**: menu item, command line option, command
+
 **Syntax**: `(bailout float)`
 
 ### Fast Julia mode
@@ -809,16 +816,20 @@ mouse** which allows the angle to be changed by dragging with the first
 mouse button depressed, and **continuous rotation mode**, where the image
 is rotated clockwise continuously, and the arrow keys can be used to change
 the rotiation speed.
+
 **Syntax**: `(fastrotate bool)`
 
 This function is used to enable and disable fast rotation mode.
+
 **Available as**: command line option, command
+
 ### Automatic rotation
 **Syntax**: `(autorotate bool)`
 
 Use this function to enable continuous rotation. In the scripting language you
 can also use [`morphangle`](#morphangle) to get an outwardly similar
 but more controllable effect.
+
 **Syntax**: `(rotationspeed float)`
 
 Specify the speed of continuous rotation, in degrees per second.
@@ -1091,6 +1102,7 @@ Change zooming speed, where 1 is the default, 2 means twice as fast, and so on.
 
 In the scripting language you can use the following functions for better
 control:
+
 **Syntax**: `(maxstep float)`
 
 Selects the zooming/unzooming speed. The parameter specifies how much of the
@@ -1099,7 +1111,9 @@ everything (the parameter obviously has to be less than 1).
 Higher values mean faster zooming.
 
 **Available as**: command
+
 **Syntax**: `(speedup float)`
+
 When zooming/unzooming, every twentieth of a second the `speedup`
 value is added to the current step until `maxstep` is reached.
 So this value selects the rate at which zooming stops and starts.
@@ -1471,6 +1485,7 @@ for more information.
 
 ### Smooth Morphing
 **Syntax**: `(morphview keystring starttime endtime)`
+
 This function lets you smoothly start and stop morphing. Specify
 starttime and stoptime as nonzero, and morphing will speed up and slow down for
 that number of usecs.
@@ -1487,6 +1502,7 @@ value | meaning
 
 ### Morph view
 **Syntax**: `(morphview float float float float)`
+
 For the time selected by the next [`usleep`](#usleep) or other timing function, the viewpoint is smoothly morphed from
 the current one to that selected by `morphview`.
 
@@ -1520,6 +1536,7 @@ adding `usleep` you can create a zooming animation:
 
 ### Morph Julia
 **Syntax**: `(morphjulia complex)`
+
 For the time selected by the next [`usleep`](#usleep) or other timing function, the Julia seed
 is smoothly interpolated from the current one to that selected by `morphjulia`. By default this will
 cause recalculation of the whole screen.
@@ -1539,12 +1556,14 @@ A simple animation morphing Julia seed in the X axis:
 
 ### Move view
 **Syntax**: `(moveview complex)`
+
 Smoothly move the image center to another position.
 
 **Available as**: command
 
 ### Morph angle
 **Syntax**: `(morphangle float)`
+
 Smoothly rotate the image to another angle. By default rotation causes
 recalculation of the whole screen. To avoid this you need to enable 
 fast rotate mode. Don't forget to disable it later, since
@@ -1570,11 +1589,14 @@ The functions for zooming/unzooming were created mainly for recording
 animations. In manually created animation files, it is easier to use.
 
 **Syntax**: `(zoomcenter complex)`
+
 This function sets the center to zoom in on. The center is given as a position
 in fractal coordinates.
 
 **Available as**: command
+
 **Syntax**: `(zoom)`
+
 Start zooming to the area specified by `zoomcenter`.
 
 The speed of zooming should be controlled by the function [`speed`](#speed)
@@ -1585,7 +1607,9 @@ or in a more exact way by `maxstep` and `speedup`.
 Start unzooming from the area specified by `zoomcenter`.
 
 **Available as**: command
+
 **Syntax**: `(stop)`
+
 Stop zooming or unzooming.
 
 **Available as**: command
@@ -1627,7 +1651,7 @@ Wait until the image is complete. You should always use this function after
 zooming or unzooming when dynamic resolution is in use. This ensures that
 the image calculation will be complete so the user can see the result before
 the animation continues. It may also be useful in combination with filters like
-- motion blur.
+motion blur.
 
 This function deadlocks if used with [animation functions](#animf); don't
 do that.
