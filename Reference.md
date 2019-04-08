@@ -196,7 +196,7 @@ else.
 - [True-color coloring modes](#truecolor-coloring-mode)
 - [Plane](#plane)
 - [Palette](#palette)
-- [Mandelbrot mode](#mandelbrot-julia-mode)
+- [Mandelbrot mode](#mandelbrotjulia-mode)
 - [Perturbation](#perturbation)
 - [View](#view)
 - [Reset to defaults](#reset-to-defaults)
@@ -872,7 +872,7 @@ This filter is a standard edge detection algorithm; solid areas are filled
 in black. Some fractals look very interesting with this filter (and some
 areas of some fractals just look like noise). This version of the filter produces
 relatively wide lines, so is useful at higher resolutions. The filter
-- edge detection2 makes thinner lines, for the low resolution modes.
+edge detection2 makes thinner lines, for the low resolution modes.
 
 **Available as**: menu item, command line option
 
