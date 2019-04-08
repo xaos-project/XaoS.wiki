@@ -244,13 +244,13 @@ keyboard shortcut | keyword | description
 
 The [Mandelbrot set](https://en.wikipedia.org/wiki/Mandelbrot_set)
 is the most famous escape time fractal ever. It has the
-simple formula *z=z^2+c*. See the *Mandelbrot set* tutorial chapter.
+simple formula *z=z<sup>2</sup>+c*. See the *Mandelbrot set* tutorial chapter.
 
 #### Higher-Power Mandelbrots
 
 The Mandelbrot^3 fractal is a simple modification of the standard 
-Mandelbrot set formula, using *z=z^3+c* instead of
-*z=z^2+c*. 
+Mandelbrot set formula, using *z=z<sup>3</sup>+c* instead of
+*z=z<sup>2</sup>+c*. 
 
 Other derivations of the Mandelbrot set (Mandelbrot^4 and so on) use even
 higher powers. See the *Higher-Power Mandelbrots* tutorial chapter.
@@ -266,9 +266,9 @@ planes. See the **Octo** tutorial chapter.
 
 The [Newton Fractal](https://en.wikipedia.org/wiki/Newton_fractal) 
 uses Newton's approximation method for finding the roots of a polynomial. It
-uses the polynomial *x^3=1* and counts the number of iterations needed
+uses the polynomial *x<sup>3</sup>=1* and counts the number of iterations needed
 to reach the approximate value of the root. The Newton^4 variant uses the 
-polynomial *x^4=1* instead. See the *Newton's Method* tutorial chapter.
+polynomial *x<sup>4</sup>=1* instead. See the *Newton's Method* tutorial chapter.
 
 This fractal doesn't have Julia sets, but XaoS is able to generate Julia-like
 sets which are also very interesting (they are sometimes called [Nova
@@ -324,8 +324,8 @@ value | meaning
 3 | *real/imag*
 4 | *abs(abs(c)-abs(r))*
 5 | *cos(mag)*
-6 | *mag\*cos(real^2)*
-7 | *sin(real^2-imag^2)*
+6 | *mag\*cos(real<sup>2</sup>)*
+7 | *sin(real<sup>2</sup>-imag<sup>2</sup>)*
 8 | *atan(real\*imag\*creal\*cimag)*
 9 | squares
 10 | Truecolor. To set exact parameters for truecolor coloring use the command.
@@ -401,15 +401,15 @@ integers:
 value | meaning
 -- | --
 0 | black
-1 | *re\*im* *sin(re^2)* angle
+1 | *re\*im* *sin(re<sup>2</sup>)* angle
 2 | *sin(re)* *sin(im)* *sin(square)*
 3 | hsv
 4 | hsv2
-5 | *cos(re^c)* *cos(im^2)* *cos(square)*
-6 | *abs(re^2)* *abs(im^2)* *abs(square)*
+5 | *cos(re^c)* *cos(im<sup>2</sup>)* *cos(square)*
+6 | *abs(re<sup>2</sup>)* *abs(im<sup>2</sup>)* *abs(square)*
 7 | *re\*im* *re\*re* *im\*im*
 8 | *abs(im\*cim)* *abs(re\*cre)* *abs(re\*cim)*
-9 | *abs(re\*im-csqr)* *abs(re^2-csqr)* *abs(im^2-csqr)*
+9 | *abs(re\*im-csqr)* *abs(re<sup>2</sup>-csqr)* *abs(im<sup>2</sup>-csqr)*
 
 **Available as**: menu item, command line option, command
 
@@ -770,7 +770,7 @@ For the [Mandelbrot set](#mandel)
 this value is 4. Other fractal types usually
 have the same bailout value. For most fractals many bailout values
 give more or less similar output. E.g., for the second order
-Mandelbrot set one can prove that the sequence |z| (z:=z^2+c) tends to
+Mandelbrot set one can prove that the sequence |z| (z:=z<sup>2</sup>+c) tends to
 infinity if and only if |z|>2 for some element z of this sequence.
 In XaoS program, Bailout value is the square of this 2, i.e. you can change this
 to any value greater than 2 for similar results.
