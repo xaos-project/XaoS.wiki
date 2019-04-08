@@ -214,9 +214,9 @@ keyboard shortcut | keyword | description
 `2`-`5` | `'mandel3` - `'mandel6` | Higher-powered Mandelbrot sets
 `6` | `'newton` | Newton
 `7` | | Fourth ordered Newton
-`8` | `barnsley` | Barnsley
-`9` | | Barnsley's second fractal
-`0` | | Barnsley's third fractal
+`8` | `'barnsley` | Barnsley
+`9` | `'barnsley2` | Barnsley's second fractal
+`0` | `'barnsley3` | Barnsley's third fractal
 `SHIFT-A` | `'octo` | Octo
 `SHIFT-B` | `'phoenix` | Phoenix
 `SHIFT-C` | `'magnet` | Magnet
@@ -241,23 +241,24 @@ keyboard shortcut | keyword | description
 #### Mandelbrot
 
 The [Mandelbrot set](https://en.wikipedia.org/wiki/Mandelbrot_set)
- is the most famous escape time fractal ever. It has the
-simple formula *z=z^2+c*. See the *Mandelbrot set* tutorial.
+is the most famous escape time fractal ever. It has the
+simple formula *z=z^2+c*. See the *Mandelbrot set* tutorial chapter.
 
-#### Higher-Order Mandelbrots
+#### Higher-Power Mandelbrots
 
 The Mandelbrot^3 fractal is a simple modification of the standard 
 Mandelbrot set formula, using *z=z^3+c* instead of
 *z=z^2+c*. 
 
 Other derivations of the Mandelbrot set (Mandelbrot^4 and so on) use even
-higher powers. See the tutorial chapter.
+higher powers. See the *Higher-Power Mandelbrots* tutorial chapter.
 
-#### Octal
+#### Octo
 
-This is a less well-known fractal that Thomas discovered in Fractint.
+This is a less well-known fractal that Thomas Marsh discovered 
+in Fractint and added to XaoS.
 It has an interesting shape when displayed in the alternative 
-planes. See the tutorial chapter.
+planes. See the **Octo** tutorial chapter.
 
 **Available as**: command, menu item, command line option
 
@@ -266,18 +267,17 @@ planes. See the tutorial chapter.
 The [Newton Fractal](https://en.wikipedia.org/wiki/Newton_fractal) 
 uses Newton's approximation method for finding the roots of a polynomial. It
 uses the polynomial *x^3=1* and counts the number of iterations needed
-to reach the approximate value of the root. See the tutorial chapter.
+to reach the approximate value of the root. The Newton^4 variant uses the 
+polynomial *x^4=1* instead. See the *Newton's Method* tutorial chapter.
 
 This fractal doesn't have Julia sets, but XaoS is able to generate Julia-like
-sets which are also very interesting (they are sometimes called Nova
-formulae).
+sets which are also very interesting (they are sometimes called [Nova
+Fractals](https://en.wikipedia.org/wiki/Newton_fractal#Nova_fractal)).
 
 #### Barnsley1
 
 This is a formula by Michael Barnsley. It produces very nice crystalline Julia
-sets. See the tutorial chapter.
-
-**Available as**: menu item, command line option
+sets. See the *Barnsley's Formula* tutorial chapter.
 
 #### Phoenix
 
