@@ -240,12 +240,11 @@ keyboard shortcut | keyword | description
 
 #### Mandelbrot
 
-The Mandelbrot set is the most famous escape time fractal ever. It has the
-simple formula *z=z^2+c*. See the tutorial chapter.
+The [Mandelbrot set](https://en.wikipedia.org/wiki/Mandelbrot_set)
+ is the most famous escape time fractal ever. It has the
+simple formula *z=z^2+c*. See the *Mandelbrot set* tutorial.
 
-**Available as**: menu item, command line option
-
-#### Mandelbrot^3--Mandelbrot^6 and Mandelbrot^9
+#### Higher-Order Mandelbrots
 
 The Mandelbrot^3 fractal is a simple modification of the standard 
 Mandelbrot set formula, using *z=z^3+c* instead of
@@ -253,8 +252,6 @@ Mandelbrot set formula, using *z=z^3+c* instead of
 
 Other derivations of the Mandelbrot set (Mandelbrot^4 and so on) use even
 higher powers. See the tutorial chapter.
-
-**Available as**: menu item, command line option
 
 #### Octal
 
@@ -266,15 +263,14 @@ planes. See the tutorial chapter.
 
 #### Newton
 
-This is Newton's approximation method for finding the roots of a polynomial. It
+The [Newton Fractal](https://en.wikipedia.org/wiki/Newton_fractal) 
+uses Newton's approximation method for finding the roots of a polynomial. It
 uses the polynomial *x^3=1* and counts the number of iterations needed
 to reach the approximate value of the root. See the tutorial chapter.
 
 This fractal doesn't have Julia sets, but XaoS is able to generate Julia-like
-sets which are also very interesting (they are sometimes called ``Nova
-formulae'').
-
-**Available as**: menu item, command line option
+sets which are also very interesting (they are sometimes called Nova
+formulae).
 
 #### Barnsley1
 
@@ -507,10 +503,10 @@ You can enable [palette emulation filter](#palettef) to make it possible.
 **Available as**: menu item, command line option, command
 
 In the user interface, colors can also be cycled in the opposite direction
-with the ``**Reversed color cycling**'' function.
+with the **Reversed color cycling** function.
 
 To control the cycling speed, you coan use arrow keys or the 
-``**Color cycling speed**'' function.
+**Color cycling speed** function.
 
 **Available as**: menu item
 
@@ -731,7 +727,7 @@ when [incoloring](#incoloring) methods are disabled, and only for some
 fractal types (some fractal types, e.g. newton, don't have any concept of
 an area `inside the set' at all.)
 
-The tutorial chapter ``*Escape time fractals*'' has
+The tutorial chapter *Escape time fractals* has
 more information on fractal calculation in XaoS, and there is a lengthy
 section in the hacker's manual (`xaosdev.texinfo`) devoted to the
 subject.
@@ -754,7 +750,7 @@ this value could become too low, and the fractal will become boring.
 You might try increasing this value if you want to get the image interesting
 again; but this necessarily slows down the calculation at the same time.
 
-The tutorial chapter ``*Escape time fractals*'' has
+The tutorial chapter *Escape time fractals* has
 more information on fractal calculation in XaoS, and there is a lengthy
 section in the hacker's manual (`xaosdev.texinfo`) devoted to the
 subject.
@@ -919,7 +915,7 @@ see them; they can simply ignore this feature).
 XaoS is able to generate these images in animations, so you may use
 all normal XaoS functions (except palette changing and palette rotation,
 which makes no sense applied to a stereogram). To make the animation yet
-more exciting, XaoS emulates ``falling'' into the set; while you zoom in,
+more exciting, XaoS emulates falling into the set; while you zoom in,
 your distance from the set drops and drops--but you never hit it; when the
 set reaches the level of your monitor, the distance is changed again so
 you are far away.
@@ -1349,7 +1345,7 @@ for more details.
 ## Line drawing functions
 XaoS has support for drawing lines. These functions are available only in
 animations and could be used to show some parts of fractals or draw simple
-diagrams. See the tutorial ``*Introduction to fractals*''
+diagrams. See the tutorial *Introduction to fractals*
 for examples of this feature.
 
 Lines can be drawn in **screen** coordinates, where 0,0
@@ -1395,7 +1391,7 @@ Creates line morphing to rectangle.
 
 Draw line between two points.
 `keyword` specifies type of coordinates and should be one of the
-following: ``fractal`, ``screen` or ``scaled`.
+following: `fractal`, `screen` or `scaled`.
 This function also increases the line key.
 
 **Available as**: command
@@ -1406,7 +1402,7 @@ This function also increases the line key.
 
 Morph current line to given coordinates.
 `keyword` specifies type of coordinates and should be one of the
-following: ``fractal`, ``screen` or ``scaled`.
+following: `fractal`, `screen` or `scaled`.
 The line will start moving at the next [timing command](#time), and reach the
 final position before the end of it.
 This function also increases the line key.
@@ -1568,7 +1564,7 @@ Smoothly rotate the image to another angle. By default rotation causes
 recalculation of the whole screen. To avoid this you need to enable 
 fast rotate mode. Don't forget to disable it later, since
 it slows down other animations. 
-A simple ``rotozooming'' animation:
+A simple rotozooming animation:
 
 ```
 (initstate)
