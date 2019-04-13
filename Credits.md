@@ -66,3 +66,15 @@ Copyright (c) 1998-2008 Glenn Randers-Pehrson
 Copyright (c) 1996-1997 Andreas Dilger
 
 Copyright (c) 1995-1996 Guy Eric Schalnat, Group 42, Inc.
+
+## Thanks
+
+  * Unknown Samorai from Brazil (for $20 --- your email doesn't work)
+  * Stanislav "XaoS" Mikes (for the name of our program)
+  * Borislav Deianov (for sharing ideas)
+  * Isaac Newton (for discovering his method)
+  * Benoit B. Mandelbrot (for ordering the Julia sets)
+  * Richard M. Stallman (for GNU)
+  * Linus Torvalds (for the best kernel)
+  * Tim Wegner & Bert Tyler (for Fractint)
+  * Darryl House (for making code of Fractint readable)
