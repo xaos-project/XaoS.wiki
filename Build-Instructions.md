@@ -4,4 +4,4 @@ Starting with version 4.0, XaoS is fully committed to the [Qt platform](https://
 - Qt 5.12.0 on Windows 10
 - Qt 5.7.1 on Raspbian (April 2019)
 
-XaoS can be build using either `qmake` or the Qt Creator IDE from the `XaoS.pro` project file in the main directory.  Further build instructions will be updated before the final 4.0 release.
+XaoS can be built using either `qmake` or the Qt Creator IDE from the `XaoS.pro` project file in the main directory.  Further build instructions will be updated before the final 4.0 release.
