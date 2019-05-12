@@ -160,16 +160,4 @@ right through to turning the fractal into a stereogram. To enable them use the
 
 XaoS usually starts in a low resolution (640x480 or thereabouts) to make
 calculations faster. If you have a fast computer or you need to save bigger
-images, you may change the resolution. This can be done by pressing `=` in
-the full screen drivers, or simply by resizing the XaoS window.
-
-## Changing drivers
-
-XaoS sometimes has more than one driver available. You may change it on the fly
-in case you want a different one. For example, XaoS started in X11 can be
-switched at runtime to use the AA driver. This can be done from the **UI** menu.
-
-This action is bit dangerous, because XaoS can crash during initialization if
-there is some problem with the driver; XaoS tries to initialize a new
-driver, and if it fails it attempts to return back to the original. Sometimes
-this is impossible, and all XaoS can do is terminate.
+images, you may change the resolution. This can be done by resizing the XaoS window.
