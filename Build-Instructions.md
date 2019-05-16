@@ -10,3 +10,9 @@ At the moment the following versions do not work:
 - Qt 5.5.1 on Ubuntu 16.04
 
 XaoS can be built using either `qmake` or the Qt Creator IDE from the `XaoS.pro` project file in the main directory.  Further build instructions will be updated before the final 4.0 release.
+
+## Building on Ubuntu 18.04 or higher
+
+1. Install the packages **build-essential**, **qttools5-dev-tools** and **qt5-default**.
+2. After cloning the repository, issue the commands `qmake && make` in the root folder of XaoS.
+3. Change directory to `bin` and start the executable `./xaos`.
