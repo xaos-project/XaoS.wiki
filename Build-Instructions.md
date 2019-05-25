@@ -1,7 +1,7 @@
 Starting with version 4.0, XaoS is fully committed to the [Qt platform](https://www.qt.io/). All the old build methods and drivers have been removed. XaoS has so far been tested with the following versions:
 
 - Qt 5.12.2-1 on Ubuntu 19.04
-- Qt 5.9.5 on Ubuntu 18.04 
+- Qt 5.9.5 on Ubuntu 18.04.2 
 - Qt 5.12.0 on Windows 10
 - Qt 5.7.1 on Raspbian (April 2019)
 
