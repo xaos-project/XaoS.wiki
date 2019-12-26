@@ -16,3 +16,12 @@ XaoS can be built using either `qmake` or the Qt Creator IDE from the `XaoS.pro`
 1. Install the packages **build-essential**, **qttools5-dev-tools** and **qt5-default**.
 2. After cloning the repository, issue the commands `qmake && make` in the root folder of XaoS.
 3. Change directory to `bin` and start the executable `./xaos`.
+
+## Building on Windows
+
+1. Download the offline installer from https://www.qt.io/offline-installers.
+2. Install the default items and **Desktop Qt 5.14.0 MINGW 7.3.0 32-bit**.
+3. Start **Qt Creator**.
+4. Start a new project by importing the repository https://github.com/xaos-project/XaoS with **Git Clone**.
+5. Select  **Desktop Qt 5.14.0 MinGW 32-bit** at **Build & Run**.
+6. Click on the green **Run** icon on the left grey panel.
