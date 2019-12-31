@@ -41,13 +41,7 @@ time to calculate and save, and consume plenty of disk space.
 
 All images are named `[basename]framenum.png`. For example `intro0001.png` is the
 first frame of the animation intro. If consecutive frames are the same, XaoS
-doesn't save them, so some frames may be missing. If your encoder can't handle
-that, you will need to write a simple script which will fill in the gaps by
-means of mv or symbolic linking.
-
-A list of all filenames is saved into the file `[basename].par`, where each line
-is the name of one frame. The names repeat here if necessary, so you can use
-this file to supply filenames to the encoder.
+will either create a symlink (on Unix or Mac OS X) or save another copy (on Windows).
 
 ## Encoding Videos
 
