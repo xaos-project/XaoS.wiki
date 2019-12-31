@@ -5,7 +5,7 @@ used by a video encoder.
 
 ## Generating Images
 
-To generate an image sequence, choose **Render Animation** from the **Misc**
+To generate an image sequence, choose **Render Animation** from the **File**
 menu. You can also use the following command on the command line:
 
 ```
