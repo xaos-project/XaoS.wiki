@@ -11,7 +11,7 @@ available in this registry.
 
 Many commonly-used functions in XaoS are accessible using keyboard shortcuts. 
 Unless noted, these shortcuts do not use any modifier keys such as `ctrl` or `alt`.
-On a Mac, use the `cmd` key instead of `ctrl`.
+On a Mac, use the `cmd` key instead of `ctrl` when specified.
 
 Key | Function
 -- | --
@@ -134,7 +134,7 @@ graphics programs all the way to Web browsers.
 
 ### Render animation
 
-Render an animation to image files. See [How to encode video files](#video)
+Render an animation to image files. See [Encoding Videos](Encoding-Videos)
 for more information.
 
 **Available as**: menu item,
