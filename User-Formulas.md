@@ -54,7 +54,7 @@ The symbol `^` can also be used (see above) without explicitly defining the numb
 - abs(z) - absolute value of z
 
 ## Examples
-- `z^2+c`, `z^3+c`, ... produce the quadratic and cubic Mandelbrot sets. `z^2.5+c` produces another fractal "between them".
+- `z^2+c` and `z^3+c` produce the quadratic and cubic Mandelbrot sets. `z^2.5+c` produces another fractal "between them".
 - `(re(z)+im(z)*{0;1})^2+c` also produces the quadratic Mandelbrot set.
 - `powd(z;2)+c` creates the quadratic Mandelbrot set. A minor change in the formula, by using `powDC(z;{2;0.1})+c` is equivalent to `z^{2;0.1}+c`.
 
