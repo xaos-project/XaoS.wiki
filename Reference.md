@@ -225,7 +225,7 @@ else.
 
 **Syntax**: `(formula keyword)`
 
-Set the current fractal formula. See [Fractal Formulae](Fractal-Formulae) for more information about different formulae.
+Set the current fractal formula. See [Fractal Types](Fractal-Types) for more information about different fractals.
 
 The following formulae are supported:
 
