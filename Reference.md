@@ -10,24 +10,25 @@ available in this registry.
 ## Keyboard Shortcuts
 
 Many commonly-used functions in XaoS are accessible using keyboard shortcuts. 
-Unlike most programs, these shortcuts do not use any modifier keys such as `ctrl` or `alt`.
+Unless noted, these shortcuts do not use any modifier keys such as `ctrl` or `alt`.
+On a Mac, use the `cmd` key instead of `ctrl`.
 
 Key | Function
 -- | --
-`Up` / `Down` | increase/decrease zoom speed
-`Left` / `Right` | increase/decrease iterations
-`q` | quit
-`u` | undo last change
+`Ctrl+N` | new
+`Ctrl+O` | open
+`Ctrl+S` | save
+`Ctrl+Q` | quit
+`Ctrl+Z`, `u` | undo last change
+`Ctrl+Y` | redo last change
 `f` | in-coloring mode
 `c` | out-coloring mode
 `e` | filter
 `i` | plane
 `d` | default palette
 `p` | random palette
-`+` / `-` | shift color palette
 `y` | color cycling
 `Y` | reverse color cycling
-`Left` / `Right` | change cycling speed (while in color cycling mode)
 `m` | Mandelbrot mode
 `b` | perturbation
 `k` | periodicity checking
@@ -35,12 +36,16 @@ Key | Function
 `o` | rotation
 `a` | autopilot
 `v` | VJ mode
-`r` | recalculate
-`z` | interrupt
+`F5`, `r` | recalculate
+`ESC`, `z` | interrupt
 `/` | status
 `l` | mini-status
 `!` | command
-`h` | help
+`F1`, `h` | help
+`+` / `-` | shift color palette
+`Up` / `Down` | increase/decrease zoom speed
+`Left` / `Right` | increase/decrease iterations
+`Left` / `Right` | change cycling speed (while in color cycling mode)
 
 All functions are available from the menu, which may only be displayed
 when you move the mouse to the top of the screen/window. As a reminder, 
