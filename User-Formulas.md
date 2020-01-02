@@ -18,7 +18,7 @@ p | previous sequence point Z(n-1)
 
 ## Constants
 
-Format for complex numbers is `{re;im}` eg. `{3;2}` is complex number 3+2i.
+Format for complex numbers is `{re;im}`, e.g. `{3;2}` is complex number 3+2i. You must write constants for the coordinates. If you need to express a complex number with a non-constant, split it to real and imaginary parts like this: `(re(z)+im(z)*{0;1})^2+c`.
 
 ## Functions
 
@@ -53,3 +53,7 @@ sin, cos, tan, cot asin, acos, atan, acot sinh, cosh, tanh, coth
 - abs - absolute value 
 - re - real part 
 - im - imaginary part
+
+## Notes
+
+* The entered formula will always be rewritten in capitalized letters.
