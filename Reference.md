@@ -35,7 +35,7 @@ Key | Function
 `j` | fast Julia mode
 `o` | rotation
 `a` | autopilot
-`v` | VJ mode
+`v` | hide messages
 `F5`, `r` | recalculate
 `ESC`, `z` | interrupt
 `/` | status
@@ -1108,6 +1108,7 @@ zooming speed, the autopilot, realtime status information, and so on.
 - [Status](#status)
 - [Ministatus](#ministatus)
 - [Autopilot](#autopilot)
+- [Hide Messages](#hide-messages)
 - [Stop replay](#stop-replay)
 
 ### Status
@@ -1143,8 +1144,20 @@ much you are zoomed and the framerate.
 
 **Available as**: menu item, command line option, command
 
+
+### Hide Messages
+**Syntax**: `(inhibittextoutput bool)`
+
+Prevents XaoS from printing messages when a command is performed. This can
+be useful if you're using XaoS for a live presentation (VJing) and don't
+want the messages to get in the way of the picture.
+
+**Available as**: menu item, command line option, command
+
 ### Stop replay
 Terminate animation replay.
+
+**Available as**: menu item
 
 -----
 
