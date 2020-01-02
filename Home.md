@@ -27,6 +27,8 @@ in fast Julia mode, the first button is used to change the seed.
 
 Many XaoS functions have [keyboard shortcuts](Reference#keyboard-shortcuts) available.
 
+On a PC, zooming in and out work also with the mouse wheel.
+
 ## Animated Tutorials
 
 XaoS has many built-in animated tutorials that will teach you about Fractals
