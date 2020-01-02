@@ -242,22 +242,22 @@ keyboard shortcut | keyword | description
 `SHIFT-B` | `'phoenix` | Phoenix
 `SHIFT-C` | `'magnet` | Magnet
 `SHIFT-D` | `'magnet2` | Magnet2
-`SHIFT-E` | | Triceratops
-`SHIFT-F` | | Catseye
-`SHIFT-G` | | Mandelbar
-`SHIFT-H` | | Lambda
-`SHIFT-I` | | Manowar
-`SHIFT-J` | | Spider
-`SHIFT-K` | | Sierpinski Gasket
-`SHIFT-L` | | Sierpinski Carpet
-`SHIFT-M` | | Koch Snowflake
-`SHIFT-N` | | Spidron Hornflake
-`SHIFT-O` | | Mandelbrot^9
-`SHIFT-P` | | Beryl
-`SHIFT-Q` | | Golden Seirpenski
-`SHIFT-R` | | Circle 7
-`SHIFT-S` | | Sym Barnsley
-`SHIFT-T` | | User Defined
+`SHIFT-E` | `'trice` | Triceratops
+`SHIFT-F` | `'catseye` | Catseye
+`SHIFT-G` | `'mbar` | Mandelbar
+`SHIFT-H` | `'mlambda` | Lambda
+`SHIFT-I` | `'manowar` | Manowar
+`SHIFT-J` | `'spider` | Spider
+`SHIFT-K` | `'sier` | Sierpinski Gasket
+`SHIFT-L` | `'carpet` | Sierpinski Carpet
+`SHIFT-M` | `'koch` | Koch Snowflake
+`SHIFT-N` | `'hornflake` | Spidron Hornflake
+`SHIFT-O` | `'mandel9` | Mandelbrot^9
+`SHIFT-P` | `'beryl` | Beryl
+`SHIFT-Q` | `'goldsier` | Golden Seirpenski
+`SHIFT-R` | `'circle7` | Circle 7
+`SHIFT-S` | `'symbarn` | Sym Barnsley
+`SHIFT-T` | `'user` | User Defined
 
 **Available as**: command, menu item, command line option
 
