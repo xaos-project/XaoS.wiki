@@ -55,8 +55,8 @@ Animation root menu.
 - [Fractal](#fractal)
 - [Calculation](#calculation)
 - [Filters](#filters)
-- [UI](#ui)
 - [Misc](#misc)
+- [View](#view-menu)
 - [Help](#help)
 
 -----
@@ -211,8 +211,9 @@ else.
 - [Plane](#plane)
 - [Palette](#palette)
 - [Mandelbrot mode](#mandelbrotjulia-mode)
-- [Perturbation](#perturbation)
+- [Fast Julia mode](#fast-julia-mode)
 - [View](#view)
+- [Rotation](#rotation)
 
 ### Formulae
 
@@ -665,8 +666,10 @@ the maximum iteration count and periodicity checking.
 - [Periodicity checking](#periodicity-checking)
 - [Iterations](#iterations)
 - [Bailout](#bailout)
-- [Fast Julia mode](#fast-julia-mode)
-- [Rotation](#rotation)
+- [Perturbation](#perturbation)
+- [Zooming speed](#zooming-speed)
+- [Recalculate](#recalculate)
+- [Interrupt](#interrupt)
 
 ### Solid guessing range
 **Syntax**: `(range integer)`
@@ -1048,17 +1051,32 @@ as a real truecolor display).
 
 -----
 
-## UI
+## View Menu
 
 This menu contains functions to control the user interface layer of XaoS:
 zooming speed, the autopilot, realtime status information, and so on.
 
-- [Autopilot](#autopilot)
-- [Recalculate](#recalculate)
-- [Interrupt](#interrupt)
-- [Zooming speed](#zooming-speed)
 - [Status](#status)
 - [Ministatus](#ministatus)
+- [Autopilot](#autopilot)
+- [Stop replay](#stop-replay)
+
+### Status
+**Syntax**: `(status bool)`
+
+Enable/disable status information. This displays some useful information
+about the current fractal, such as viewpoint etc. (In low-resolution modes it
+also almost completely obscures the current fractal...)
+
+**Available as**: menu item, command line option, command
+
+### Ministatus
+**Syntax**: `(ministatus bool)`
+
+Enable/disable status line. This contains basic information such as how
+much you are zoomed and the framerate.
+
+**Available as**: menu item, command line option, command
 
 ### Autopilot
 **Syntax**: `(autopilot bool)`
@@ -1120,22 +1138,8 @@ written scripts, but they could come in useful nonetheless.
 
 **Available as**: command
 
-### Status
-**Syntax**: `(status bool)`
-
-Enable/disable status information. This displays some useful information
-about the current fractal, such as viewpoint etc. (In low-resolution modes it
-also almost completely obscures the current fractal...)
-
-**Available as**: menu item, command line option, command
-
-### Ministatus
-**Syntax**: `(ministatus bool)`
-
-Enable/disable status line. This contains basic information such as how
-much you are zoomed and the framerate.
-
-**Available as**: menu item, command line option, command
+### Stop replay
+Terminate animation replay.
 
 -----
 
@@ -1297,12 +1301,8 @@ Display the main help page.
 This menu is displayed at the top of the screen when animation replay is active.
 
 - [File](#file)
-- [Stop replay](#stop-replay)
 - [Help](#help)
-- [UI](#ui)
-
-### Stop replay
-Terminate animation replay.
+- [View](#view-menu)
 
 **Available as**: menu item
 
