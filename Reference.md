@@ -1301,8 +1301,8 @@ Display the main help page.
 This menu is displayed at the top of the screen when animation replay is active.
 
 - [File](#file)
-- [Help](#help)
 - [View](#view-menu)
+- [Help](#help)
 
 **Available as**: menu item
 
