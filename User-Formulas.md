@@ -1,4 +1,4 @@
-XaoS supports entering your own custom formulas. 
+XaoS supports entering your own custom formulas.
 
 Select **User formula** from the **Fractal menu** to define a custom fractal formula. 
 
@@ -21,39 +21,31 @@ p | previous sequence point Z(n-1)
 Format for complex numbers is `{re;im}`, e.g. `{3;2}` is complex number 3+2i. You must write constants for the coordinates. If you need to express a complex number with a non-constant, split it to real and imaginary parts like this: `(re(z)+im(z)*{0;1})^2+c`.
 
 ## Functions
-
 Available functions are listed below:
 
-### basic operations
-+, -, \*, /
+### Basic operations
++, -, \*, /, ^
 
-### basic trigonometry
-sin, cos, tan, cot, asin, acos, atan, acot, sinh, cosh, tanh, coth
+### Real and imaginary part
+- re(z) - real part of z
+- im(z) - imaginary part of z
+
+### Basic trigonometry
+- sin(z), cos(z), tan(z), cot(z), asin(z), acos(z), atan(z), acot(z), sinh(z), cosh(z), tanh(z), coth(z) can be used for computing trigonometrical functions
 
 ### Exponential and logarithmic functions
-- exp, log - natural logarithm 
-- log2, log10 
-- logN (base, z) - logarithm of base N (where N is integer) 
-- logCN (base, z) - logarithm of base CN (where CN is complex)
+- exp(z), log(z) - exponential and natural logarithm 
+- log2(z), log10(z) - logarithm in base 2 and 10
+- sqrt(z) - square root
 
-### power functions
-- powi - power with integer exponent (fastest) 
-- powd - power with real exponent 
-- powdc - power with complex exponent 
-- pow - same as powd 
-- sqr - square
+### Other functions
+- rand(max) - random real number in range [0, max) 
+- abs(z) - absolute value of z
 
-### square functions
-- sqrt - square root of a complex number 
-- rtni (z, n, i) - ith root of nth order
-
-### other functions
-- rand (max) - random real number in range [0, max) 
-- inv - inverse 
-- abs - absolute value 
-- re - real part 
-- im - imaginary part
+## Examples
+- `z^2+c`, `z^3+c`, ... produce the quadratic and cubic Mandelbrot sets. `z^2.5+c` produces another fractal "between them".
+- `(re(z)+im(z)*{0;1})^2+c` also produces the quadratic Mandelbrot set.
 
 ## Notes
-
 * The entered formula will always be rewritten in capitalized letters.
+* Handling user formulas is still in experimental phase. Please expect random crashes or malfunctioning in some cases.
