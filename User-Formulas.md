@@ -28,7 +28,7 @@ Available functions are listed below:
 +, -, \*, /
 
 ### basic trigonometry
-sin, cos, tan, cot asin, acos, atan, acot sinh, cosh, tanh, coth
+sin, cos, tan, cot, asin, acos, atan, acot, sinh, cosh, tanh, coth
 
 ### Exponential and logarithmic functions
 - exp, log - natural logarithm 
