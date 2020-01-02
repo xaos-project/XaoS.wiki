@@ -1331,16 +1331,6 @@ The file is searched for in the same directory as the current source file.
 
 **Available as**: command
 
-### Disable XaoS's builtin GUI
-**Syntax**: `(nogui bool)`
-
-Disable XaoS menus and dialogs. This function should be used by external GUI
-programs; these manipulate XaoS via a pipe, so the internal GUI should be
-disabled at the same time. See the hacker's manual (`xaosdev.texinfo`)
-for more details.
-
-**Available as**: command line option, command
-
 ## Line drawing functions
 XaoS has support for drawing lines. These functions are available only in
 animations and could be used to show some parts of fractals or draw simple
