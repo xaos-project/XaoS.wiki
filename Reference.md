@@ -238,7 +238,7 @@ keyboard shortcut | keyword | description
 `8` | `'barnsley` | Barnsley
 `9` | `'barnsley2` | Barnsley's second fractal
 `0` | `'barnsley3` | Barnsley's third fractal
-`SHIFT-A` | `'octo` | Octo
+`SHIFT-A` | `'octal` | Octal
 `SHIFT-B` | `'phoenix` | Phoenix
 `SHIFT-C` | `'magnet` | Magnet
 `SHIFT-D` | `'magnet2` | Magnet2
