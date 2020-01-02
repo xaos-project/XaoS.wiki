@@ -318,14 +318,14 @@ detailed in [The Beauty of Fractals](https://www.amazon.com/Beauty-Fractals-Comp
 ### User formula
 **Syntax**: `(userform string)`
 
-Sets the user-defined formula to render.  See [User-Defined Formulas]() for more information.
+Sets the user-defined formula to render.  See [User Formulas](User-Formulas) for more information.
 
 **Available as**: menu item, command line option, command
 
 ### User initialization
 **Syntax**: `(userformInit string)`
 
-Sets the initial value for a user-defined formula.  See [User-Defined Formulas]() for more information.
+Sets the initial value for a user-defined formula.  See [User Formulas](User-Formulas) for more information.
 
 **Available as**: menu item, command line option, command
 
