@@ -69,7 +69,7 @@ Animation menu.
 - [Record](#record)
 - [Replay](#replay)
 - [Save image](#save-image)
-- [Render animation](#render-anmiation)
+- [Render animation](#render-animation)
 - [Load random example](#load-random-example)
 - [Save configuration](#save-configuration)
 - [Quit](#quit)
@@ -581,6 +581,21 @@ Select the current julia seed.
 
 **Available as**: command line option, command
 
+### Fast Julia mode
+**Syntax**: `(fastjulia bool)`
+
+By default, changing the seed for the Julia set requires recalculation of the
+image (which is quite slow). It's a nice effect to change the seed smoothly and
+show the Julia set morphing as the seed changes. XaoS has a special algorithm
+which can calculate such morphings in realtime. It is very inexact, but it is
+good enough for a fast preview.
+
+If you want to select a good seedpoint, enable fast Julia mode and find a
+nice place by dragging with the first mouse button depressed; then change to
+the [Julia mode](#uimandelbrot) to see the exact image.
+
+**Available as**: menu item, command line option, command
+
 ### Perturbation
 
 Perturbation is a simple trick which changes the point at which orbits start.
@@ -654,6 +669,41 @@ rotate the screen without recalculation; but it slows down other things, so
 don't forget to disable it later.
 
 **Available as**: command line option, command
+
+### Rotation
+
+XaoS has support for rotation of the image to any angle. By default, changing
+the angle requires recalculation of the whole screen, but when
+**fast rotation mode** is enabled, the angle can be changed smoothly.
+In this mode XaoS calculates a larger non-rotated image and rotates it when
+needed, so it increases memory requirements and slows XaoS down; hence, it
+should be disabled when rotation is not being used.
+
+The user interface provides two rotation modes--**rotate by
+mouse** which allows the angle to be changed by dragging with the first
+mouse button depressed, and **continuous rotation mode**, where the image
+is rotated clockwise continuously, and the arrow keys can be used to change
+the rotiation speed.
+
+**Syntax**: `(fastrotate bool)`
+
+This function is used to enable and disable fast rotation mode.
+
+**Available as**: command line option, command
+
+### Automatic rotation
+**Syntax**: `(autorotate bool)`
+
+Use this function to enable continuous rotation. In the scripting language you
+can also use [`morphangle`](#morphangle) to get an outwardly similar
+but more controllable effect.
+
+**Syntax**: `(rotationspeed float)`
+
+Specify the speed of continuous rotation, in degrees per second.
+Negative values are allowed and rotate anticlockwise.
+
+**Available as**: menu item, command line option, command
 
 -----
 
@@ -788,53 +838,18 @@ is 4 for each types.
 
 **Syntax**: `(bailout float)`
 
-### Fast Julia mode
-**Syntax**: `(fastjulia bool)`
+### Recalculate
+**Syntax**: `(recalculate)`
 
-By default, changing the seed for the Julia set requires recalculation of the
-image (which is quite slow). It's a nice effect to change the seed smoothly and
-show the Julia set morphing as the seed changes. XaoS has a special algorithm
-which can calculate such morphings in realtime. It is very inexact, but it is
-good enough for a fast preview.
-
-If you want to select a good seedpoint, enable fast Julia mode and find a
-nice place by dragging with the first mouse button depressed; then change to
-the [Julia mode](#uimandelbrot) to see the exact image.
+Recalculate current fractal. This should be used when the fractal on the
+screen is strange because of error propagation caused by solid guessing.
 
 **Available as**: menu item, command line option, command
 
-### Rotation
+### Interrupt
+**Syntax**: `(interrupt)`
 
-XaoS has support for rotation of the image to any angle. By default, changing
-the angle requires recalculation of the whole screen, but when
-**fast rotation mode** is enabled, the angle can be changed smoothly.
-In this mode XaoS calculates a larger non-rotated image and rotates it when
-needed, so it increases memory requirements and slows XaoS down; hence, it
-should be disabled when rotation is not being used.
-
-The user interface provides two rotation modes--**rotate by
-mouse** which allows the angle to be changed by dragging with the first
-mouse button depressed, and **continuous rotation mode**, where the image
-is rotated clockwise continuously, and the arrow keys can be used to change
-the rotiation speed.
-
-**Syntax**: `(fastrotate bool)`
-
-This function is used to enable and disable fast rotation mode.
-
-**Available as**: command line option, command
-
-### Automatic rotation
-**Syntax**: `(autorotate bool)`
-
-Use this function to enable continuous rotation. In the scripting language you
-can also use [`morphangle`](#morphangle) to get an outwardly similar
-but more controllable effect.
-
-**Syntax**: `(rotationspeed float)`
-
-Specify the speed of continuous rotation, in degrees per second.
-Negative values are allowed and rotate anticlockwise.
+Interrupt current calculation.
 
 **Available as**: menu item, command line option, command
 
@@ -1091,21 +1106,6 @@ much you are zoomed and the framerate.
  zoomed picture is not interesting anymore, and can detect when it's zoomed
  into really a boring part of the fractal or reached the limit of floating
  point arithmetic on the platform, and restart zooming from the top.
-
-**Available as**: menu item, command line option, command
-
-### Recalculate
-**Syntax**: `(recalculate)`
-
-Recalculate current fractal. This should be used when the fractal on the
-screen is strange because of error propagation caused by solid guessing.
-
-**Available as**: menu item, command line option, command
-
-### Interrupt
-**Syntax**: `(interrupt)`
-
-Interrupt current calculation.
 
 **Available as**: menu item, command line option, command
 
