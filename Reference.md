@@ -596,34 +596,6 @@ the [Julia mode](#uimandelbrot) to see the exact image.
 
 **Available as**: menu item, command line option, command
 
-### Perturbation
-
-Perturbation is a simple trick which changes the point at which orbits start.
-Traditionally zero is used, but other values can generate interesting
-results too.
-
-On enabling this function from the menu, you will be asked for a complex
-number specifying the perturbation. It is a toggle; selecting it again
-resets the perturbation to zero without prompting.
-
-It can be used to specify a complex number representing a point on the screen.
-If you hit the `B` key instead of using the menu, the current mouse
-position is used. This too is a toggle, so `B` again will disable
-perturbation by setting it to zero.
-
-This function only has an effect for certain formulae (like the
-Mandelbrot mode.
-
-**Available as**: menu item
-
-**Syntax**: `(perturbation complex)`
-
-This is the scripting-language variation of the perturbation function. Instead
-of toggling, you always specify the perturbation to use. Use 0 0 to disable
-perturbation.
-
-**Available as**: command line option, command
-
 ### View
 
 Set your current viewpoint in the fractal. This function is useful when you have
@@ -837,6 +809,63 @@ is 4 for each types.
 **Available as**: menu item, command line option, command
 
 **Syntax**: `(bailout float)`
+
+### Perturbation
+
+Perturbation is a simple trick which changes the point at which orbits start.
+Traditionally zero is used, but other values can generate interesting
+results too.
+
+On enabling this function from the menu, you will be asked for a complex
+number specifying the perturbation. It is a toggle; selecting it again
+resets the perturbation to zero without prompting.
+
+It can be used to specify a complex number representing a point on the screen.
+If you hit the `B` key instead of using the menu, the current mouse
+position is used. This too is a toggle, so `B` again will disable
+perturbation by setting it to zero.
+
+This function only has an effect for certain formulae (like the
+Mandelbrot mode.
+
+**Available as**: menu item
+
+**Syntax**: `(perturbation complex)`
+
+This is the scripting-language variation of the perturbation function. Instead
+of toggling, you always specify the perturbation to use. Use 0 0 to disable
+perturbation.
+
+**Available as**: command line option, command
+
+### Zooming speed
+**Syntax**: `(speed float)`
+
+Change zooming speed, where 1 is the default, 2 means twice as fast, and so on.
+
+**Available as**: menu item, command line option, command
+
+In the scripting language you can use the following functions for better
+control:
+
+**Syntax**: `(maxstep float)`
+
+Selects the zooming/unzooming speed. The parameter specifies how much of the
+range will be removed each twentieth of a second; 0 means nothing, 1 means
+everything (the parameter obviously has to be less than 1).
+Higher values mean faster zooming.
+
+**Available as**: command
+
+**Syntax**: `(speedup float)`
+
+When zooming/unzooming, every twentieth of a second the `speedup`
+value is added to the current step until `maxstep` is reached.
+So this value selects the rate at which zooming stops and starts.
+Both these functions are more for internal use of XaoS then for manually
+written scripts, but they could come in useful nonetheless.
+
+**Available as**: command
 
 ### Recalculate
 **Syntax**: `(recalculate)`
@@ -1108,35 +1137,6 @@ much you are zoomed and the framerate.
  point arithmetic on the platform, and restart zooming from the top.
 
 **Available as**: menu item, command line option, command
-
-### Zooming speed
-**Syntax**: `(speed float)`
-
-Change zooming speed, where 1 is the default, 2 means twice as fast, and so on.
-
-**Available as**: menu item, command line option, command
-
-In the scripting language you can use the following functions for better
-control:
-
-**Syntax**: `(maxstep float)`
-
-Selects the zooming/unzooming speed. The parameter specifies how much of the
-range will be removed each twentieth of a second; 0 means nothing, 1 means
-everything (the parameter obviously has to be less than 1).
-Higher values mean faster zooming.
-
-**Available as**: command
-
-**Syntax**: `(speedup float)`
-
-When zooming/unzooming, every twentieth of a second the `speedup`
-value is added to the current step until `maxstep` is reached.
-So this value selects the rate at which zooming stops and starts.
-Both these functions are more for internal use of XaoS then for manually
-written scripts, but they could come in useful nonetheless.
-
-**Available as**: command
 
 ### Stop replay
 Terminate animation replay.
