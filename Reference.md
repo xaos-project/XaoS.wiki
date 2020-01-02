@@ -63,16 +63,28 @@ Animation root menu.
 
 ## File
 
-- [Load](#load)
+- [New](#new)
+- [Open](#open)
 - [Save](#save)
 - [Record](#record)
 - [Replay](#replay)
 - [Save image](#save-image)
+- [Render animation](#render-anmiation)
 - [Load random example](#load-random-example)
 - [Save configuration](#save-configuration)
 - [Quit](#quit)
 
-### Load
+### New
+**Syntax**: `(initstate)`
+
+This function resets most of XaoS's values to their defaults. It is useful when
+you get lost and want to start from the beginning. It should also be used
+as the first command of every animation file, to ensure that the file is always
+played with the same settings in effect.
+
+**Available as**: menu item, command line option, command
+
+### Open
 
 Load a XaoS position file (`*.xpf`). 
 See the [format description](File-Format) for more information.
@@ -114,12 +126,14 @@ Save current state to an image file. This file is in `.png` (portable
 network graphics) format, which can be read by many applications varying from
 graphics programs all the way to Web browsers.
 
-This function needs an external library called `libpng`. If the library
-wasn't available during compilation, this function is unavailable too.
-Please see `INSTALL` for more information about obtaining libpng
-and recompiling XaoS.
-
 **Available as**: menu item, command line option, command
+
+### Render animation
+
+Render an animation to image files. See [How to encode video files](#video)
+for more information.
+
+**Available as**: menu item,
 
 ### Load random example
 **Syntax**: `(loadexample)`
@@ -199,7 +213,6 @@ else.
 - [Mandelbrot mode](#mandelbrotjulia-mode)
 - [Perturbation](#perturbation)
 - [View](#view)
-- [Reset to defaults](#reset-to-defaults)
 
 ### Formulae
 
@@ -640,16 +653,6 @@ rotate the screen without recalculation; but it slows down other things, so
 don't forget to disable it later.
 
 **Available as**: command line option, command
-
-### Reset to defaults
-**Syntax**: `(initstate)`
-
-This function resets most of XaoS's values to their defaults. It is useful when
-you get lost and want to start from the beginning. It should also be used
-as the first command of every animation file, to ensure that the file is always
-played with the same settings in effect.
-
-**Available as**: menu item, command line option, command
 
 -----
 
@@ -1140,7 +1143,6 @@ much you are zoomed and the framerate.
 Miscellaneous functions.
 
 - [Command](#command)
-- [Render animation](#render-anmiation)
 - [Clear screen](#clear-screen)
 - [Display fractal](#display-fractal)
 - [Display text](#display-text)
@@ -1157,13 +1159,6 @@ than one, you might want to use an [XaoS animation file](#format) instead;
 they are written in the same language.
 
 **Available as**: menu item
-
-### Render animation
-
-Render an animation to image files. See [How to encode video files](#video)
-for more information.
-
-**Available as**: menu item,
 
 ### Clear screen
 **Syntax**: `(clearscreen)`
