@@ -49,3 +49,4 @@ Available functions are listed below:
 ## Notes
 * The entered formula will always be rewritten in capitalized letters.
 * Handling user formulas is still in experimental phase. Please expect random crashes or malfunctioning in some cases.
+* See https://github.com/malczak/sffe for more information.
