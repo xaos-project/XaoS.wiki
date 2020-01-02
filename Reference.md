@@ -1317,10 +1317,10 @@ This menu is displayed at the top of the screen when animation replay is active.
 Some commands, such as timing primitives or animation functions, are available
 only in animation files.
 
+- [Include file](#include-file)
 - [Line drawing functions](#line-drawing-functions)
 - [Animation functions](#animation-functions)
 - [Timing functions](#timing-functions)
-- [Include file](#include-file)
 
 ### Include file
 **Syntax**: `(load file)`
