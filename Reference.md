@@ -48,8 +48,7 @@ Key | Function
 `Left` / `Right` | change cycling speed (while in color cycling mode)
 
 All functions are available from the menu, which may only be displayed
-when you move the mouse to the top of the screen/window. As a reminder, 
-shortcut keys are displayed next to the menu items they trigger.
+when you move the mouse to the top of the screen/window.
 
 ## Main menu
 This menu is usually displayed at the top of the screen or window. It contains all
@@ -209,7 +208,9 @@ you can change things like the formula used, coloring modes, seeds and much
 else.
 
 - [Formulae](#formulae)
-- [More Formulae](#formulae)
+- [More formulae](#formulae)
+- [User formula](#user-formula)
+- [User initialization](#user-initialization)
 - [Incoloring mode](#inside-coloring-mode)
 - [Outcoloring mode](#outside-coloring-mode)
 - [True-color coloring modes](#truecolor-coloring-mode)
@@ -313,6 +314,20 @@ The [Magnet](http://paulbourke.net/fractals/magnet/) formulas
 come from theoretical physics. They are so-named because the formulas are
 derived from the study of magnetic phase transitions. The formulas are
 detailed in [The Beauty of Fractals](https://www.amazon.com/Beauty-Fractals-Complex-Dynamical-Systems/dp/3642617190) pp 129. See the *Magnet* tutorial chapter.
+
+### User formula
+**Syntax**: `(userform string)`
+
+Sets the user-defined formula to render.  See [User-Defined Formulas]() for more information.
+
+**Available as**: menu item, command line option, command
+
+### User initialization
+**Syntax**: `(userformInit string)`
+
+Sets the initial value for a user-defined formula.  See [User-Defined Formulas]() for more information.
+
+**Available as**: menu item, command line option, command
 
 ### Inside coloring mode
 **Syntax**: `(incoloring integer)`
