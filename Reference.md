@@ -3,8 +3,8 @@ scripting language, menus, dialogs and command line options are built
 from this database. This section contains information about all functions
 available in this registry.
 
-- [Root menu](#root-menu)
-- [Animation root menu](#animation-root-menu)
+- [Main menu](#main-menu)
+- [Animation menu](#animation-menu)
 - [Replay only commands](#replay-only-commands)
 
 ## Keyboard Shortcuts
@@ -46,10 +46,10 @@ All functions are available from the menu, which may only be displayed
 when you move the mouse to the top of the screen/window. As a reminder, 
 shortcut keys are displayed next to the menu items they trigger.
 
-## Root menu
+## Main menu
 This menu is usually displayed at the top of the screen or window. It contains all
 currently available submenus. During animation another menu is displayed--the
-Animation root menu.
+Animation menu.
 
 - [File](#file)
 - [Fractal](#fractal)
@@ -1297,7 +1297,7 @@ Display the main help page.
 
 -----
 
-## Animation root menu
+## Animation menu
 This menu is displayed at the top of the screen when animation replay is active.
 
 - [File](#file)
