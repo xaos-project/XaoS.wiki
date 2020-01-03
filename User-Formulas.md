@@ -17,7 +17,7 @@ P | previous sequence point Z(n-1)
 
 ## Constants
 
-Format for complex numbers is `{re;im}`, e.g. `{3;2}` is complex number 3+2i. You must write constants for the coordinates. The number `{0;1}' can be written also as `I`. If you need to express a complex number with a non-constant, split it to real and imaginary parts like this: `(RE(Z)+IM(Z)*I)^2+C`.
+Format for complex numbers is `{re;im}`, e.g. `{3;2}` is complex number 3+2i. You must write constants for the coordinates. The number `{0;1}` can be written also as `I`. If you need to express a complex number with a non-constant, split it to real and imaginary parts like this: `(RE(Z)+IM(Z)*I)^2+C`.
 
 Note that you need to use a semicolon. Also, parameters in functions must be separated by semicolons (see below).
 
