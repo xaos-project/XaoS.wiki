@@ -1123,8 +1123,7 @@ Terminate animation replay.
 -----
 
 ## Action
-Miscellaneous actions that are mostly useful when recording animations.  
-For example, clearing the screen or displaying text.
+Miscellaneous actions that are mostly useful when recording animations.  For example, clearing the screen or displaying text.
 
 - [Command](#command)
 - [Clear screen](#clear-screen)
