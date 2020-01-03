@@ -59,7 +59,7 @@ Animation menu.
 - [Fractal](#fractal)
 - [Calculation](#calculation)
 - [Filters](#filters)
-- [Misc](#misc)
+- [Action](#action)
 - [View](#view-menu)
 - [Help](#help)
 
@@ -1122,8 +1122,9 @@ Terminate animation replay.
 
 -----
 
-## Misc
-Miscellaneous functions.
+## Action
+Miscellaneous actions that are mostly useful when recording animations.  
+For example, clearing the screen or displaying text.
 
 - [Command](#command)
 - [Clear screen](#clear-screen)
