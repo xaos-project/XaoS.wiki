@@ -17,7 +17,7 @@ P | previous sequence point Z(n-1)
 
 ## Constants
 
-Format for complex numbers is `{re;im}`, e.g. `{3;2}` is complex number 3+2i. You must write constants for the coordinates. If you need to express a complex number with a non-constant, split it to real and imaginary parts like this: `(RE(Z)+IM(Z)*{0;1})^2+C`.
+Format for complex numbers is `{re;im}`, e.g. `{3;2}` is complex number 3+2i. You must write constants for the coordinates. The number `{0;1}' can be written also as `I`. If you need to express a complex number with a non-constant, split it to real and imaginary parts like this: `(RE(Z)+IM(Z)*I)^2+C`.
 
 Note that you need to use a semicolon. Also, parameters in functions must be separated by semicolons (see below).
 
@@ -28,6 +28,8 @@ Available functions are listed below:
 
 ### Basic operations
 +, -, \*, /, ^
+
+The multiplication sign may be omitted in most cases.
 
 ### Real and imaginary part
 - RE(z) - real part of z
@@ -56,7 +58,7 @@ The symbol `^` can also be used (see above) without explicitly defining the numb
 
 ## Examples
 - `Z^2+C` and `Z^3+C` produce the quadratic and cubic Mandelbrot sets. `Z^2.5+C` produces another fractal "between them".
-- `(RE(Z)+IM(Z)*{0;1})^2+C` also produces the quadratic Mandelbrot set.
+- `(RE(Z)+IM(Z)I)^2+C` also produces the quadratic Mandelbrot set.
 - `POWD(Z;2)+C` creates the quadratic Mandelbrot set. A minor change in the formula, by using `POWDC(Z;{2;0.1})+C` is equivalent to `Z^{2;0.1}+C`.
 
 ## Notes
