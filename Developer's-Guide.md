@@ -1,4 +1,23 @@
-Starting with version 4.0, XaoS is based on the [Qt platform](https://www.qt.io/).  XaoS has so far been tested with the following versions:
+## Table of Contents
+
+- [Supported Platforms](#supported-platforms)
+- [Build Instructions](#build-instructions)
+- [Historical Perspective](#historical-perspective)
+- [Lay of the Land](#lay-of-the-land)
+- [Algorithms](#algorithms)
+- [Threads](#threads)
+- [Timers](#timers)
+- [Palettes and Images](#palettes-and-images)
+- [Filters](#filters)
+- [Fractal Formulae](#fractal-formuale)
+- [User-defined Formulae](#user-defined-formulae)
+- [Files and Animation](#files-and-animation)
+- [Function Registry](#function-registry)
+- [User Interface](#user-interface)
+
+## Supported Platforms
+
+XaoS is based on the [Qt platform](https://www.qt.io/).  XaoS has so far been tested with the following versions:
 
 - Qt 5.12.2-1 on Ubuntu 19.04
 - Qt 5.9.5 on Ubuntu 18.04.2 
@@ -9,6 +28,8 @@ Starting with version 4.0, XaoS is based on the [Qt platform](https://www.qt.io/
 At the moment the following versions do not work:
 
 - Qt 5.5.1 on Ubuntu 16.04
+
+-------
 
 ## Build Instructions
 
@@ -29,6 +50,8 @@ XaoS can be built using either `qmake` or the Qt Creator IDE from the `XaoS.pro`
 5. Select  **Desktop Qt 5.14.0 MinGW 32-bit** at **Build & Run**.
 6. Click on the green **Run** icon on the left grey panel.
 
+-------
+
 ## Historical Perspective
 
 XaoS is quite an old codebase, originating in 1996.  It was originally designed for extreme portability, supporting Linux, DOS, Windows, MacOS, and even more obscure operating systems like OS/2, BeOS, and Plan 9.  The code was designed around a modular driver system that allowed a minimal amount of code to be written in order to port it to a new operating system.  
@@ -41,301 +64,443 @@ Since making this decision, I have undertaken a major refactoring effort. First,
 
 These changes have reduced the overall lines of code in XaoS from 86,000 at its peak to 29,000 today, while still retaining all the important functionality.  Many of the "libraries" described below still remain in XaoS, but some of them are redundant with functionality provided by Qt or the C++ standard library, so even more code will be removed as additional functionality is subsumed by Qt.  Currently these changes haven't resulted in a lot of user-visible features, but I believe they are laying the groundwork to much more productive development of features going forward.
 
-## Overview of the XaoS design
-
-XaoS is divided into several “libraries” (some of them have been merged
-together; nonetheless the conceptual divisions are there and they can be
-separated easily).
-
-Understanding the design philosophy should help you to navigate in the
-sources. I also expect that much of the lower level stuff may be useful
-in other projects, since it is designed to be fairly generic.
-
-So here is an overview, from the lowest level stuff to the highest.
-
-
-### Palette and image library
-
-
-The sources for this are in the directory `src/filter`. The aim of the
-palette library is to provide a relatively abstract interface to the
-various visuals, and hide differences in the hardware and driver
-implementations. Fixed color, pseudocolor, grayscale and truecolor
-visuals should be handled in almost the same way.
-
-It provides the `palette` structure, containing a palette. You might
-allocate new colors here (you give an RGB value and the corresponding
-pixel is returned), interpolate colors where possible, cycle colors and
-so on.
-
-Every palette contains two parts — the preallocated color cells and the
-actual palette. For instance, this could be used to allow the GUI the
-possibility to allocate static, unchanging colors for its texts and
-dialogs, while the rest of the palette is under the control of different
-parts of XaoS.
-
-This library also contains a set of functions to allocate different
-palettes used by other parts of XaOS. I expected that different parts of
-XaoS could share the same palette. This hasn’t happened yet, but the
-functions are kept here just in case.
-
-The image library is built on top of the palette library, providing
-functionality for handling actual image data. Each image is represented
-by one or two frame-buffers (useful for double-buffering). One
-frame-buffer is called ‘current’ and the other ‘old’. They are flipped
-by a special function. The program can draw into either of them.
-
-Frame-buffers are held as a set of pointers to scan-lines. This provides
-more flexibility than more obvious representations, because tricks like
-sub-windows and flipped bitmaps are possible. It’s also fast, since you
-should avoid one multiplication.
-
-The last significant information the image structure holds is of course
-the bpp depth. It is counted in bytes, and ranges from 0–4 (where 0 is
-used for 1bit bitmaps).
-
-
-### Filter library
-
-Sources are available in `src/filter`. This library controls the process
-of image creation. It handles a queue of filters, where each filter
-modifies the image in some way. The filters at the beginning and end of
-the queue are special; the first filter is usually the actual fractal
-engine which creates the image, and the last filter is usually the user
-interface helper library.
-
-
-### Xthread library
-
-This library provides an interface to various multi-threading libraries;
-currently the BeOS, plan9 and POSIX implementations are available. It
-allows the running of various functions in parallel, and provides some
-synchronization primitives (semaphores). It is simple, but has all the
-functionality required for the XaoS engine.
-
-
-### Fractal library
-
-Sources are available in `src/engine/`, headers in `fractal.h`. This
-library contains the actual fractal calculation routines. It is governed
-by a fractal context, which contains information like the current
-formula, the seed (for julia sets), the palette, and so on.
-
-Functions for calculating the various fractal types and various coloring
-modes are also available here.
-
-
-### Zooming engine and other filters.
-
-Sources are available in `src/engine/`. This is the actual zooming
-engine filter. It is fairly independent of the fractal library, so it
-could possibly be used for zooming other stuff. (It has already been
-used for zooming large scale images containing maps of Hungary).
-
-The file `ui_helper` contains the implementation of all filters not
-already mentioned, and a structure containing all functions exported
-from the filter to the user interface. One other terminal filter is
-implemented — the Julia morpher. Other filters add special effects (such
-as motion blur), or do conversions (such as rotation or dithering).
-
-
-### Timer library
-
-This library provides many useful timing primitives (such as timers). It
-is used by some other programs too.
-
-
-### xio library
-
-This library aims to provide a unified, portable interface to the file
-system. Some strange systems (such as MacOS) have a very different
-filesystem API to UNIX; perhaps they don’t represent filenames as a
-string, use special structures, or something; this library abstracts
-away from all that.
-
-### xmenu library
-
-This is the XaoS function registry. All functions from UI-Helper library
-are registered in the registry. From this registry the menus, dialogs,
-command line options and scripting language are built.
-
-### Catalog library
-
-This is a library for handling message catalogs. It should read catalogs
-and convert keywords into an actual message.
-
-### UI-helper library
-
-This library controls all the low-level stuff and provides a high-level
-interface to it. It has functions for playing animations,
-zooming/un-zooming and suchlike. It all the other libraries heavily. It
-doesn’t implement functions for handling menus and such, but could be
-helpful for such implementations, because of the function registry
-database.
-
-
 -------
 
-## UI-helper library
+## Algorithms
 
-UI helper library takes care of all of XaoS’ engine functions and
-features and provides a higher level API which is quite easy to
-understand. If you want to write a completely new user interface (a
-replacement for the ugly interface — not just new bindings for native
-menus or external user interfaces) or you want to use the XaoS engine in
-your program, you will probably want to use this library.
+The main idea behind XaoS is that it is not necessary to calculate the
+whole image in every frame; most pixels were already calculated by the
+previous frames. You usually don’t have exactly the pixels you want, but
+all within a range lower than a step between pixels are acceptable. That
+is why the image flickers a bit and why points do not blink randomly as
+in recalculated animations.
 
-Its API has many calls and features. This section gives a brief overview
-of its calls. Please ask me for details.
+This document describes some of the most important algorithms in XaoS:
 
-
-### initialization
-
-To initialize the UI helper library, you need to prepare a palette and
-image. The palette is created using the palette library call
-`createpalette`. Creating a truecolor palette should look like this:
-
-``` example
-  struct palette *pal = createpalette (0, 0, TRUECOLOR, 0, 0, NULL,
-                                       NULL, NULL, NULL);
-```
-
-For details about creating palettes see `ui.c` or ask me.
-
-To create an image, call:
-
-``` example
-  struct *image img = create_image_mem (width, height, 2, pal,
-                                        pixelwidth, pixelheight);
-```
-
-This creates an image in memory. If you want to create it in your own
-buffers, you might use `create_image_cont` or `create_image` calls.
-Again see `ui.c`.
-
-Then it is time to fire up the main library:
-
-``` example
-  struct uih_context *uih = uih_mkcontext (0, img, passfunc,
-                                           NULL, NULL);
-```
-
-The `passfunc` is called when the engine is calculating. It might
-process external events and display progress information. It should look
-like this:
-
-``` example
-static int
-ui_passfunc (struct uih_context *c, int display, char *text, float percent)
-{
-  /*process events */
-  if (uih->display)
-    {
-      uih_drawwindows (uih);
-      /*display */
-    }
-  if (display)
-    {
-      if (percent)
-    sprintf (str, "%s %3.2f%%        ", text, (double) percent);
-      else
-    sprintf (str, "%s          ", text);
-      /*display it */
-    }
-}
-```
-
-It can set `uih->interrupt` if it wants to interrupt the current
-calculation (whereupon the main calculation loop will return to its
-caller).
-
-You can also load the catalog file in order to make tutorials work:
-
-``` example
-  uih_loadcatalog (uih, "english");
-```
-
-Once this is done, the ui\_helper library is fully functional and you
-can enter the main loop.
+  - Saving Previous Pixels
+  - Approximation Algorithm
+  - Moving Pixels to New Positions
+  - Calculating New Pixels
+  - Symmetry
+  - Calculation of Mandelbrot Set
+  - Dynamic Resolution
+  - Autopilot
 
 
-### main loop
+### Saving Previous Pixels
 
-The UI helper library does not have any timing primitives; so it expects
-a standard form of main loop. It asks it caller to redisplay a changed
-image when necessary. The library also uses the generic timerlib library
-for its timing, for which see elsewhere in this document.
+Ideally, all recalculated points should be saved and used for building
+successive frames. I could not figure out a practical way to implement
+this. To save all frames for half an hour would require 24 Mb of memory,
+and searching the saved frames would be more computationally expensive
+than recalculating an entirely new frame.
 
-The main loop should look like this:
+One way was later used by the program Frang. It remembers all pixels as
+triplets of (x,y,value), and when it builds a new image, it draws all
+the pixels that it remembers to that image and then browses the image
+and fills it with new pixels. (Possibly an
+<span class="small">RLE</span> encoding should be used for calculated
+pixels to conserve memory.) Frang actually uses an algorithm that takes
+away pixels from the screen, so it behaves in exactly the same way as
+the algorithm described here. On the other hand, this method seems to
+require much more memory than XaoS’ algorithm, and drawing
+pixels/browsing the image costs quite a lot, so the algorithm described
+here seems to be faster, since it never requires examining the whole
+image, and the new image is constructed using block move operations.
 
-``` example
-while (1)
-  {
-    if (uih->display)
-      {
-    uih_prepare_image (uih);
-    uih_drawwindows(uih);
-    /*display current image buffer*/
-      }
-    uih_update (uih, mousex, mousey, buttons);
-    if ((time = tl_process_group (syncgroup, NULL)) != -1 &&
-        !uih->inanimation) {
-        /*relax for the given time in usec - wait for events etc..*/
-    }
-    /*and repeat*/
-  }
-```
+For this reason, only the last generated frame is used as a reference.
+This way the memory requirements are proportional to *xsize \* ysize*.
+It can be shown that this method is only about 2–5% slower during
+zooming. (Of course unzooming back to once browsed areas is much
+slower.)
+
+Because only the previous frame is used, another optimization can be
+performed: The imaginary and real parts of the calculated image are not
+precise, since they are the result of successive iterations of the
+algorithm. In order to prevent errors from being propagated to the
+following frames, their exact coordinates need to be known. Fortunately,
+it isn’t necessary to save their values since it is known that all real
+components in a row and all imaginary components in a column are equal.
+Thus, the only things that must be saved are the real components for
+every row and the imaginary components for every column.
+
+This allows for a substantial speed-up in approximation because the
+calculation requires less data. Of course, some rows and columns fall
+out of the threshold and new ones need to be calculated to fill in the
+gaps in the frame.
+
+Obviously, much less work is done than in a brute-force calculation:
+there are only *xsize + ysize* calculations instead of *xsize \* ysize*.
+So the main loop in XaoS looks like this:
+
+  - Make approximations for rows
+  - Make approximations for columns
+  - Move old pixels to their new positions
+  - Calculate pixels for which there is no good approximation for their
+    row
+  - Calculate pixels for which there is no good approximation for their
+    column, but there is one for their row
 
 
-### Calling functions
+### Approximation Algorithm
 
-The UI helper library has many functions declared in `ui_helper.h` for
-various actions. There are too many of them to describe here, but their
-names are quite informative, so I hope you will not have problems.
 
-(You could also use the XaoS function registry, which does all this
-stuff for you; you will just draw menus and dialogs based on this
-registry and all features will be automatically made available. If you
-are writing an ordinary user interface, this is the preferred way.)
+#### Introduction to problem
 
-Note that the `ui_helper` library is not reentrant, so you can’t call
-most of these functions from the `passfunc`. If you are using the
-registry, the activating function handles this automatically and queues
-functions when necessary. To process them you need to flush the queue in
-the main loop as follows:
+You can see that the approximation algorithm is central to the
+implementation of XaoS. If a guess is incorrect the image will look
+strange, boundaries will not be smooth and the zoom will flicker. On the
+other hand, if it adds more new rows or columns than required, zooming
+will become much slower. Also, if doubling should happen (i.e., using an
+old row or column more than once) the resolution will lower and the
+image will look jagged. It is important to keep the increasing imaginary
+and real components in the correct order. If a row and column of complex
+coordinates follows one with higher coordinate values, an improved
+approximation can be attained by swapping their values.
+
+The algorithm needs to be relatively fast. It is only used for *xsize +
+ysize* values, but if its speed is proportional to *O(n^2)*, it can be
+slower than a whole recalculation of the image. Speeds of *O(n)* or *O(n
+\* log(n))* are acceptable.
+
+
+#### Some simple algorithms to solve it
+
+Initially, a very simple algorithm was used:
+
+Find the old row/column nearest the row/column that needs to be
+regenerated. If the difference between them is less than one step (*step
+= (end - beginning) / resolution*) then use it. Otherwise, recalculate a
+new one.
+
+Finding the nearest row/column pair is very simple since it is always
+greater than or equal to the pair needing to be generated.
+
+Surprisingly, this simple algorithm has almost all the problems
+described above. Doubling was fixed by lowering the limit to *step / 2.*
+This caused a considerable slowdown so the limit was returned to *step*.
+Instead, the algorithm was changed to search for only row/column pairs
+that are greater than the previous frame’s row/column pairs. This is the
+algorithm that was used in version 1.0.
+
+This algorithm still added too many new rows and columns, and did not
+generate smooth boundaries. For version 1.1 a heuristic was added that
+preferred approximating rows/columns with lower values. This way it did
+not occupy possible rows/columns for the next approximation. The result
+was a speedup by a magnitude of four. In versions 1.1 to 2.0 many
+improvements were made to the heuristic to give it added performance.
+The following example tries to explain how complicated the problem is (O
+is the old coordinates and X is the values to be approximated):
 
 ``` example
-static void
-processbuffer (void)
-{
-  menuitem *item;
-  dialogparam *d;
-  if (uih->incalculation)
-    return;
-  while ((item = menu_delqueue (&d)) != NULL)
-    {
-      menu_menuactivate (item, d);
-    }
-}
+        X1        X2        X3        X4        X5        X6        X7
+O1 O2                    O3 O4 O5                   O6 O7 O8
 ```
 
-
-### closing library
-
-This is done using:
+The normal algorithm will aproximate X1 by O2, X3 by O4 but nothing
+more. For the algorithm with threshold step instead of *step / 2*:
 
 ``` example
-  uih_freecontext (uih);
+  O2 to X1
+  O3 to X2
+  O4 to X3
+  O5 to X4
+  O6 to X5
+  O8 to X6
 ```
 
-One user of this library is the ugly interface code in XaoS; see the
-`src/ui` directory. Another, much simpler user is `src/ui-hlp/render.c`,
-which does animation rendering.
+But this will fail with X7. The second algorithm which relies on lower
+values will do the following:
 
------
+``` example
+  O1 to X1
+  O3 to X2
+  O4 to X3
+  O5 to X4
+  O6 to X5
+  O7 to X6
+  O8 to X7
+```
+
+O1 to X1 is wrong. And there is many and many other situations that may
+occur. But you may see that the normal algorithm will calculate 4 new
+rows/columns but the heuristic saves all of these calculations.
 
 
-## XaoS thread library
+#### Current algorithms used
+
+In version 2.1 work on this heuristic was disabled after I discovered a
+surprisingly simple algorithm that solves all these problems. First I
+decided to exactly define the “best approximation”. This should be done
+by defining a price for every approximation and choose the approximation
+with the lowest price. Prices are defined as such:
+
+Approximating row/column x by y costs *dist(x, y) ^ 2*.
+
+This prefers two smaller approximation errors before a single larger
+error and describes my goal quite well.
+
+The cost for adding a new row/column specifies when it is better to do a
+bad approximation and when to add a new row/column. I use *(4 \* step)
+\* (4 \* step)*. This means that the approximation is acceptable when
+*dist(x, y) \< 4 \* step*. Otherwise, adding a new row/column costs
+less. Now the best approximation is known. All that is required is a
+fast algorithm to do this. Surprisingly, this is possible in linear time
+using a relatively simple dynamic algorithm. It uses approximations of
+*length \< n* to make a guess at the length of *n*. It can start by
+approximating one row/column and then again for two, three up to
+xsize/ysize rows/columns.
+
+The algorithm starts by calculating prices for all possible new
+positions for old row/column 1. Because of the pricing there are
+maximally 8 new positions. (Other ones must cost more than adding new
+row/column). Of course it is possible that there are no new positions.
+
+For calculating the price of approximations for row/column 2 I may use
+the previous column: Try new position n. Calculate the price and add the
+best approximation for the previous (row/column 1) that uses a new
+position lower than n (thus prohibiting doubling or swapping). This
+should be one of 8 positions or (eventually) adding a new one and not
+using row/column 1 at all.
+
+The same method can be used for the rest of the rows/columns. At the end
+the best price may be found for the last row/column and return by the
+way it was calculated. (For this I need the saved “calculated using”
+values.) At this step the best approximation has been determined.
+
+To fill the table, *9 \* n* steps are required and n steps to backtrack
+to the best approximation. The only problem is that this algorithm is
+still a little slow (chiefly because of slow memory access on the Intel
+architectures). But, with some optimizing, it works well.
+
+This algorithm is almost perfect except that it occasionally adds new
+rows/columns to the wrong locations — it does not prefer to add new
+rows/columns into holes — but it does not seem that this is a real
+problem. The last optimization made was based upon the fact that added
+rows/columns do not have the exact real and imaginary components
+calculated by (*beginning + x \* step*) but lie at the average of their
+left and right neighbors. This makes the boundaries smooth and
+distributes coordinates better. It also has the added benefit of making
+the input better for future approximations.
+
+Another danger during implementation of this algorithm is that adding
+new rows/columns into their ideal positions could cause misordered
+results, since some rows/columns could be off more than the distance
+between them. To avoid this, I use an algorithm that always examines the
+start and end of a block of new rows/columns and linearly interpolates
+the value between them. Special care needs to be taken with the blocks
+that start at the beginning or finish at the end.
+
+Implementation should be much faster using custom fixed-point routines —
+first recalculate values such that 0 means start of image and 65536
+means end. Than calculation is much cleaner. Values \<0 and \>65536 are
+off screen, calculation is independent of scale, and many things should
+be recalculated — like tables for calculating price from distance. Also
+dividing the main loops into many specialized parts and avoiding filling
+unnecessary parts of tables helps. So current algorithm in XaoS is about
+5 or 6 times faster than first naive implementation.
+
+
+### Moving Pixels to New Positions
+
+Since XaoS is using the approximation algorithm the following table is
+filled for every row/column:
+
+  - calculate
+  - oldpoint
+  - position
+
+calculate is 1 if the current row/column is new and needs to be
+calculated or 0 if no old pixels need to be moved. oldpoint is a pointer
+to the old row/column that corresponds to the new one. This pixel needs
+to be copied to the new location. position is the real and imaginary
+components of the coordinates used for future approximations. Because
+almost all points will be moved, the solution seems to be simple: for
+every new point look at the row and column table; copy it if required.
+
+There is the problem that this minimally needs three memory reads for
+every pixel (read calculate, oldpoint and index of old point). This is
+too slow, so a small optimization is performed. Instead of rewriting the
+piece of code in assembly, normal memcpy is used to move blocks of
+pixels to their new locations. This minimizes the internal loop and
+access can be done more quickly since memcpy is usually optimized for
+each architecture.
+
+Using the row table, a list of blocks to move for every row is created.
+With this new table all the pixels can be moved quickly. This increased
+the speed of XaoS by about four times and made this function so fast
+that it is no longer a problem. (In fact, it takes much less time than
+all other parts of XaoS.)
+
+
+### Calculating New Pixels
+
+The above optimizations make XaoS very fast, but another 30% increase in
+speed is acquired by using a clever method for calculating the new
+pixels. Many methods are known for saving calculations during the
+generation of fractal images. The most powerful is boundary detection.
+It relies on the fact that the Mandelbrot Set is connected with lakes.
+You need only one pixel at the boundary, then can traverse the whole set
+and fill the solid area inside. This method saves many calculations but
+is too complex for adding just one line. Many claim that it does not
+introduce any errors, but this is not true. It is possible for a
+connected part of the lake to be so small that it is not visible in
+smaller resolutions. In this case, boundary detection misses the whole
+area. This algorithm is actually used just for calculating of new images
+(i.e. at the startup).
+
+XaoS uses modification of method known as solid guessing. The pixels at
+the boundaries of a rectangle are calculated. If they are all the same
+you may assume that this rectangle does not does not contain anything
+and fill it.
+
+This algorithm is further modified to operate on added lines. For this
+it is at least as good as boundary detection and produces more tangible
+errors. When adding a single line, the upper and lower line may be
+examined for the nearest three pixels. If they are all the same then it
+is assumed that 9x9 pixels are the same. This disables all calculations
+inside solid areas and calculates as many points as boundary detection.
+The only possibility of creating a larger error with this method as
+opposed to boundary detection is in the instance that the shape of the
+set is so sharp that it does not set any of the tested points but comes
+from the right (i.e., uncalculated) location. This situation is not very
+common.
+
+Later, rules were added for new rows and columns that crossed each
+other. In this instance you can test only four pixels. This situation is
+very rare. It is hoped that it does not introduce many errors.
+
+If multiple blocks of new lines need to be calculated there are no
+reference pixels to use for solid guessing. Interlacing does the trick.
+By calculating the odd lines without any guessing, the guessing
+algorithm is now possible for the remaining uncalculated lines. This
+simple trick saves about 30% of the calculation of the main Mandelbrot
+image.
+
+A similar approximation can also be done for the X coordinate. This
+makes it possible to improve solid guessing at even pixels because all
+surrounding pixels are available, further reducing errors.
+
+
+### Symmetry
+
+Many fractals are horizontally or vertically symmetrical. This is
+implemented in the approximation code. When there is no good
+approximation available, try to mirror the opposite side if the line is
+available.
+
+This method primarily speeds up the initial image.
+
+
+### Calculation of the Mandelbrot Set
+
+The internal Mandelbrot calculation loop is unrolled — it calculates the
+first 8 iterations using the normal method, and then it expects that
+number of iterations will probably be large, so it switches into a mode
+where it calculates iterations in blocks of 8 with one bailout test at
+the end. When the bailout is attained, saved values from previous
+iterations are restored and the last 8 iterations are recalculated
+slowly to get exact values. This especially helps on the Pentium, where
+conditionals in floating point code are slow.
+
+Another stuff is periodicity checking. XaoS has loops with and without
+periodicity checks. In most cases it uses the no-periodicity-checking
+version. The periodicity check version is used just in the case where
+some inside-set pixel has been found during the solid guessing phase.
+This is done mainly because the periodicity checking version of the loop
+is significantly slower.
+
+
+### Dynamic Resolution
+
+The above optimizations often do not help enough and image calculation
+is still too slow. One option was to reduce the framerate, but a
+framerate lower than 5 frames per second is unbearable. Another option
+is simply to calculate only the details that can be determined within a
+time interval.
+
+Rows/columns not calculated are simply approximated by referencing the
+nearest row/column. The result is an image with larger pixels. One
+problem is the fact that the order of calculating the rows/columns is
+significant. Previous versions of XaoS simply calculated all rows from
+top to bottom and then columns from left to right. Using the dynamic
+resolution code with this algorithm would result in distorted images.
+This was solved by adding a priority to every row/column and calculating
+the high priority row/column first. The algorithm for adding these
+priorities is as follows:
+
+  - Find middle row/column of uncalculated block. Priority is the size
+    of the block (in floating point coordinates)
+  - Start function for left block and right block
+
+This function produces quite good results. It tends to make same-sized
+rectangles on the whole image and does not depend on resolution.
+
+Another interesting optimization is that during the zoom it is more
+advantageous to calculate rows/columns in the center of the zoom instead
+of the borders since these will be in the viewport longer and the user
+is usually focusing on the center of the zoom anyhow.
+
+This is done by simply adding to the calculated priority
+*normal\_priority / (abs(newposition - oldposition) / step + 1)*. This
+prefers rows/columns that do not move a great deal. (Of course,
+unzooming uses the reverse of this formula.)
+
+The last variable to consider is the time interval for one frame.
+Setting it too low makes the calculation slow. Setting it too high makes
+the framerate too low. So the amount of time spent in other parts of the
+program is calculated and multiplied by 5 to determine the interval. If
+this indicates a framerate lower than 15FPS, 15FPS is used instead,
+since slower animations are unacceptable. On the other hand, if it is
+higher than 35FPS, it is set to 35FPS, since a higher framerate than
+that is just wasting computer resources. When the image is not
+animating, this value is changed, so a framerate between 5FPS and 15FPS
+is selected. This ensures that images are calculated quickly after
+zooming stops.
+
+
+### Autopilot
+
+Another interesting algorithm controls the autopilot. It is actually
+quite simple. Interesting parts are found at the boundaries of the set.
+It randomly looks around and zooms to the first area containing both
+outside and inside set points. Some fractals (such as the Newton) do not
+have points inside the set at all. In this case it selects a point where
+many (more than 2) different colors are around. (i.e., It zooms into
+noisy areas.)
+
+In the instance that there are no such areas, the autopilot will unzoom.
+It also detects oscillations / vacillations and breaks them.
+
+The current implementation also does detection of out of range numbers;
+randomly chosen points are chosen near the old one, to avoid frequent
+changes of direction.
+
+--------
+
+## Lay of the Land
+
+Placeholder to describe project layout.
+
+--------
+
+## Threads
+
+**Note**: this library is a prime candidate for replacement once the current refactoring is complete.  It was written before multi-core systems were common and was not thoroughly tested. Recent testing with multiple threads enabled has demonstrated problems such as frequent hanging when resizing images or changing fractal parameters, and insufficient utilization of multiple cores.  Candidates for replacement include Qt threading libraries, C++ standard threading libraries, or OpenMP.
+
+Since version 3.0 XaoS supports SMP. This is done using threads. Most of
+XaoS routines should be threaded easily — for example `moveoldpoints`
+just divides image into *n* equal parts and each part is computed by one
+processor. The only unthreaded part is the realloc table calculation
+routines. I don’t see any way to paralellize it except for calculating
+both *x* and *y* approximations simultaneously (using two processors).
+Another interesting algorithm to parallelize is boundary trace; see the
+comments in `src/engine/btrace.c` for discussion of the current
+implementation. The only problem I see in the current implementation is
+the possibility that calculation is divided into too many parts (realloc
+tables, move points, calculate, symmetries, dynamic resolution) causing
+too much synchronization between each part. So this may be too slow on a
+real SMP box.
 
 This description should be useful for those who want to port XaoS to
 multiprocessor platforms, and those who want to implement a filter or
@@ -467,17 +632,327 @@ Function: *void* **xth\_lock**
     **xth\_wakeall** *(int n)*  
     Similar to wakeup but wake up all threads.
 
+
 -----
 
+
+## Timers
+
+Timer library is a library originally written for timing in XaoS; but I
+found it useful in many other programs (like demonstrations, games,
+animation players and other stuff that needs to be timed). So you should
+read this description and possibly use it in your application and save
+some coding time.
+
+There are many ways to design a timed application (such as a game)
+
+1.  Read user input, move baddies, display and loop again.
+    
+    This way has one disadvantage; the speed of game depends on the
+    speed of the computer. This was acceptable in olden times where the
+    only processor was the Z80 :) but now with a wide variety of
+    hardware with widely differing speeds such a loop is unacceptable.
+
+2.  Read user input, measure time since last loop and calculate step for
+    baddies, move baddies for set step, display and loop again.
+    
+    This way fixes the problem with speed. But moving baddies just for
+    calculated step, that should differ a much is quite complex, usually
+    introduces complex calculation, floating/fixedpoint math and other
+    unnecessary stuff that makes program long and introduces many bugs.
+
+3.  Set a fixed framerate that is high enough to make the game smooth
+    but low enough to do the whole internal loop in time. The internal
+    loop then looks like this: read user input, move baddies, display,
+    measure time spent in loop, sleep until next frame.
+    
+    This is quite a popular scheme but has another disadvantage — game
+    can not be designed to use the whole CPU power, since on slower
+    computers internal loop would longer than is available for one
+    frame, so the game will run slowly again.
+
+4.  To take away disadvantage of previous method, many games time just
+    the moving of baddies and user input. Other stuff like displaying
+    should be done in the ‘untimed’ rest of the time. In DOS games
+    moving and user input is often done in an asynchronous interrupt and
+    drawing runs as the main loop. This solves the case where the
+    drawing of the game takes a significantly longer time than the
+    moving of baddies. This is quite common so this scheme works well.
+
+5.  The previous scheme still has one problem — since the timer
+    interrupt works asynchronously, there could be many race conditions:
+    if moving takes a longer time than the time reserved for it, the
+    computer can crash. So this scheme should be enhanced into a
+    synchronous one with exactly the same result but avoiding the
+    problem with race conditions:
+    
+    Read user input, measure the time spent by the loop and calculate
+    how many simulated frame interrupts were activated since last
+    activation: if zero, sleep until simulated interrupt, move baddies
+    as many times as required, display, and loop again.
+    
+    This is a combination of 4 and 3 and seems to be the most
+    comfortable way for writing games, but since the main loop is now
+    quite complex many games don’t do that.
+
+6.  there is still one small problem. Method 5 expects that moving takes
+    a significantly smaller time than displaying. This may not be the
+    truth. A simple work around is to write a moving routine that should
+    move for *x* moves in a faster way than calling move *x* times. This
+    is often possible, and makes extension to scheme 5 easy. This scheme
+    allows you to use a very large maximal framerate (say 100FPS) and to
+    have the same results as method 2 (which is the maximally exact
+    method)
+
+As you can see, designing the main loop isn’t so easy. This is just a
+very simple example: a more advanced application might want to move one
+set of baddies at one framerate and another at a different framerate.
+This requires two such timings. Another complication is that there are
+many different ways to measure time exactly on different platforms.
+Under Linux you can measure using `gettimeofday`, but under DOS this is
+exact to just 1/18 of second and thats too low for smooth animation, and
+so on.
+
+That’s why I decided to design a portable easy to use timer library,
+that makes it easy to implement all methods described above,
+combinations of them, and much more. During the design I took care of
+the following things: quality of timing, how easy to use it is, speed,
+portability and to minimise unexpected situations (like race conditions
+in asynchronous interrupts and so on)
+
+
+### The name of the game
+
+The timer library operates with *timers*. They should be created, you
+can measure time since last reset, pause them or set *handler* and
+*interval*. But handler is not yet activated at the given interval.
+Since timer library is not asynchronous, you must activate them
+yourself.
+
+For activating *groups* are used. You should process a group at some
+place in your program, whereupon all timers in the group are checked and
+their handlers activated if required. When the time spent since last
+activation is higher than the interval, the handler is activated more
+than once. Also, the interval to next invocation is calculated to keep
+frequency. Simple scheduling is performed for handler — handler is
+activated just once and then all other timers are checked before it is
+activated again. You can also define a multihandler — a handler that is
+activated just once and receives as an argument a count of intervals.
+
+There are two special groups — `asyncgroup`. Timers in this group are
+activated asynchronously (as though they were called from interrupts).
+Thisis not recommended, since the asynchronicity brings many problems
+and usually isn’t required. Also it does not work on many platforms.
+`syncgroup` is the default group. The program is expected to process it
+quite often. If you don’t need to use more than one group, you should
+use this one.
+
+Time in timerlib is bit strange, since it does not flow continuously but
+jumps. It is updated every time you call `tl_updatetime`. I did this in
+order to minimize context switches, but later I found this scheme very
+useful, since you normally look up the timer, do something and then
+reset it and don’t want to worry about any time spent between lookup and
+reset. This helps to keep frequency of timers exact w/o any errors
+caused by such situations. At the other hand you need to call
+`tl_updatetime` at least once in your main loop.
+
+Maybe you don’t know why you’d want to create more groups, but I found
+it quite useful. For example, an autopilot in XaoS has such a special
+group — I need to call it approx. every 1/20 of second, but just at one
+place in the program. Invocation of the autopilot when calculation is
+active would produce incorrect results, so I have a special group for
+autopilot and process it in just one place where I am sure it is safe.
+
+Timers can also be emulated. You can stop them and then control the flow
+of time for given timer. This should be quite useful; for example, when
+you want to precalculate animation at a given framerate.
+
+To control a group of timers, you can create *emulators*, which are just
+other timers controlled by you. They are useful in cases where you want
+to emulate fixed framerates (for animation rendering) or suchlike.
+
+
+### Time functions
+
+  - Function: *void*
+    **tl\_update\_time** *(void)*  
+    Update time used by timerlib. This must be called at least once in
+    the main loop otherwise time will not flow. See above.
+
+
+  - Function: *void* **tl\_sleep**
+    *(int time)*  
+    Sleep for the given time. Similar to `usleep` in
+    <span class="small">POSIX</span>.
+
+
+### Group functions
+
+  - Function:
+    *tl\_group\** **tl\_create\_group** *(void)*  
+    Allocate and initialize the group header. Returns `NULL` when
+    `malloc` fails.
+
+
+  - Function: *void*
+    **tl\_free\_group** *(tl\_group \*group)*  
+    Free memory storage used by group structure.
+
+
+  - Function: *int*
+    **tl\_process\_group** *(tl\_group \*group, int \*activated)*  
+    Process timers in `group` and activate their handlers. Returns time
+    until next invocation; the main loop should sleep for that long. The
+    activated parameter is either `NULL`, or a pointer to a variable
+    that is set to the number of activated handlers.
+
+
+### Timer functions
+
+  - Function:
+    *tl\_timer\** **tl\_create\_timer** *(void)*  
+    Create timer structure.
+
+
+  - Function: *void*
+    **tl\_free\_timer** *(tl\_timer \*timer)*  
+    Free memory storage used by timer structure.
+
+
+  - Function: *void*
+    **tl\_reset\_timer** *(tl\_timer \*timer);*  
+    Reset timer to current time (the time of last actication of
+    `tl_update_time`).
+
+
+  - Function: *int*
+    **tl\_lookup\_timer** *(tl\_timer \*timer);*  
+    Return time since last call of tl\_reset\_timer or last activation
+    of handler.
+
+Function: *void*
+**tl\_set\_interval** *(tl\_timer \*timer, int interval);*
+
+Function: *void*
+**tl\_set\_handler** *(tl\_timer \*timer, void (\*handler) (void
+\*),void \*userdata);*
+
+  - Function: *void*
+    **tl\_set\_multihandler** *(tl\_timer \*timer, void (\*handler)
+    (void \*,int),void \*userdata);*  
+    Handler, multihandler and interval control functions
+
+
+  - Function: *void*
+    **tl\_add\_timer** *(tl\_group \*group, tl\_timer \*timer)*  
+    Add timer to given group. A timer should be in only one group.
+
+Function: *void*
+**tl\_stop\_timer** *(tl\_timer \*timer)*
+
+  - Function: *void*
+    **tl\_resume\_timer** *(tl\_timer \*timer)*  
+    Stop and resume timer.
+
+
+  - Function: *void*
+    **tl\_slowdown\_timer** *(tl\_timer \*timer,int time)*  
+    The time in the timer is moved back to the given time.
+
+
+### Emulator functions
+
+  - Function: *struct*
+    **timeemulator** *\*tl\_create\_emulator (void);*  
+    This function creates new a emulator — you need to create one first
+    before emulating.
+
+
+  - Function: *void*
+    **tl\_free\_emulator** *(struct timeemulator \*t);*  
+    Destroy emulator’s data.
+
+
+  - Function: *void*
+    **tl\_elpased** *(struct timeemulator \*t, int elpased);*  
+    Move emulated time.
+
+
+  - Function: *void*
+    **tl\_emulate\_timer** *(struct timer \*t, struct timeemulator
+    \*e);*  
+    Set timer to the emulated mode; the passage of time is now
+    controlled by the emulator e. All other behavior of timer keeps
+    unchanged.
+
+
+  - Function: *void*
+    **tl\_unemulate\_timer** *(struct timer \*t);*  
+    Disable emulated mode for the timer.
+
+
+### Example main loop
+
+``` example
+while(1)
+{
+  time=tl_process_group(syncgroup,activated); /*Call game control functions*/
+  update_keys();
+  if(activated) /*something changed*/
+    display();
+  else tl_sleep(time);
+}
+```
+
+-----
+
+## Palettes and Images
+
+The aim of the palette library is to provide a relatively abstract 
+interface to the various visuals, and hide differences in the hardware 
+and driver implementations. Fixed color, pseudocolor, grayscale and 
+truecolor visuals should be handled in almost the same way.
+
+It provides the `palette` structure, containing a palette. You might
+allocate new colors here (you give an RGB value and the corresponding
+pixel is returned), interpolate colors where possible, cycle colors and
+so on.
+
+Every palette contains two parts — the preallocated color cells and the
+actual palette. For instance, this could be used to allow the GUI the
+possibility to allocate static, unchanging colors for its texts and
+dialogs, while the rest of the palette is under the control of different
+parts of XaoS.
+
+This library also contains a set of functions to allocate different
+palettes used by other parts of XaOS. I expected that different parts of
+XaoS could share the same palette. This hasn’t happened yet, but the
+functions are kept here just in case.
+
+The image library is built on top of the palette library, providing
+functionality for handling actual image data. Each image is represented
+by one or two frame-buffers (useful for double-buffering). One
+frame-buffer is called ‘current’ and the other ‘old’. They are flipped
+by a special function. The program can draw into either of them.
+
+Frame-buffers are held as a set of pointers to scan-lines. This provides
+more flexibility than more obvious representations, because tricks like
+sub-windows and flipped bitmaps are possible. It’s also fast, since you
+should avoid one multiplication.
+
+The last significant information the image structure holds is of course
+the bpp depth. It is counted in bytes, and ranges from 0–4 (where 0 is
+used for 1bit bitmaps).
+
+-----
 
 ## Filters
 
 This is a brief description of the filter system used internally by
 XaoS. Filters in XaoS provide an object oriented interface to every part
-of the XaoS engine. The main filters are the user interface implemented
-in ui\_helper.c and the zooming engine implemented in zoom.c. Active
-filters are kept in a queue — in the beginnning there are just two
-filters here (zoom and ui), but at any later time additional filters
+of the XaoS engine. The main filter is the zooming engine implemented 
+in `zoom.c`. Active filters are kept in a queue — in the beginnning 
+there is just the zooming engine, but at any later time additional filters
 (stereogram generation, and so on) can be inserted into the middle of
 the queue.
 
@@ -945,713 +1420,38 @@ uih\_filter defines the order of the filters in the filter queue.
 
 Then it is high time to start experimenting.
 
-Good luck\!
+Good luck!
 
------
+--------
 
 
-## Algorithm description
+## Fractal Formulae
 
-The main idea behind XaoS is that it is not necessary to calculate the
-whole image in every frame; most pixels were already calculated by the
-previous frames. You usually don’t have exactly the pixels you want, but
-all within a range lower than a step between pixels are acceptable. That
-is why the image flickers a bit and why points do not blink randomly as
-in recalculated animations.
+Sources are available in `src/engine/`, headers in `fractal.h`. This
+library contains the actual fractal calculation routines. It is governed
+by a fractal context, which contains information like the current
+formula, the seed (for julia sets), the palette, and so on.
 
-This document describes some of the most important algorithms in XaoS:
+Functions for calculating the various fractal types and various coloring
+modes are also available here.
 
-  - Saving Previous Pixels
-  - Approximation Algorithm
-  - Moving Pixels to New Positions
-  - Calculating New Pixels
-  - Symmetry
-  - Calculation of Mandelbrot Set
-  - Dynamic Resolution
-  - Autopilot
 
+-------
 
-### Saving Previous Pixels
+## User-Defined Formulae
 
-Ideally, all recalculated points should be saved and used for building
-successive frames. I could not figure out a practical way to implement
-this. To save all frames for half an hour would require 24 Mb of memory,
-and searching the saved frames would be more computationally expensive
-than recalculating an entirely new frame.
+Placeholder for user-defined formulae (SFFE library).
 
-One way was later used by the program Frang. It remembers all pixels as
-triplets of (x,y,value), and when it builds a new image, it draws all
-the pixels that it remembers to that image and then browses the image
-and fills it with new pixels. (Possibly an
-<span class="small">RLE</span> encoding should be used for calculated
-pixels to conserve memory.) Frang actually uses an algorithm that takes
-away pixels from the screen, so it behaves in exactly the same way as
-the algorithm described here. On the other hand, this method seems to
-require much more memory than XaoS’ algorithm, and drawing
-pixels/browsing the image costs quite a lot, so the algorithm described
-here seems to be faster, since it never requires examining the whole
-image, and the new image is constructed using block move operations.
+---------
 
-For this reason, only the last generated frame is used as a reference.
-This way the memory requirements are proportional to *xsize \* ysize*.
-It can be shown that this method is only about 2–5% slower during
-zooming. (Of course unzooming back to once browsed areas is much
-slower.)
+## Files and Animation
 
-Because only the previous frame is used, another optimization can be
-performed: The imaginary and real parts of the calculated image are not
-precise, since they are the result of successive iterations of the
-algorithm. In order to prevent errors from being propagated to the
-following frames, their exact coordinates need to be known. Fortunately,
-it isn’t necessary to save their values since it is known that all real
-components in a row and all imaginary components in a column are equal.
-Thus, the only things that must be saved are the real components for
-every row and the imaginary components for every column.
+Placeholder for file and animation functions in ui-hlp.
 
-This allows for a substantial speed-up in approximation because the
-calculation requires less data. Of course, some rows and columns fall
-out of the threshold and new ones need to be calculated to fill in the
-gaps in the frame.
+---------
 
-Obviously, much less work is done than in a brute-force calculation:
-there are only *xsize + ysize* calculations instead of *xsize \* ysize*.
-So the main loop in XaoS looks like this:
 
-  - Make approximations for rows
-  - Make approximations for columns
-  - Move old pixels to their new positions
-  - Calculate pixels for which there is no good approximation for their
-    row
-  - Calculate pixels for which there is no good approximation for their
-    column, but there is one for their row
-
-
-### Approximation Algorithm
-
-
-#### Introduction to problem
-
-You can see that the approximation algorithm is central to the
-implementation of XaoS. If a guess is incorrect the image will look
-strange, boundaries will not be smooth and the zoom will flicker. On the
-other hand, if it adds more new rows or columns than required, zooming
-will become much slower. Also, if doubling should happen (i.e., using an
-old row or column more than once) the resolution will lower and the
-image will look jagged. It is important to keep the increasing imaginary
-and real components in the correct order. If a row and column of complex
-coordinates follows one with higher coordinate values, an improved
-approximation can be attained by swapping their values.
-
-The algorithm needs to be relatively fast. It is only used for *xsize +
-ysize* values, but if its speed is proportional to *O(n^2)*, it can be
-slower than a whole recalculation of the image. Speeds of *O(n)* or *O(n
-\* log(n))* are acceptable.
-
-
-#### Some simple algorithms to solve it
-
-Initially, a very simple algorithm was used:
-
-Find the old row/column nearest the row/column that needs to be
-regenerated. If the difference between them is less than one step (*step
-= (end - beginning) / resolution*) then use it. Otherwise, recalculate a
-new one.
-
-Finding the nearest row/column pair is very simple since it is always
-greater than or equal to the pair needing to be generated.
-
-Surprisingly, this simple algorithm has almost all the problems
-described above. Doubling was fixed by lowering the limit to *step / 2.*
-This caused a considerable slowdown so the limit was returned to *step*.
-Instead, the algorithm was changed to search for only row/column pairs
-that are greater than the previous frame’s row/column pairs. This is the
-algorithm that was used in version 1.0.
-
-This algorithm still added too many new rows and columns, and did not
-generate smooth boundaries. For version 1.1 a heuristic was added that
-preferred approximating rows/columns with lower values. This way it did
-not occupy possible rows/columns for the next approximation. The result
-was a speedup by a magnitude of four. In versions 1.1 to 2.0 many
-improvements were made to the heuristic to give it added performance.
-The following example tries to explain how complicated the problem is (O
-is the old coordinates and X is the values to be approximated):
-
-``` example
-        X1        X2        X3        X4        X5        X6        X7
-O1 O2                    O3 O4 O5                   O6 O7 O8
-```
-
-The normal algorithm will aproximate X1 by O2, X3 by O4 but nothing
-more. For the algorithm with threshold step instead of *step / 2*:
-
-``` example
-  O2 to X1
-  O3 to X2
-  O4 to X3
-  O5 to X4
-  O6 to X5
-  O8 to X6
-```
-
-But this will fail with X7. The second algorithm which relies on lower
-values will do the following:
-
-``` example
-  O1 to X1
-  O3 to X2
-  O4 to X3
-  O5 to X4
-  O6 to X5
-  O7 to X6
-  O8 to X7
-```
-
-O1 to X1 is wrong. And there is many and many other situations that may
-occur. But you may see that the normal algorithm will calculate 4 new
-rows/columns but the heuristic saves all of these calculations.
-
-
-#### Current algorithms used
-
-In version 2.1 work on this heuristic was disabled after I discovered a
-surprisingly simple algorithm that solves all these problems. First I
-decided to exactly define the “best approximation”. This should be done
-by defining a price for every approximation and choose the approximation
-with the lowest price. Prices are defined as such:
-
-Approximating row/column x by y costs *dist(x, y) ^ 2*.
-
-This prefers two smaller approximation errors before a single larger
-error and describes my goal quite well.
-
-The cost for adding a new row/column specifies when it is better to do a
-bad approximation and when to add a new row/column. I use *(4 \* step)
-\* (4 \* step)*. This means that the approximation is acceptable when
-*dist(x, y) \< 4 \* step*. Otherwise, adding a new row/column costs
-less. Now the best approximation is known. All that is required is a
-fast algorithm to do this. Surprisingly, this is possible in linear time
-using a relatively simple dynamic algorithm. It uses approximations of
-*length \< n* to make a guess at the length of *n*. It can start by
-approximating one row/column and then again for two, three up to
-xsize/ysize rows/columns.
-
-The algorithm starts by calculating prices for all possible new
-positions for old row/column 1. Because of the pricing there are
-maximally 8 new positions. (Other ones must cost more than adding new
-row/column). Of course it is possible that there are no new positions.
-
-For calculating the price of approximations for row/column 2 I may use
-the previous column: Try new position n. Calculate the price and add the
-best approximation for the previous (row/column 1) that uses a new
-position lower than n (thus prohibiting doubling or swapping). This
-should be one of 8 positions or (eventually) adding a new one and not
-using row/column 1 at all.
-
-The same method can be used for the rest of the rows/columns. At the end
-the best price may be found for the last row/column and return by the
-way it was calculated. (For this I need the saved “calculated using”
-values.) At this step the best approximation has been determined.
-
-To fill the table, *9 \* n* steps are required and n steps to backtrack
-to the best approximation. The only problem is that this algorithm is
-still a little slow (chiefly because of slow memory access on the Intel
-architectures). But, with some optimizing, it works well.
-
-This algorithm is almost perfect except that it occasionally adds new
-rows/columns to the wrong locations — it does not prefer to add new
-rows/columns into holes — but it does not seem that this is a real
-problem. The last optimization made was based upon the fact that added
-rows/columns do not have the exact real and imaginary components
-calculated by (*beginning + x \* step*) but lie at the average of their
-left and right neighbors. This makes the boundaries smooth and
-distributes coordinates better. It also has the added benefit of making
-the input better for future approximations.
-
-Another danger during implementation of this algorithm is that adding
-new rows/columns into their ideal positions could cause misordered
-results, since some rows/columns could be off more than the distance
-between them. To avoid this, I use an algorithm that always examines the
-start and end of a block of new rows/columns and linearly interpolates
-the value between them. Special care needs to be taken with the blocks
-that start at the beginning or finish at the end.
-
-Implementation should be much faster using custom fixed-point routines —
-first recalculate values such that 0 means start of image and 65536
-means end. Than calculation is much cleaner. Values \<0 and \>65536 are
-off screen, calculation is independent of scale, and many things should
-be recalculated — like tables for calculating price from distance. Also
-dividing the main loops into many specialized parts and avoiding filling
-unnecessary parts of tables helps. So current algorithm in XaoS is about
-5 or 6 times faster than first naive implementation.
-
-
-### Moving Pixels to New Positions
-
-Since XaoS is using the approximation algorithm the following table is
-filled for every row/column:
-
-  - calculate
-  - oldpoint
-  - position
-
-calculate is 1 if the current row/column is new and needs to be
-calculated or 0 if no old pixels need to be moved. oldpoint is a pointer
-to the old row/column that corresponds to the new one. This pixel needs
-to be copied to the new location. position is the real and imaginary
-components of the coordinates used for future approximations. Because
-almost all points will be moved, the solution seems to be simple: for
-every new point look at the row and column table; copy it if required.
-
-There is the problem that this minimally needs three memory reads for
-every pixel (read calculate, oldpoint and index of old point). This is
-too slow, so a small optimization is performed. Instead of rewriting the
-piece of code in assembly, normal memcpy is used to move blocks of
-pixels to their new locations. This minimizes the internal loop and
-access can be done more quickly since memcpy is usually optimized for
-each architecture.
-
-Using the row table, a list of blocks to move for every row is created.
-With this new table all the pixels can be moved quickly. This increased
-the speed of XaoS by about four times and made this function so fast
-that it is no longer a problem. (In fact, it takes much less time than
-all other parts of XaoS.)
-
-
-### Calculating New Pixels
-
-The above optimizations make XaoS very fast, but another 30% increase in
-speed is acquired by using a clever method for calculating the new
-pixels. Many methods are known for saving calculations during the
-generation of fractal images. The most powerful is boundary detection.
-It relies on the fact that the Mandelbrot Set is connected with lakes.
-You need only one pixel at the boundary, then can traverse the whole set
-and fill the solid area inside. This method saves many calculations but
-is too complex for adding just one line. Many claim that it does not
-introduce any errors, but this is not true. It is possible for a
-connected part of the lake to be so small that it is not visible in
-smaller resolutions. In this case, boundary detection misses the whole
-area. This algorithm is actually used just for calculating of new images
-(i.e. at the startup).
-
-XaoS uses modification of method known as solid guessing. The pixels at
-the boundaries of a rectangle are calculated. If they are all the same
-you may assume that this rectangle does not does not contain anything
-and fill it.
-
-This algorithm is further modified to operate on added lines. For this
-it is at least as good as boundary detection and produces more tangible
-errors. When adding a single line, the upper and lower line may be
-examined for the nearest three pixels. If they are all the same then it
-is assumed that 9x9 pixels are the same. This disables all calculations
-inside solid areas and calculates as many points as boundary detection.
-The only possibility of creating a larger error with this method as
-opposed to boundary detection is in the instance that the shape of the
-set is so sharp that it does not set any of the tested points but comes
-from the right (i.e., uncalculated) location. This situation is not very
-common.
-
-Later, rules were added for new rows and columns that crossed each
-other. In this instance you can test only four pixels. This situation is
-very rare. It is hoped that it does not introduce many errors.
-
-If multiple blocks of new lines need to be calculated there are no
-reference pixels to use for solid guessing. Interlacing does the trick.
-By calculating the odd lines without any guessing, the guessing
-algorithm is now possible for the remaining uncalculated lines. This
-simple trick saves about 30% of the calculation of the main Mandelbrot
-image.
-
-A similar approximation can also be done for the X coordinate. This
-makes it possible to improve solid guessing at even pixels because all
-surrounding pixels are available, further reducing errors.
-
-
-### Symmetry
-
-Many fractals are horizontally or vertically symmetrical. This is
-implemented in the approximation code. When there is no good
-approximation available, try to mirror the opposite side if the line is
-available.
-
-This method primarily speeds up the initial image.
-
-
-### Calculation of the Mandelbrot Set
-
-The internal Mandelbrot calculation loop is unrolled — it calculates the
-first 8 iterations using the normal method, and then it expects that
-number of iterations will probably be large, so it switches into a mode
-where it calculates iterations in blocks of 8 with one bailout test at
-the end. When the bailout is attained, saved values from previous
-iterations are restored and the last 8 iterations are recalculated
-slowly to get exact values. This especially helps on the Pentium, where
-conditionals in floating point code are slow.
-
-Another stuff is periodicity checking. XaoS has loops with and without
-periodicity checks. In most cases it uses the no-periodicity-checking
-version. The periodicity check version is used just in the case where
-some inside-set pixel has been found during the solid guessing phase.
-This is done mainly because the periodicity checking version of the loop
-is significantly slower.
-
-
-### Dynamic Resolution
-
-The above optimizations often do not help enough and image calculation
-is still too slow. One option was to reduce the framerate, but a
-framerate lower than 5 frames per second is unbearable. Another option
-is simply to calculate only the details that can be determined within a
-time interval.
-
-Rows/columns not calculated are simply approximated by referencing the
-nearest row/column. The result is an image with larger pixels. One
-problem is the fact that the order of calculating the rows/columns is
-significant. Previous versions of XaoS simply calculated all rows from
-top to bottom and then columns from left to right. Using the dynamic
-resolution code with this algorithm would result in distorted images.
-This was solved by adding a priority to every row/column and calculating
-the high priority row/column first. The algorithm for adding these
-priorities is as follows:
-
-  - Find middle row/column of uncalculated block. Priority is the size
-    of the block (in floating point coordinates)
-  - Start function for left block and right block
-
-This function produces quite good results. It tends to make same-sized
-rectangles on the whole image and does not depend on resolution.
-
-Another interesting optimization is that during the zoom it is more
-advantageous to calculate rows/columns in the center of the zoom instead
-of the borders since these will be in the viewport longer and the user
-is usually focusing on the center of the zoom anyhow.
-
-This is done by simply adding to the calculated priority
-*normal\_priority / (abs(newposition - oldposition) / step + 1)*. This
-prefers rows/columns that do not move a great deal. (Of course,
-unzooming uses the reverse of this formula.)
-
-The last variable to consider is the time interval for one frame.
-Setting it too low makes the calculation slow. Setting it too high makes
-the framerate too low. So the amount of time spent in other parts of the
-program is calculated and multiplied by 5 to determine the interval. If
-this indicates a framerate lower than 15FPS, 15FPS is used instead,
-since slower animations are unacceptable. On the other hand, if it is
-higher than 35FPS, it is set to 35FPS, since a higher framerate than
-that is just wasting computer resources. When the image is not
-animating, this value is changed, so a framerate between 5FPS and 15FPS
-is selected. This ensures that images are calculated quickly after
-zooming stops.
-
-
-### Autopilot
-
-Another interesting algorithm controls the autopilot. It is actually
-quite simple. Interesting parts are found at the boundaries of the set.
-It randomly looks around and zooms to the first area containing both
-outside and inside set points. Some fractals (such as the Newton) do not
-have points inside the set at all. In this case it selects a point where
-many (more than 2) different colors are around. (i.e., It zooms into
-noisy areas.)
-
-In the instance that there are no such areas, the autopilot will unzoom.
-It also detects oscillations / vacillations and breaks them.
-
-The current implementation also does detection of out of range numbers;
-randomly chosen points are chosen near the old one, to avoid frequent
-changes of direction.
-
-
-### SMP support
-
-Since version 3.0 XaoS supports SMP. This is done using threads. Most of
-XaoS routines should be threaded easily — for example `moveoldpoints`
-just divides image into *n* equal parts and each part is computed by one
-processor. The only unthreaded part is the realloc table calculation
-routines. I don’t see any way to paralellize it except for calculating
-both *x* and *y* approximations simultaneously (using two processors).
-Another interesting algorithm to parallelize is boundary trace; see the
-comments in `src/engine/btrace.c` for discussion of the current
-implementation. The only problem I see in the current implementation is
-the possibility that calculation is divided into too many parts (realloc
-tables, move points, calculate, symmetries, dynamic resolution) causing
-too much synchronization between each part. So this may be too slow on a
-real SMP box.
-
------
-
-
-## The timer library
-
-Timer library is a library originally written for timing in XaoS; but I
-found it useful in many other programs (like demonstrations, games,
-animation players and other stuff that needs to be timed). So you should
-read this description and possibly use it in your application and save
-some coding time.
-
-There are many ways to design a timed application (such as a game)
-
-1.  Read user input, move baddies, display and loop again.
-    
-    This way has one disadvantage; the speed of game depends on the
-    speed of the computer. This was acceptable in olden times where the
-    only processor was the Z80 :) but now with a wide variety of
-    hardware with widely differing speeds such a loop is unacceptable.
-
-2.  Read user input, measure time since last loop and calculate step for
-    baddies, move baddies for set step, display and loop again.
-    
-    This way fixes the problem with speed. But moving baddies just for
-    calculated step, that should differ a much is quite complex, usually
-    introduces complex calculation, floating/fixedpoint math and other
-    unnecessary stuff that makes program long and introduces many bugs.
-
-3.  Set a fixed framerate that is high enough to make the game smooth
-    but low enough to do the whole internal loop in time. The internal
-    loop then looks like this: read user input, move baddies, display,
-    measure time spent in loop, sleep until next frame.
-    
-    This is quite a popular scheme but has another disadvantage — game
-    can not be designed to use the whole CPU power, since on slower
-    computers internal loop would longer than is available for one
-    frame, so the game will run slowly again.
-
-4.  To take away disadvantage of previous method, many games time just
-    the moving of baddies and user input. Other stuff like displaying
-    should be done in the ‘untimed’ rest of the time. In DOS games
-    moving and user input is often done in an asynchronous interrupt and
-    drawing runs as the main loop. This solves the case where the
-    drawing of the game takes a significantly longer time than the
-    moving of baddies. This is quite common so this scheme works well.
-
-5.  The previous scheme still has one problem — since the timer
-    interrupt works asynchronously, there could be many race conditions:
-    if moving takes a longer time than the time reserved for it, the
-    computer can crash. So this scheme should be enhanced into a
-    synchronous one with exactly the same result but avoiding the
-    problem with race conditions:
-    
-    Read user input, measure the time spent by the loop and calculate
-    how many simulated frame interrupts were activated since last
-    activation: if zero, sleep until simulated interrupt, move baddies
-    as many times as required, display, and loop again.
-    
-    This is a combination of 4 and 3 and seems to be the most
-    comfortable way for writing games, but since the main loop is now
-    quite complex many games don’t do that.
-
-6.  there is still one small problem. Method 5 expects that moving takes
-    a significantly smaller time than displaying. This may not be the
-    truth. A simple work around is to write a moving routine that should
-    move for *x* moves in a faster way than calling move *x* times. This
-    is often possible, and makes extension to scheme 5 easy. This scheme
-    allows you to use a very large maximal framerate (say 100FPS) and to
-    have the same results as method 2 (which is the maximally exact
-    method)
-
-As you can see, designing the main loop isn’t so easy. This is just a
-very simple example: a more advanced application might want to move one
-set of baddies at one framerate and another at a different framerate.
-This requires two such timings. Another complication is that there are
-many different ways to measure time exactly on different platforms.
-Under Linux you can measure using `gettimeofday`, but under DOS this is
-exact to just 1/18 of second and thats too low for smooth animation, and
-so on.
-
-That’s why I decided to design a portable easy to use timer library,
-that makes it easy to implement all methods described above,
-combinations of them, and much more. During the design I took care of
-the following things: quality of timing, how easy to use it is, speed,
-portability and to minimise unexpected situations (like race conditions
-in asynchronous interrupts and so on)
-
-
-### The name of the game
-
-The timer library operates with *timers*. They should be created, you
-can measure time since last reset, pause them or set *handler* and
-*interval*. But handler is not yet activated at the given interval.
-Since timer library is not asynchronous, you must activate them
-yourself.
-
-For activating *groups* are used. You should process a group at some
-place in your program, whereupon all timers in the group are checked and
-their handlers activated if required. When the time spent since last
-activation is higher than the interval, the handler is activated more
-than once. Also, the interval to next invocation is calculated to keep
-frequency. Simple scheduling is performed for handler — handler is
-activated just once and then all other timers are checked before it is
-activated again. You can also define a multihandler — a handler that is
-activated just once and receives as an argument a count of intervals.
-
-There are two special groups — `asyncgroup`. Timers in this group are
-activated asynchronously (as though they were called from interrupts).
-Thisis not recommended, since the asynchronicity brings many problems
-and usually isn’t required. Also it does not work on many platforms.
-`syncgroup` is the default group. The program is expected to process it
-quite often. If you don’t need to use more than one group, you should
-use this one.
-
-Time in timerlib is bit strange, since it does not flow continuously but
-jumps. It is updated every time you call `tl_updatetime`. I did this in
-order to minimize context switches, but later I found this scheme very
-useful, since you normally look up the timer, do something and then
-reset it and don’t want to worry about any time spent between lookup and
-reset. This helps to keep frequency of timers exact w/o any errors
-caused by such situations. At the other hand you need to call
-`tl_updatetime` at least once in your main loop.
-
-Maybe you don’t know why you’d want to create more groups, but I found
-it quite useful. For example, an autopilot in XaoS has such a special
-group — I need to call it approx. every 1/20 of second, but just at one
-place in the program. Invocation of the autopilot when calculation is
-active would produce incorrect results, so I have a special group for
-autopilot and process it in just one place where I am sure it is safe.
-
-Timers can also be emulated. You can stop them and then control the flow
-of time for given timer. This should be quite useful; for example, when
-you want to precalculate animation at a given framerate.
-
-To control a group of timers, you can create *emulators*, which are just
-other timers controlled by you. They are useful in cases where you want
-to emulate fixed framerates (for animation rendering) or suchlike.
-
-
-### Time functions
-
-  - Function: *void*
-    **tl\_update\_time** *(void)*  
-    Update time used by timerlib. This must be called at least once in
-    the main loop otherwise time will not flow. See above.
-
-
-  - Function: *void* **tl\_sleep**
-    *(int time)*  
-    Sleep for the given time. Similar to `usleep` in
-    <span class="small">POSIX</span>.
-
-
-### Group functions
-
-  - Function:
-    *tl\_group\** **tl\_create\_group** *(void)*  
-    Allocate and initialize the group header. Returns `NULL` when
-    `malloc` fails.
-
-
-  - Function: *void*
-    **tl\_free\_group** *(tl\_group \*group)*  
-    Free memory storage used by group structure.
-
-
-  - Function: *int*
-    **tl\_process\_group** *(tl\_group \*group, int \*activated)*  
-    Process timers in `group` and activate their handlers. Returns time
-    until next invocation; the main loop should sleep for that long. The
-    activated parameter is either `NULL`, or a pointer to a variable
-    that is set to the number of activated handlers.
-
-
-### Timer functions
-
-  - Function:
-    *tl\_timer\** **tl\_create\_timer** *(void)*  
-    Create timer structure.
-
-
-  - Function: *void*
-    **tl\_free\_timer** *(tl\_timer \*timer)*  
-    Free memory storage used by timer structure.
-
-
-  - Function: *void*
-    **tl\_reset\_timer** *(tl\_timer \*timer);*  
-    Reset timer to current time (the time of last actication of
-    `tl_update_time`).
-
-
-  - Function: *int*
-    **tl\_lookup\_timer** *(tl\_timer \*timer);*  
-    Return time since last call of tl\_reset\_timer or last activation
-    of handler.
-
-Function: *void*
-**tl\_set\_interval** *(tl\_timer \*timer, int interval);*
-
-Function: *void*
-**tl\_set\_handler** *(tl\_timer \*timer, void (\*handler) (void
-\*),void \*userdata);*
-
-  - Function: *void*
-    **tl\_set\_multihandler** *(tl\_timer \*timer, void (\*handler)
-    (void \*,int),void \*userdata);*  
-    Handler, multihandler and interval control functions
-
-
-  - Function: *void*
-    **tl\_add\_timer** *(tl\_group \*group, tl\_timer \*timer)*  
-    Add timer to given group. A timer should be in only one group.
-
-Function: *void*
-**tl\_stop\_timer** *(tl\_timer \*timer)*
-
-  - Function: *void*
-    **tl\_resume\_timer** *(tl\_timer \*timer)*  
-    Stop and resume timer.
-
-
-  - Function: *void*
-    **tl\_slowdown\_timer** *(tl\_timer \*timer,int time)*  
-    The time in the timer is moved back to the given time.
-
-
-### Emulator functions
-
-  - Function: *struct*
-    **timeemulator** *\*tl\_create\_emulator (void);*  
-    This function creates new a emulator — you need to create one first
-    before emulating.
-
-
-  - Function: *void*
-    **tl\_free\_emulator** *(struct timeemulator \*t);*  
-    Destroy emulator’s data.
-
-
-  - Function: *void*
-    **tl\_elpased** *(struct timeemulator \*t, int elpased);*  
-    Move emulated time.
-
-
-  - Function: *void*
-    **tl\_emulate\_timer** *(struct timer \*t, struct timeemulator
-    \*e);*  
-    Set timer to the emulated mode; the passage of time is now
-    controlled by the emulator e. All other behavior of timer keeps
-    unchanged.
-
-
-  - Function: *void*
-    **tl\_unemulate\_timer** *(struct timer \*t);*  
-    Disable emulated mode for the timer.
-
-
-### Example main loop
-
-``` example
-while(1)
-{
-  time=tl_process_group(syncgroup,activated); /*Call game control functions*/
-  update_keys();
-  if(activated) /*something changed*/
-    display();
-  else tl_sleep(time);
-}
-```
-
------
-
-
-## XaoS function registry
+## Function Registry
 
 XaoS has an ui helper library, which provides functionality used by the
 user interface. All its useful functions are registered into a central
@@ -2001,3 +1801,162 @@ static menudialog uih_viewdialog[] =
     **menu\_available** *(menuitem \*item, char \*root);*  
     Check whether an item is available as one of the entries of root (or
     it’s submenus)
+
+
+-----
+
+## User Interface
+
+UI helper library takes care of all of XaoS’ engine functions and
+features and provides a higher level API which is quite easy to
+understand. If you want to write a completely new user interface (a
+replacement for the ugly interface — not just new bindings for native
+menus or external user interfaces) or you want to use the XaoS engine in
+your program, you will probably want to use this library.
+
+Its API has many calls and features. This section gives a brief overview
+of its calls. Please ask me for details.
+
+
+### initialization
+
+To initialize the UI helper library, you need to prepare a palette and
+image. The palette is created using the palette library call
+`createpalette`. Creating a truecolor palette should look like this:
+
+``` example
+  struct palette *pal = createpalette (0, 0, TRUECOLOR, 0, 0, NULL,
+                                       NULL, NULL, NULL);
+```
+
+For details about creating palettes see `ui.c` or ask me.
+
+To create an image, call:
+
+``` example
+  struct *image img = create_image_mem (width, height, 2, pal,
+                                        pixelwidth, pixelheight);
+```
+
+This creates an image in memory. If you want to create it in your own
+buffers, you might use `create_image_cont` or `create_image` calls.
+Again see `ui.c`.
+
+Then it is time to fire up the main library:
+
+``` example
+  struct uih_context *uih = uih_mkcontext (0, img, passfunc,
+                                           NULL, NULL);
+```
+
+The `passfunc` is called when the engine is calculating. It might
+process external events and display progress information. It should look
+like this:
+
+``` example
+static int
+ui_passfunc (struct uih_context *c, int display, char *text, float percent)
+{
+  /*process events */
+  if (uih->display)
+    {
+      uih_drawwindows (uih);
+      /*display */
+    }
+  if (display)
+    {
+      if (percent)
+    sprintf (str, "%s %3.2f%%        ", text, (double) percent);
+      else
+    sprintf (str, "%s          ", text);
+      /*display it */
+    }
+}
+```
+
+It can set `uih->interrupt` if it wants to interrupt the current
+calculation (whereupon the main calculation loop will return to its
+caller).
+
+You can also load the catalog file in order to make tutorials work:
+
+``` example
+  uih_loadcatalog (uih, "english");
+```
+
+Once this is done, the ui\_helper library is fully functional and you
+can enter the main loop.
+
+
+### main loop
+
+The UI helper library does not have any timing primitives; so it expects
+a standard form of main loop. It asks it caller to redisplay a changed
+image when necessary. The library also uses the generic timerlib library
+for its timing, for which see elsewhere in this document.
+
+The main loop should look like this:
+
+``` example
+while (1)
+  {
+    if (uih->display)
+      {
+    uih_prepare_image (uih);
+    uih_drawwindows(uih);
+    /*display current image buffer*/
+      }
+    uih_update (uih, mousex, mousey, buttons);
+    if ((time = tl_process_group (syncgroup, NULL)) != -1 &&
+        !uih->inanimation) {
+        /*relax for the given time in usec - wait for events etc..*/
+    }
+    /*and repeat*/
+  }
+```
+
+### Calling functions
+
+The UI helper library has many functions declared in `ui_helper.h` for
+various actions. There are too many of them to describe here, but their
+names are quite informative, so I hope you will not have problems.
+
+(You could also use the XaoS function registry, which does all this
+stuff for you; you will just draw menus and dialogs based on this
+registry and all features will be automatically made available. If you
+are writing an ordinary user interface, this is the preferred way.)
+
+Note that the `ui_helper` library is not reentrant, so you can’t call
+most of these functions from the `passfunc`. If you are using the
+registry, the activating function handles this automatically and queues
+functions when necessary. To process them you need to flush the queue in
+the main loop as follows:
+
+``` example
+static void
+processbuffer (void)
+{
+  menuitem *item;
+  dialogparam *d;
+  if (uih->incalculation)
+    return;
+  while ((item = menu_delqueue (&d)) != NULL)
+    {
+      menu_menuactivate (item, d);
+    }
+}
+```
+
+
+### closing library
+
+This is done using:
+
+``` example
+  uih_freecontext (uih);
+```
+
+One user of this library is the ugly interface code in XaoS; see the
+`src/ui` directory. Another, much simpler user is `src/ui-hlp/render.c`,
+which does animation rendering.
+
