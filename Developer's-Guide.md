@@ -1,3 +1,7 @@
+XaoS is free software. One of the most significant rights its license grants to you is the right to freely get, study and improve its source code.  XaoS has open development model. Source is available on GitHub and pull requests are welcome.
+
+This guide is intended to give prospective developers a good orientation for hacking on XaoS's codebase.
+
 ## Table of Contents
 
 - [Supported Platforms](#supported-platforms)
