@@ -62,7 +62,7 @@ The symbol `^` can also be used (see above) without explicitly defining the numb
 - `(RE(Z)+IM(Z)I)^2+C` also produces the quadratic Mandelbrot set.
 - `POWD(Z;2)+C` creates the quadratic Mandelbrot set. A minor change in the formula, by using `POWDC(Z;{2;0.1})+C` is equivalent to `Z^{2;0.1}+C`.
 - `(ABS(RE(Z))+I*ABS(IM(Z)))^2+C` produces the [Burning Ship fractal](https://en.wikipedia.org/wiki/Burning_Ship_fractal).
-- `Z^2+C*(-1)^N` expresses the iteration *(((z0^2-z0)^2+z0)^2-z0)^2+...*.
+- `Z^2+C*(-1)^N` expresses the iteration *(((z0^2-C)^2+C)^2-C)^2+...*.
 
 ## Notes
 * The entered formula is case insensitive. But it will always be rewritten in capitalized letters if the parsing was successful.
