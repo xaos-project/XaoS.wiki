@@ -29,6 +29,16 @@ XaoS can be built using either `qmake` or the Qt Creator IDE from the `XaoS.pro`
 5. Select  **Desktop Qt 5.14.0 MinGW 32-bit** at **Build & Run**.
 6. Click on the green **Run** icon on the left grey panel.
 
+## Historical Perspective
+
+XaoS is quite an old codebase, originating in 1996.  It was originally designed for extreme portability, supporting Linux, DOS, Windows, MacOS, and even more obscure operating systems like OS/2, BeOS, and Plan 9.  The code was designed around a modular driver system that allowed a minimal amount of code to be written in order to port it to a new operating system.  When I (J.B. Langston) initially got involved with the project in 2006, it was still using this architecture, and it allowed me to quickly write several new drivers for Mac OS X, GTK+ and Qt, with minimal effort. The downside to this is that XaoS suffered from the lowest common denominator, making it difficult to add features that aren't supported by every platform that XaoS targets.  This means XaoS hasn't kept up with modern expectations and the UI is a bit weird.  
+
+When I reengaged with the project in 2019, Zoltan and I made the decision to abandon the goal of extreme portability in favor of standardizing on Qt, which will allow us to write a modern GUI targeting the three major desktop platforms (Linux, Mac, and Windows) with less code and less effort.  Qt also opens the door to mobile platforms, although App Stores present licensing challenges with the GPL.  
+
+Since making this decision, I have undertaken a major refactoring effort. First, I deleted the old drivers for everything but Qt. Next, I merged the Qt driver code with the generic UI code, slowly moving more functionality into Qt's purview.  I have replaced external dependencies (libpng and gettext) with Qt equivalents and added modern text rendering which opens the door to TrueType fonts and non-Latin scripts.  I have removed lots of old cross-platform code that is no longer needed in an age when POSIX compatibility is much more universal (even on Windows), as well as features that are no longer necessary, such as the "Ugly UI" and support for non-truecolor images.  These changes have reduced the overall lines of code in XaoS from 86K at its peak to 36K today, while still retaining all the important functionality.  
+
+Many of the "libraries" described below still remain in XaoS, but some of them are redundant with functionality provided by Qt or the C++ standard library. I have changed all the .c sources to .cpp and fixed any compilation errors that ensued.  These changes will eventually allow more functionality to be subsumed by Qt and new features to be introduced more easily.
+
 ## Overview of the XaoS design
 
 XaoS is divided into several “libraries” (some of them have been merged
