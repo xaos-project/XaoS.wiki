@@ -3,7 +3,7 @@ XaoS supports entering your own custom formulas:
 1. Select **User formula** from the **Fractal menu** to define a custom fractal formula. 
 2. (Optional) Select **User initialization** to change the sequence starting point *z0*. By default *z0* is set to 0. 
 
-User formulas should be interpreted as functions in the form *Z(n+1) = formula (Z(n), Z(n-1), C)*.
+User formulas should be interpreted as functions in the form *Z(n+1) = formula (Z(n), Z(n-1), C)*. Here *Z(0)* is the same as *z0* above.
 
 ## Variables
 
@@ -14,6 +14,7 @@ variable | meaning
 Z | current sequence point Z(n)
 C | current plane 'point'
 P | previous sequence point Z(n-1)
+N | current iteration number n (beginning with 1)
 
 ## Constants
 
@@ -61,6 +62,7 @@ The symbol `^` can also be used (see above) without explicitly defining the numb
 - `(RE(Z)+IM(Z)I)^2+C` also produces the quadratic Mandelbrot set.
 - `POWD(Z;2)+C` creates the quadratic Mandelbrot set. A minor change in the formula, by using `POWDC(Z;{2;0.1})+C` is equivalent to `Z^{2;0.1}+C`.
 - `(ABS(RE(Z))+I*ABS(IM(Z)))^2+C` produces the [Burning Ship fractal](https://en.wikipedia.org/wiki/Burning_Ship_fractal).
+- `Z^2+C*(-1)^N` expresses the iteration *(((z0^2-z0)^2+z0)^2-z0)^2+...*.
 
 ## Notes
 * The entered formula is case insensitive. But it will always be rewritten in capitalized letters if the parsing was successful.
