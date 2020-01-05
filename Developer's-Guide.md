@@ -37,20 +37,49 @@ At the moment the following versions do not work:
 
 XaoS can be built using either `qmake` or the Qt Creator IDE from the `XaoS.pro` project file in the main directory.  Further build instructions will be updated before the final 4.0 release.
 
-### Ubuntu 18.04 or higher
+### Prerequisites
 
-1. Install the packages **build-essential**, **qttools5-dev-tools** and **qt5-default**.
-2. After cloning the repository, issue the commands `qmake && make` in the root folder of XaoS.
-3. Change directory to `bin` and start the executable `./xaos`.
+#### Ubuntu and Debian
 
-### Windows
+Install the following packages:
+- build-essential
+- qttools5-dev-tools
+- qt5-default
 
-1. Download the offline installer from https://www.qt.io/offline-installers.
-2. Install the default items and **Desktop Qt 5.14.0 MINGW 7.3.0 32-bit**.
-3. Start **Qt Creator**.
-4. Start a new project by importing the repository https://github.com/xaos-project/XaoS with **Git Clone**.
-5. Select  **Desktop Qt 5.14.0 MinGW 32-bit** at **Build & Run**.
-6. Click on the green **Run** icon on the left grey panel.
+#### Windows
+
+Download the Qt installer from https://www.qt.io/download-qt-installer
+
+Install the following options:
+
+- Default items 
+- Qt 5.12.6 for MINGW 7.3.0 32-bit and 64-bit
+- MINGW 7.3.0 32-bit and 64-bit (under Developer and Design Tools)
+- Qt Installer Framework 3.2
+
+#### macOS
+
+Install Xcode according to these instructions: https://doc.qt.io/qt-5/macos.html
+
+Download the Qt installer from https://www.qt.io/download-qt-installer
+
+Install the following options:
+
+- Default items 
+- Qt 5.12.6 for macOS
+
+
+### Building from the Command Line
+
+1. After cloning the repository, issue the commands `qmake && make` in the root folder of XaoS.
+2. Change directory to `bin` and start the executable `./xaos`.
+
+### Building from Qt Creator
+
+1. Start **Qt Creator**.
+2. Start a new project by importing the repository https://github.com/xaos-project/XaoS with **Git Clone**.
+3. Select  **Desktop Qt 5.14.0 MinGW 32-bit** at **Build & Run**.
+4. Click on the green **Run** icon on the left grey panel.
 
 -------
 
@@ -510,7 +539,7 @@ changes of direction.
 
 ## Threads
 
-**Note**: *this library is a prime candidate for replacement once the current refactoring is complete.  It was written before multi-core systems were common and was not thoroughly tested. Recent testing with multiple threads enabled has demonstrated frequent hanging when resizing images or changing fractal parameters, and insufficient utilization of multiple cores.  Candidates to replace it include Qt threading libraries, C++ standard threading libraries, or OpenMP.*
+**Note**: *The thread library is buggy. It was written before multi-core systems were common and was not thoroughly tested. XaoS will sometimes hang during multithreaded boundary traces.  It needs to be reworked or replaced. Candidates to replace it include Qt threading libraries, C++ standard threading libraries or OpenMP.*
 
 Since version 3.0 XaoS supports SMP. This is done using threads. Most of
 XaoS routines should be threaded easily — for example `moveoldpoints`
@@ -662,7 +691,7 @@ Function: *void* **xth\_lock**
 
 ## Timers
 
-**Note**: *the platform dependent portions of this library have been reimplemented using the C++ std::chrono library.  It should be possible to use std::chrono or the Qt timers directly instead of this library, but the API is somewhat unique, and it is embedded deep within the XaoS code, so replacing it won't be easy.*
+**Note**: *the platform dependent portions of this library have been reimplemented using the C++ std::chrono library.  It should be possible to use Qt Timers directly in the GUI portions of the code instead of this library. However, the library is also used by lower-level code in XaoS. The API for this library is somewhat unique and it works, so replacing it isn't a high priority.*
 
 The timer library operates with *timers*. They should be created, you
 can measure time since last reset, pause them or set *handler* and
@@ -849,7 +878,7 @@ while(1)
 
 ## Palettes and Images
 
-**Note**: *the emphasis on multiple bit depths by this library is outdated in an age when even a limited platform like the Raspberry Pi supports truecolor visuals.  Code could be significantly simplified by removing support for unneeded bit depths.  In addition, the grlib library provides many graphics primitives such as line drawin that can be done much better using the Qt QImage class.  The text rendering has already been replaced by native Qt rendering to support TrueType fonts and non-Latin scripts.  Further reimplmeentation in terms of Qt is possible.*
+**Note**: *the emphasis on multiple bit depths by this library is outdated when even a limited platform like the Raspberry Pi supports truecolor visuals.  Code could be significantly simplified by removing support for unneeded bit depths.  In addition, the grlib library provides many graphics primitives such as line drawing that can be done better using the Qt QImage and QPainter classes.  The text rendering has already been replaced by native Qt rendering to support TrueType fonts and non-Latin scripts.  Further reimplmeentation of drawing primitives in terms of Qt is likely.*
 
 The aim of the palette library is to provide a relatively abstract 
 interface to the various visuals, and hide differences in the hardware 
@@ -891,7 +920,7 @@ used for 1bit bitmaps).
 
 ## Filters
 
-**Note**: *The filter system is most integral to the core of the XaoS engine.  I don't anticipate that much of this code will be replaced, but it could be refactored into C++ object oriented code.  The underlying C code is already fairly object oriented so it is a natural fit.*
+**Note**: *The filter system is integral to the core of the XaoS engine.  I don't anticipate that much of this code will be replaced, but it could be refactored into C++ object oriented code.  The underlying C code is already fairly object oriented so it is a natural fit.  Also, certain portions of the code could benefit from template instantiation to avoid the preprocessor abuse currently used to provide generic code.*
 
 This is a brief description of the filter system used internally by
 XaoS. Filters in XaoS provide an object oriented interface to every part
@@ -1383,7 +1412,124 @@ modes are also available here.
 
 ## User-Defined Formulae
 
-User defined formulae are provided by the [SFFE](https://github.com/malczak/sffe) library by Mateusz Malczak.  Syntax for user formulas is [documented here](https://github.com/xaos-project/XaoS/wiki/User-Formulas). SFFE stands for SegFault Formula Evaluator. True to its name, it crashes a lot.  Notably, crashes occur on bad input or when using multiple threads.  The former could be fixed by some dedicated debugging, and the latter could be fixed by introducing a separate SFFE evaluator for each thread. Due to the number of crashes and lack of involvement from the original developer, replacing this with another formula evaluation library is a possibility.  
+User defined formulae are provided by the [SFFE](https://github.com/malczak/sffe) library by Mateusz Malczak.  Syntax for user formulas is [documented here](https://github.com/xaos-project/XaoS/wiki/User-Formulas). The following implementation details were taken from [Mateusz's blog](https://malczak.info/blog/math-parser/).
+
+SFFE is an easy to extend math parser, that is able to efficiently evaluate math formulas in complex number space. It also includes two complex number arithmetic implementations - nasm fpu (for x86) and GSL.
+
+Here are some notes and details on how it is built.
+
+### Basic assumptions
+
+The first step was to create a simple math parser for real numbers. Keeping in mind, that it has to be fast and will be used only for function evaluation I made these basic assumptions:
+
+- ignore variables modification (assignment)
+- ignore all logical operations
+- set of numbers independent (ℝ, ℂ);
+- precision independent
+- easy to extend
+- make it fast
+
+### More assumptions
+
+The basic task is to transform a math expression `x * sin( 2 * x / y )` into corresponding stack notation (prefix or reverse Polish notation).
+
+- `x y / 2 * sin 2 *` (rpn)
+- `x 2 x * y / sin *` (prefix)
+
+Arithmetic notations are then transformed into bytecode (or operators stack/tree) and expression value can be evaluated.
+
+The problem with this simplified approach is that stack needs to be fixed (or even rebuild) every time we want to calculate an expression value. Because the parser is going to be used in loops, this is something we should avoid and the internal stack stucture should never be modified. There should be no extra steps before and after expression value is evaluated. Moreover there should be no memory operations during this operation.
+
+The whole process can be divided into to two parts with two corresponding modules
+- *parser* - used only once to parse input expression and transform it into bytecode
+- *evaluator* - evaluate the value of the expression using input variables
+
+It doesn't matter how fast parser is; it only needs to be reliable. To be honest it is slow, complicated and a bit memory consuming.
+
+I have only focused on evaluator implementation. Its internal structure should fulfill this set of rules.
+
+- expession evaluation should be an in-situ operation.
+- evaluator should never change its state - in terms of its internal structure (no stack manipulation) and in terms of consumed memory.
+- changing the input variables should not result in any memory operations.
+
+### Implementation
+
+#### Parser module
+
+The parser is responsible for translating the input formula string into some kind of bytecode.
+
+- Lexical and syntactic analysis use a simple context-free grammar for math expressions. Implementation depends on the set of numbers we are working with (ℝ or ℂ).
+- Tokenization - convert input an expression `x * sin( 2 * x / y )` into tokenized form and keep track of all tokens `n * f( n * n / n )`
+- Bytecode generator (eq. operation stack builder) - covert tokenized expression into bytecode
+
+```
++---+---+---+---+---+---+---+---+
+| n | n | n | * | n | / | f | * |
++---+---+---+---+---+---+---+---+ 
+```
+
+#### Evaluator module
+
+The evaluator is just a bytecode interpreter. It takes input variables and evaluates expression value. In this particular case bytecode is just a variation of operations stack rather that a typical bytecode. It cannot be saved and reused in compiled form.
+
+- use prefix notation
+- use operation pipeline
+- don't include store operands on operations stack
+
+### Summary
+
+- parser can be used for any set of numbers and precision
+- parser is easy to extend (new functions, constants)
+- evaluator can be reused with different input variables
+- expression evaluation is an in-situ operation (in terms of structure and memory usage)
+
+### Code
+
+Finally the heart of math parser implementation.
+
+```
+sfNumber sffe_eval(sffe * const parser)
+{
+    register sfopr *optro;
+    register sfopr *optr = parser->oprs;
+    register sfopr *optrl = parser->oprs + parser->oprCount;
+    optro = optr;
+    for (optr = optr; optr != optrl; optr += 1, optro += 1) {
+    optro->arg->parg = optro->arg - 1;
+    optr->arg->parg = optr->f(optr->arg)->parg;
+    };
+    return *(parser->result);
+};
+```
+
+### Example
+
+Parse debug trace
+
+```
+|-----------------------------------------
++ > lib/src/sffe.c[504] - parsing
+|-----------------------------------------
+| input (len.=30): |(-1+2*3(sin(x+1)-1/x))/(2*x+1)|
+| check (len.=30): |(-1+2*3(SIN(X+1)-1/X))/(2*X+1)|
+| compiled expr.: |(n+n*n*(f(n+n)-n/n))/(n*n+n)|
+| operations: 10
+| numbers,vars: 10
+| stack not.: nnn*nn+fnn/-*+nn*n+/
+| numbers:  -1 2 3 -1 -1 1 -1 -1 1 -1 -1 -1 -1 -1 2 -1 -1 1 -1 -1
+| functions fnctbl: [+] [*] [*] [SIN] [+] [-] [/] [/] [*] [+]
+| functions used ptrs: __addr_dump__
+| compiled in  0.000094 s
+|-----------------------------------------
++ < lib/src/sffe.c[1020] - parsing
+|-----------------------------------------
+```
+
+### Other Parsers
+
+SFFE, true to its name, frequently crashes on bad input and always crashes when using multiple threads.  The former could be fixed by some dedicated debugging, and the latter could be fixed by introducing a separate SFFE evaluator for each thread. 
+
+Due to the number of crashes and lack of involvement from the original developer, replacing this with another formula evaluation library is a possibility.  
 
 Potential candidates include [ExprTk](https://github.com/ArashPartow/exprtk) .  ExprTk performs significantly better than other formula evaluation libraries on benchmarks, but it does not natively support complex math, so using it with XaoS will take some work.  Initial experiments [were done](https://github.com/xaos-project/XaoS/commit/605b7dded7f3785252f65cc31345fa963473682a) but were rolled back due to the amount of additional effort required.
 
@@ -1395,13 +1541,13 @@ Whether to continue developing SFFE or replace it remains an open question.
 
 ## Files and Animation
 
-The `ui-hlp` library contains functions primarily devoted to loading and saving parameter or recording and replaying animations. It provides a wrapper for the lower-level engine code, and it is wrapped in turn by the function registry, described below, which is the primary API used by the user interface.
+The `ui-hlp` library is responsible for maintaining the current state of the user interface and contains functions devoted to loading and saving parameter or recording and replaying animations. It provides a wrapper for the lower-level engine code, and it is wrapped in turn by the function registry, described below.  The function registry is the primary API used by the user interface.
 
 ---------
 
 ## Function Registry
 
-**Note**: *the function registry is central to the operation of XaoS, including both the User Interface and processing of position and animation files.  However, it is the primary limiting factor in implementing more advanced user interfaces, but it must be refactored carefully in order to maintain backwards compatibility with legacy XaoS position and animation files, since the registry controls both the UI menus and the scripting language used by the files.*
+**Note**: *the function registry is central to the operation of XaoS, including both the User Interface and processing of position and animation files.  However, it is the primary limiting factor in implementing more advanced user interfaces, so its use in the UI may eventually it may be replaced.  However it must be refactored carefully in order to maintain backwards compatibility with XaoS position and animation files, since the registry controls both the UI menus and the scripting language used by the files.*
 
 XaoS has an ui helper library, which provides functionality used by the
 user interface. All its useful functions are registered into a central
