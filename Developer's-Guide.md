@@ -849,7 +849,7 @@ while(1)
 
 ## Palettes and Images
 
-**Note**: *the emphasis on multiple bit depths by this library is outdated in an age when even a limited platform like the Raspberry Pi supports truecolor visuals.  Code could be significantly simplified by removing support for unneded bit depths.  In addition, the grlib library provides many graphics primitives such as line drawin that can be done much better using the Qt QImage class.  The text rendering has already been replaced by native Qt rendering to support TrueType fonts and non-Latin scripts.  Further reimplmeentation in terms of Qt is possible.*
+**Note**: *the emphasis on multiple bit depths by this library is outdated in an age when even a limited platform like the Raspberry Pi supports truecolor visuals.  Code could be significantly simplified by removing support for unneeded bit depths.  In addition, the grlib library provides many graphics primitives such as line drawin that can be done much better using the Qt QImage class.  The text rendering has already been replaced by native Qt rendering to support TrueType fonts and non-Latin scripts.  Further reimplmeentation in terms of Qt is possible.*
 
 The aim of the palette library is to provide a relatively abstract 
 interface to the various visuals, and hide differences in the hardware 
