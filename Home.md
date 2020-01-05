@@ -157,9 +157,3 @@ Many interesting effects are done by post-calculation filters.
 XaoS has filters that do everything from embossing, through motion-blurring,
 right through to turning the fractal into a stereogram. To enable them use the
 **Filter** menu or press `e`.
-
-## Changing resolution
-
-XaoS usually starts in a low resolution (640x480 or thereabouts) to make
-calculations faster. If you have a fast computer or you need to save bigger
-images, you may change the resolution. This can be done by resizing the XaoS window.
