@@ -1,6 +1,4 @@
-XaoS is free software. One of the most significant rights its license grants to you is the right to freely get, study and improve its source code.  XaoS has open development model. Source is available on GitHub and pull requests are welcome.
-
-This guide is intended to give prospective developers a good orientation for hacking on XaoS's codebase.
+XaoS is free software under the [GPL](https://github.com/xaos-project/XaoS/blob/master/COPYING). One of the most significant rights its license grants to you is the right to freely get, study and improve its source code.  XaoS has open development model. Source is available on GitHub and pull requests are welcome and encouraged. This guide is intended to give prospective developers a good orientation for hacking on XaoS's codebase.
 
 ## Table of Contents
 
@@ -21,7 +19,7 @@ This guide is intended to give prospective developers a good orientation for hac
 
 ## Supported Platforms
 
-XaoS is based on the [Qt platform](https://www.qt.io/).  XaoS has so far been tested with the following versions:
+XaoS is built on the [Qt platform](https://www.qt.io/).  XaoS has thus far been tested with the following versions:
 
 - Qt 5.12.2-1 on Ubuntu 19.04
 - Qt 5.9.5 on Ubuntu 18.04.2 
@@ -66,7 +64,9 @@ Thus, when I reengaged with the project in 2019, Zoltan and I made the decision 
 
 Since making this decision, I have undertaken a major refactoring effort. First, I deleted the old drivers for everything but Qt. Next, I merged the Qt driver code with the generic UI code, slowly moving more functionality into Qt's purview.  I have replaced external dependencies (libpng and gettext) with Qt equivalents and added modern text rendering which opens the door to TrueType fonts and non-Latin scripts.  I have removed lots of old cross-platform code that is no longer needed when POSIX compatibility is much more universal (even on Windows), as well as features that are no longer necessary, such as the "Ugly UI" and support for non-truecolor images.   I have changed all the existing C sources to C++ and fixed any compilation errors that ensued.  
 
-These changes have reduced the overall lines of code in XaoS from 86,000 at its peak to 29,000 today, while still retaining all the important functionality.  Many of the "libraries" described below still remain in XaoS, but some of them are redundant with functionality provided by Qt or the C++ standard library, so even more code will be removed as additional functionality is subsumed by Qt.  Currently these changes haven't resulted in a lot of user-visible features, but I believe they are laying the groundwork to much more productive development of features going forward.
+These changes have reduced the overall lines of code in XaoS from 86,000 at its peak to 29,000 today, while still retaining all the important functionality.  Many of the "libraries" described below still remain in XaoS, but some of them are redundant with functionality provided by Qt or the C++ standard library, so even more code will be removed as additional functionality is subsumed by Qt. Much of the documentation below comes from Jan Hubicka, the original author of XaoS. Comments regarding each library's future viability have been added in italics to the start of each section.
+
+Thus far, these changes haven't resulted in a lot of user-visible features, but I believe they are laying the groundwork to much more productive development of features going forward.
 
 -------
 
@@ -484,7 +484,21 @@ changes of direction.
 
 ## Lay of the Land
 
-Placeholder to describe project layout.
+- [src](https://github.com/xaos-project/XaoS/tree/master/src): The source code for XaoS, further subdivided as follows:
+  - [include](https://github.com/xaos-project/XaoS/tree/master/src/include): header files used throughout the XaoS project.
+  - [engine](https://github.com/xaos-project/XaoS/tree/master/src/engine): source for the core zooming engine, fractal formulae, and filters used by XaoS to render fractal images.
+  - [util](https://github.com/xaos-project/XaoS/tree/master/src/util): various utility libraries used by other code within XaoS.
+  - [sffe](https://github.com/xaos-project/XaoS/tree/master/src/sffe): the SegFault Formula Evaluator used to generate fractal images from user-defined formulae.
+  - [ui-hlp](https://github.com/xaos-project/XaoS/tree/master/src/ui-hlp): files that provide file processing and animation functionality on top of the core XaoS rendering engine.  Also includes the Function Registry which will eventually be more closely integrated with the user interface.
+  - [ui](https://github.com/xaos-project/XaoS/tree/master/src/ui): Qt-specific user interface, including the main entry point ot XaoS.
+- [i18n](https://github.com/xaos-project/XaoS/tree/master/i18n): Internationalization files for Qt Linguist.
+- [catalogs](https://github.com/xaos-project/XaoS/tree/master/catalogs): Language specific message catalogs for tutorials.
+- [tutorials](https://github.com/xaos-project/XaoS/tree/master/tutorial): xaf scripts used to present tutorials in the help menu.
+- [examples](https://github.com/xaos-project/XaoS/tree/master/examples): Example XaoS parameters submitted by users and developers.  These can be accessed from the `Load Random Example` item on the `File` menu.
+- [installer](https://github.com/xaos-project/XaoS/tree/master/installer): [Qt Installer Framework] files used to create the Windows Installer for XaoS.(https://doc.qt.io/qtinstallerframework/index.html) configuration files for the Windows installer.
+- [tools](https://github.com/xaos-project/XaoS/tree/master/tools): various scripts useful for development or deployment on supported platforms.
+- [xdg](https://github.com/xaos-project/XaoS/tree/master/xdg): Files used to create XaoS desktop environment shortcuts on Linux distributions.
+- [doc](https://github.com/xaos-project/XaoS/tree/master/doc): Documentation files installed with XaoS. Mostly outdated in favor of online documentation.
 
 --------
 
