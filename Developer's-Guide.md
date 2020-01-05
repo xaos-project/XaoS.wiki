@@ -662,7 +662,7 @@ Function: *void* **xth\_lock**
 
 ## Timers
 
-**Note**: *the platform dependent portions of this library have been reimplemented using the C++ std::chrono library.  It should be possible to use std::chrono or the Qt timers directly instead of this library, but the API is somewhat unique, and it is embedded deep within the XaoS code, so replacing it will take time.*
+**Note**: *the platform dependent portions of this library have been reimplemented using the C++ std::chrono library.  It should be possible to use std::chrono or the Qt timers directly instead of this library, but the API is somewhat unique, and it is embedded deep within the XaoS code, so replacing it won't be easy.*
 
 The timer library operates with *timers*. They should be created, you
 can measure time since last reset, pause them or set *handler* and
