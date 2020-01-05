@@ -1525,7 +1525,7 @@ Parse debug trace
 |-----------------------------------------
 ```
 
-### Other Parsers
+### Problems
 
 SFFE frequently crashes on bad input and always crashes when using multiple threads.  The former could be fixed by some dedicated debugging, and the latter could be fixed by introducing a separate SFFE evaluator for each thread. 
 
