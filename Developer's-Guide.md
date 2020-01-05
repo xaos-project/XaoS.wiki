@@ -1527,7 +1527,7 @@ Parse debug trace
 
 ### Other Parsers
 
-SFFE, true to its name, frequently crashes on bad input and always crashes when using multiple threads.  The former could be fixed by some dedicated debugging, and the latter could be fixed by introducing a separate SFFE evaluator for each thread. 
+SFFE frequently crashes on bad input and always crashes when using multiple threads.  The former could be fixed by some dedicated debugging, and the latter could be fixed by introducing a separate SFFE evaluator for each thread. 
 
 Due to the number of crashes and lack of continued involvement from Mateusz, replacing this with another formula evaluation library is a possibility.  
 
