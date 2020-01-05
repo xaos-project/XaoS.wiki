@@ -1536,8 +1536,6 @@ Potential candidates include [ExprTk](https://github.com/ArashPartow/exprtk) .  
 
 Another possible candidate is [muParserX](https://github.com/beltoforion/muparserx), which supports complex math but it is considerably slower than other formula evaluation libraries. One possibility for speeding up muParserX is the [AsmJit](https://github.com/asmjit/asmjit) library which provides a C++ interface to JIT assembly on x86(-64) and ARM platfroms.  This has been done in the related muParserSSE library, but that library doesn't support complex math, and it uses SSE, which would limit calculations to 64-bit double precision.
 
-Whether to continue developing SFFE or replace it remains an open question.
-
 ---------
 
 ## Files and Animation
