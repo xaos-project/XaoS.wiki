@@ -1529,9 +1529,10 @@ Parse debug trace
 
 SFFE, true to its name, frequently crashes on bad input and always crashes when using multiple threads.  The former could be fixed by some dedicated debugging, and the latter could be fixed by introducing a separate SFFE evaluator for each thread. 
 
-Due to the number of crashes and lack of involvement from the original developer, replacing this with another formula evaluation library is a possibility.  
+Due to the number of crashes and lack of continued involvement from Mateusz, replacing this with another formula evaluation library is a possibility.  
 
-Potential candidates include [ExprTk](https://github.com/ArashPartow/exprtk) .  ExprTk performs significantly better than other formula evaluation libraries on benchmarks, but it does not natively support complex math, so using it with XaoS will take some work.  Initial experiments [were done](https://github.com/xaos-project/XaoS/commit/605b7dded7f3785252f65cc31345fa963473682a) but were rolled back due to the amount of additional effort required.
+Potential candidates include [ExprTk](https://github.com/ArashPartow/exprtk) .  ExprTk performs significantly better than other formula evaluation libraries on benchmarks, but it does not natively support complex math, so using it with XaoS would require adding more features.  It is also a very large library that increases the code size of XaoS considerably. 
+ Initial experiments [were done](https://github.com/xaos-project/XaoS/commit/605b7dded7f3785252f65cc31345fa963473682a) but were rolled back due to the amount of additional effort required.
 
 Another possible candidate is [muParserX](https://github.com/beltoforion/muparserx), which supports complex math but it is considerably slower than other formula evaluation libraries. One possibility for speeding up muParserX is the [AsmJit](https://github.com/asmjit/asmjit) library which provides a C++ interface to JIT assembly on x86(-64) and ARM platfroms.  This has been done in the related muParserSSE library, but that library doesn't support complex math, and it uses SSE, which would limit calculations to 64-bit double precision.
 
