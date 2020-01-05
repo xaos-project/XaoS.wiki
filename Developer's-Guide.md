@@ -490,7 +490,7 @@ Placeholder to describe project layout.
 
 ## Threads
 
-**Note**: this library is a prime candidate for replacement once the current refactoring is complete.  It was written before multi-core systems were common and was not thoroughly tested. Recent testing with multiple threads enabled has demonstrated problems such as frequent hanging when resizing images or changing fractal parameters, and insufficient utilization of multiple cores.  Candidates for replacement include Qt threading libraries, C++ standard threading libraries, or OpenMP.
+**Note**: *this library is a prime candidate for replacement once the current refactoring is complete.  It was written before multi-core systems were common and was not thoroughly tested. Recent testing with multiple threads enabled has demonstrated frequent hanging when resizing images or changing fractal parameters, and insufficient utilization of multiple cores.  Candidates to replace it include Qt threading libraries, C++ standard threading libraries, or OpenMP.*
 
 Since version 3.0 XaoS supports SMP. This is done using threads. Most of
 XaoS routines should be threaded easily — for example `moveoldpoints`
@@ -642,90 +642,7 @@ Function: *void* **xth\_lock**
 
 ## Timers
 
-Timer library is a library originally written for timing in XaoS; but I
-found it useful in many other programs (like demonstrations, games,
-animation players and other stuff that needs to be timed). So you should
-read this description and possibly use it in your application and save
-some coding time.
-
-There are many ways to design a timed application (such as a game)
-
-1.  Read user input, move baddies, display and loop again.
-    
-    This way has one disadvantage; the speed of game depends on the
-    speed of the computer. This was acceptable in olden times where the
-    only processor was the Z80 :) but now with a wide variety of
-    hardware with widely differing speeds such a loop is unacceptable.
-
-2.  Read user input, measure time since last loop and calculate step for
-    baddies, move baddies for set step, display and loop again.
-    
-    This way fixes the problem with speed. But moving baddies just for
-    calculated step, that should differ a much is quite complex, usually
-    introduces complex calculation, floating/fixedpoint math and other
-    unnecessary stuff that makes program long and introduces many bugs.
-
-3.  Set a fixed framerate that is high enough to make the game smooth
-    but low enough to do the whole internal loop in time. The internal
-    loop then looks like this: read user input, move baddies, display,
-    measure time spent in loop, sleep until next frame.
-    
-    This is quite a popular scheme but has another disadvantage — game
-    can not be designed to use the whole CPU power, since on slower
-    computers internal loop would longer than is available for one
-    frame, so the game will run slowly again.
-
-4.  To take away disadvantage of previous method, many games time just
-    the moving of baddies and user input. Other stuff like displaying
-    should be done in the ‘untimed’ rest of the time. In DOS games
-    moving and user input is often done in an asynchronous interrupt and
-    drawing runs as the main loop. This solves the case where the
-    drawing of the game takes a significantly longer time than the
-    moving of baddies. This is quite common so this scheme works well.
-
-5.  The previous scheme still has one problem — since the timer
-    interrupt works asynchronously, there could be many race conditions:
-    if moving takes a longer time than the time reserved for it, the
-    computer can crash. So this scheme should be enhanced into a
-    synchronous one with exactly the same result but avoiding the
-    problem with race conditions:
-    
-    Read user input, measure the time spent by the loop and calculate
-    how many simulated frame interrupts were activated since last
-    activation: if zero, sleep until simulated interrupt, move baddies
-    as many times as required, display, and loop again.
-    
-    This is a combination of 4 and 3 and seems to be the most
-    comfortable way for writing games, but since the main loop is now
-    quite complex many games don’t do that.
-
-6.  there is still one small problem. Method 5 expects that moving takes
-    a significantly smaller time than displaying. This may not be the
-    truth. A simple work around is to write a moving routine that should
-    move for *x* moves in a faster way than calling move *x* times. This
-    is often possible, and makes extension to scheme 5 easy. This scheme
-    allows you to use a very large maximal framerate (say 100FPS) and to
-    have the same results as method 2 (which is the maximally exact
-    method)
-
-As you can see, designing the main loop isn’t so easy. This is just a
-very simple example: a more advanced application might want to move one
-set of baddies at one framerate and another at a different framerate.
-This requires two such timings. Another complication is that there are
-many different ways to measure time exactly on different platforms.
-Under Linux you can measure using `gettimeofday`, but under DOS this is
-exact to just 1/18 of second and thats too low for smooth animation, and
-so on.
-
-That’s why I decided to design a portable easy to use timer library,
-that makes it easy to implement all methods described above,
-combinations of them, and much more. During the design I took care of
-the following things: quality of timing, how easy to use it is, speed,
-portability and to minimise unexpected situations (like race conditions
-in asynchronous interrupts and so on)
-
-
-### The name of the game
+**Note**: *the platform dependent portions of this library have been reimplemented using the C++ std::chrono library.  It should be possible to use std::chrono or the Qt timers directly instead of this library, but the API is somewhat unique, and it is embedded deep within the XaoS code, so replacing it will take time.*
 
 The timer library operates with *timers*. They should be created, you
 can measure time since last reset, pause them or set *handler* and
@@ -912,6 +829,8 @@ while(1)
 
 ## Palettes and Images
 
+**Note**: *the emphasis on multiple bit depths by this library is outdated in an age when even a limited platform like the Raspberry Pi supports truecolor visuals.  Code could be significantly simplified by removing support for unneded bit depths.  In addition, the grlib library provides many graphics primitives such as line drawin that can be done much better using the Qt QImage class.  The text rendering has already been replaced by native Qt rendering to support TrueType fonts and non-Latin scripts.  Further reimplmeentation in terms of Qt is possible.*
+
 The aim of the palette library is to provide a relatively abstract 
 interface to the various visuals, and hide differences in the hardware 
 and driver implementations. Fixed color, pseudocolor, grayscale and 
@@ -951,6 +870,8 @@ used for 1bit bitmaps).
 -----
 
 ## Filters
+
+**Note**: *The filter system is most integral to the core of the XaoS engine.  I don't anticipate that much of this code will be replaced, but it could be refactored into C++ object oriented code.  The underlying C code is already fairly object oriented so it is a natural fit.*
 
 This is a brief description of the filter system used internally by
 XaoS. Filters in XaoS provide an object oriented interface to every part
@@ -1422,16 +1343,12 @@ edit `src/ui-hlp/ui_helper.c`, add the filter to the uih\_filters
 structure, and increase uih\_nfilters. Note that the order of filters in
 uih\_filter defines the order of the filters in the filter queue.
 
-Then it is high time to start experimenting.
-
-Good luck!
-
 --------
 
 
 ## Fractal Formulae
 
-Sources are available in `src/engine/`, headers in `fractal.h`. This
+Relevant headers are `fractal.h` and sources are `formulas.cpp`. This
 library contains the actual fractal calculation routines. It is governed
 by a fractal context, which contains information like the current
 formula, the seed (for julia sets), the palette, and so on.
@@ -1439,12 +1356,20 @@ formula, the seed (for julia sets), the palette, and so on.
 Functions for calculating the various fractal types and various coloring
 modes are also available here.
 
+**TODO**: add description of formula definitions.
+
 
 -------
 
 ## User-Defined Formulae
 
-Placeholder for user-defined formulae (SFFE library).
+User defined formulae are provided by the [SFFE](https://github.com/malczak/sffe) library by Mateusz Malczak.  Syntax for user formulas is [documented here](https://github.com/xaos-project/XaoS/wiki/User-Formulas). SFFE stands for SegFault Formula Evaluator. True to its name, it crashes a lot.  Notably, crashes occur on bad input or when using multiple threads.  The former could be fixed by some dedicated debugging, and the latter could be fixed by introducing a separate SFFE evaluator for each thread. Due to the number of crashes and lack of involvement from the original developer, replacing this with another formula evaluation library is a real possibility.  
+
+Potential candidates include [ExprTk](https://github.com/ArashPartow/exprtk) .  ExprTk performs significantly better than other formula evaluation libraries on benchmarks, but it does not natively support complex math, so using it with XaoS will take some work.  Initial experiments [were done](https://github.com/xaos-project/XaoS/commit/605b7dded7f3785252f65cc31345fa963473682a) but were rolled back due to the amount of additional effort required.
+
+Another possible candidate is [muParserX](https://github.com/beltoforion/muparserx), which supports complex math but it is considerably slower than other formula evaluation libraries. One possibility for speeding up muParserX is the [AsmJit](https://github.com/asmjit/asmjit) library which provides a C++ interface to JIT assembly on x86(-64) and ARM platfroms.  This has been done in the related muParserSSE library, but that library doesn't support complex math, and it uses SSE, which would limit calculations to 64-bit double precision.
+
+Whether to continue developing SFFE or replace it remains an open question.
 
 ---------
 
@@ -1454,8 +1379,9 @@ Placeholder for file and animation functions in ui-hlp.
 
 ---------
 
-
 ## Function Registry
+
+**Note**: *the function registry is central to the operation of XaoS, including both the User Interface and processing of position and animation files.  The function registry is the primary limiting factor in implementing more advanced user interfaces, but it must be refactored carefully in order to maintain backwards compatibility with legacy XaoS position and animation files, since the registry controls both the UI menus and the scripting language used by the files.*
 
 XaoS has an ui helper library, which provides functionality used by the
 user interface. All its useful functions are registered into a central
@@ -1811,16 +1737,9 @@ static menudialog uih_viewdialog[] =
 
 ## User Interface
 
-UI helper library takes care of all of XaoS’ engine functions and
-features and provides a higher level API which is quite easy to
-understand. If you want to write a completely new user interface (a
-replacement for the ugly interface — not just new bindings for native
-menus or external user interfaces) or you want to use the XaoS engine in
-your program, you will probably want to use this library.
+The [user interface](https://github.com/xaos-project/XaoS/tree/master/src/ui) is implemnted using Qt.  The [main.cpp](https://github.com/xaos-project/XaoS/blob/master/src/ui/main.cpp) contains the entry point to XaoS, which initializes various subsystems, processes command line arguments, and instantiates a [MainWindow](https://github.com/xaos-project/XaoS/blob/master/src/ui/mainwindow.cpp), which presents the primary UI for XaoS.  Many of the methods in MainWindow encapsulate the [ui-hlp](https://github.com/xaos-project/XaoS/tree/master/src/ui-hlp) library, which the function registry, file handling, and animation processing on top of the XaoS engine. The `ui-hlp` library is a natural first stop for further integration with the Qt UI, but thus far integration has been limited.
 
-Its API has many calls and features. This section gives a brief overview
-of its calls. Please ask me for details.
-
+What follows is a somewhat simplified explanation of how to instantiate and initialize a `ui-hlp` context from a user interface.  For more detailed implementation details, refer to the methods in MainWindow.
 
 ### initialization
 
