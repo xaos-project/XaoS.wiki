@@ -1395,7 +1395,7 @@ Whether to continue developing SFFE or replace it remains an open question.
 
 ## Files and Animation
 
-Placeholder for file and animation functions in ui-hlp.
+The `ui-hlp` library contains functions primarily devoted to loading and saving parameter or animation files and changing fractal parameters via the UI. It provides a wrapper for the lower-level engine code.  This library is wrapped in the function registry, described below, which is the primary API used by the user interface.
 
 ---------
 
