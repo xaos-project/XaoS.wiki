@@ -90,6 +90,8 @@ XaoS source code is laid out in the directory structures described here.
 - [xdg](https://github.com/xaos-project/XaoS/tree/master/xdg): Files used to create XaoS desktop environment shortcuts on Linux distributions.
 - [doc](https://github.com/xaos-project/XaoS/tree/master/doc): Documentation files installed with XaoS. Mostly outdated in favor of online documentation.
 
+The following sections provide insight into each major area of the XaoS code.
+
 -------
 
 ## Algorithms
