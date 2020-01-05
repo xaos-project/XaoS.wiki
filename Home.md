@@ -16,10 +16,9 @@ Zoom in | `Left` | `Click`
 Zoom out | `Right` | `Ctrl+Click`
 Pan | `Center` or `Left+Right` | `Shift+Click`
 
-On Macs with a single button mouse, use the Mac equivalents to simulate the other buttons.  XaoS offers two additional ways to pan on a Mac:
+Zooming in and out work also with the mouse wheel.
 
-* On a Mac laptop, swipe two fingers across your trackpad to pan in any direction.  
-* If you have a Mighty Mouse, you can pan the image using your scroll ball.
+On Macs with a single button mouse, use the Mac equivalents to simulate the other buttons. 
 
 **Note**: The behavior of the mouse buttons can change when special modes are enabled. 
 If you enable rotation, the first button is used to rotate the image. Also, 
@@ -27,7 +26,6 @@ in fast Julia mode, the first button is used to change the seed.
 
 Many XaoS functions have [keyboard shortcuts](Reference#keyboard-shortcuts) available.
 
-On a PC, zooming in and out work also with the mouse wheel.
 
 ## Animated Tutorials
 
