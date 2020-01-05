@@ -68,9 +68,33 @@ These changes have reduced the overall lines of code in XaoS from 86,000 at its 
 
 Thus far, these changes haven't resulted in a lot of user-visible features, but I believe they are laying the groundwork to much more productive development of features going forward.
 
+--------
+
+## Lay of the Land
+
+XaoS source code is laid out in the directory structures described here.
+
+- [src](https://github.com/xaos-project/XaoS/tree/master/src): The source code for XaoS, further subdivided as follows:
+  - [include](https://github.com/xaos-project/XaoS/tree/master/src/include): header files used throughout the XaoS project.
+  - [engine](https://github.com/xaos-project/XaoS/tree/master/src/engine): source for the core zooming engine, fractal formulae, and filters used by XaoS to render fractal images.
+  - [util](https://github.com/xaos-project/XaoS/tree/master/src/util): various utility libraries used by other code within XaoS.
+  - [sffe](https://github.com/xaos-project/XaoS/tree/master/src/sffe): the SegFault Formula Evaluator used to generate fractal images from user-defined formulae.
+  - [ui-hlp](https://github.com/xaos-project/XaoS/tree/master/src/ui-hlp): files that provide file processing and animation functionality on top of the core XaoS rendering engine.  Also includes the Function Registry which will eventually be more closely integrated with the user interface.
+  - [ui](https://github.com/xaos-project/XaoS/tree/master/src/ui): Qt-specific user interface, including the main entry point ot XaoS.
+- [i18n](https://github.com/xaos-project/XaoS/tree/master/i18n): Internationalization files for Qt Linguist.
+- [catalogs](https://github.com/xaos-project/XaoS/tree/master/catalogs): Language specific message catalogs for tutorials.
+- [tutorials](https://github.com/xaos-project/XaoS/tree/master/tutorial): xaf scripts used to present tutorials in the help menu.
+- [examples](https://github.com/xaos-project/XaoS/tree/master/examples): Example XaoS parameters submitted by users and developers.  These can be accessed from the `Load Random Example` item on the `File` menu.
+- [installer](https://github.com/xaos-project/XaoS/tree/master/installer): [Qt Installer Framework] files used to create the Windows Installer for XaoS.(https://doc.qt.io/qtinstallerframework/index.html) configuration files for the Windows installer.
+- [tools](https://github.com/xaos-project/XaoS/tree/master/tools): various scripts useful for development or deployment on supported platforms.
+- [xdg](https://github.com/xaos-project/XaoS/tree/master/xdg): Files used to create XaoS desktop environment shortcuts on Linux distributions.
+- [doc](https://github.com/xaos-project/XaoS/tree/master/doc): Documentation files installed with XaoS. Mostly outdated in favor of online documentation.
+
 -------
 
 ## Algorithms
+
+XaoS implements several novel algorithms which are described here.
 
 The main idea behind XaoS is that it is not necessary to calculate the
 whole image in every frame; most pixels were already calculated by the
@@ -479,26 +503,6 @@ It also detects oscillations / vacillations and breaks them.
 The current implementation also does detection of out of range numbers;
 randomly chosen points are chosen near the old one, to avoid frequent
 changes of direction.
-
---------
-
-## Lay of the Land
-
-- [src](https://github.com/xaos-project/XaoS/tree/master/src): The source code for XaoS, further subdivided as follows:
-  - [include](https://github.com/xaos-project/XaoS/tree/master/src/include): header files used throughout the XaoS project.
-  - [engine](https://github.com/xaos-project/XaoS/tree/master/src/engine): source for the core zooming engine, fractal formulae, and filters used by XaoS to render fractal images.
-  - [util](https://github.com/xaos-project/XaoS/tree/master/src/util): various utility libraries used by other code within XaoS.
-  - [sffe](https://github.com/xaos-project/XaoS/tree/master/src/sffe): the SegFault Formula Evaluator used to generate fractal images from user-defined formulae.
-  - [ui-hlp](https://github.com/xaos-project/XaoS/tree/master/src/ui-hlp): files that provide file processing and animation functionality on top of the core XaoS rendering engine.  Also includes the Function Registry which will eventually be more closely integrated with the user interface.
-  - [ui](https://github.com/xaos-project/XaoS/tree/master/src/ui): Qt-specific user interface, including the main entry point ot XaoS.
-- [i18n](https://github.com/xaos-project/XaoS/tree/master/i18n): Internationalization files for Qt Linguist.
-- [catalogs](https://github.com/xaos-project/XaoS/tree/master/catalogs): Language specific message catalogs for tutorials.
-- [tutorials](https://github.com/xaos-project/XaoS/tree/master/tutorial): xaf scripts used to present tutorials in the help menu.
-- [examples](https://github.com/xaos-project/XaoS/tree/master/examples): Example XaoS parameters submitted by users and developers.  These can be accessed from the `Load Random Example` item on the `File` menu.
-- [installer](https://github.com/xaos-project/XaoS/tree/master/installer): [Qt Installer Framework] files used to create the Windows Installer for XaoS.(https://doc.qt.io/qtinstallerframework/index.html) configuration files for the Windows installer.
-- [tools](https://github.com/xaos-project/XaoS/tree/master/tools): various scripts useful for development or deployment on supported platforms.
-- [xdg](https://github.com/xaos-project/XaoS/tree/master/xdg): Files used to create XaoS desktop environment shortcuts on Linux distributions.
-- [doc](https://github.com/xaos-project/XaoS/tree/master/doc): Documentation files installed with XaoS. Mostly outdated in favor of online documentation.
 
 --------
 
