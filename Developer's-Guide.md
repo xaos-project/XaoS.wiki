@@ -1548,7 +1548,7 @@ The `ui-hlp` library is responsible for maintaining the current state of the use
 
 ## Function Registry
 
-**Note**: *the function registry is central to the operation of XaoS, including both the User Interface and processing of position and animation files.  However, it is the primary limiting factor in implementing more advanced user interfaces, so its use in the UI may eventually it may be replaced.  However it must be refactored carefully in order to maintain backwards compatibility with XaoS position and animation files, since the registry controls both the UI menus and the scripting language used by the files.*
+**Note**: *the function registry is central to the operation of XaoS, including both the User Interface and processing of position and animation files.  However, its rigid structure is the primary limiting factor in implementing more advanced user interfaces, so its use in the UI may eventually it may be phased out eventually.  However this must be done carefully in order to maintain backwards compatibility with XaoS position and animation files, since the registry controls both the UI menus and the scripting language used by the files.*
 
 XaoS has an ui helper library, which provides functionality used by the
 user interface. All its useful functions are registered into a central
