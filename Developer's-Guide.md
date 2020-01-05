@@ -11,7 +11,7 @@ XaoS is free software under the [GPL](https://github.com/xaos-project/XaoS/blob/
 - [Timers](#timers)
 - [Palettes and Images](#palettes-and-images)
 - [Filters](#filters)
-- [Fractal Formulae](#fractal-formuale)
+- [Fractal Formulae](#fractal-formulae)
 - [User-defined Formulae](#user-defined-formulae)
 - [Files and Animation](#files-and-animation)
 - [Function Registry](#function-registry)
