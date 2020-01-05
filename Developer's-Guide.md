@@ -85,7 +85,7 @@ XaoS source code is laid out in the directory structures described here.
 - [catalogs](https://github.com/xaos-project/XaoS/tree/master/catalogs): Language specific message catalogs for tutorials.
 - [tutorials](https://github.com/xaos-project/XaoS/tree/master/tutorial): xaf scripts used to present tutorials in the help menu.
 - [examples](https://github.com/xaos-project/XaoS/tree/master/examples): Example XaoS parameters submitted by users and developers.  These can be accessed from the `Load Random Example` item on the `File` menu.
-- [installer](https://github.com/xaos-project/XaoS/tree/master/installer): [Qt Installer Framework](https://doc.qt.io/qtinstallerframework/index.html) files used to create the Windows Installer for XaoS.(https://doc.qt.io/qtinstallerframework/index.html) configuration files for the Windows installer.
+- [installer](https://github.com/xaos-project/XaoS/tree/master/installer): [Qt Installer Framework](https://doc.qt.io/qtinstallerframework/index.html) files used to create the Windows Installer for XaoS.
 - [tools](https://github.com/xaos-project/XaoS/tree/master/tools): various scripts useful for development or deployment on supported platforms.
 - [xdg](https://github.com/xaos-project/XaoS/tree/master/xdg): Files used to create XaoS desktop environment shortcuts on Linux distributions.
 - [doc](https://github.com/xaos-project/XaoS/tree/master/doc): Documentation files installed with XaoS. Mostly outdated in favor of online documentation.
