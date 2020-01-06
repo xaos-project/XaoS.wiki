@@ -539,7 +539,7 @@ changes of direction.
 
 ## Threads
 
-**Note**: *Some of the mulithreading code in XaoS is buggy (notably boundary trace). It was written before multi-core systems were common and I don't think it was tested on a real multicore system. This thread library is a thin wrapper around pthreads which makes threaded code difficult to understand.  It make the multithreaded code clearer and less error prone if it were reimplemented using OpenMP.*
+**Note**: *Some of the mulithreading code in XaoS is buggy (notably boundary trace). It was written before multi-core systems were common and I don't think it was tested on a real multicore system. This thread library is a thin wrapper around pthreads which makes threaded code difficult to understand.  It could make the multithreaded code clearer and less error prone if it were reimplemented using OpenMP.*
 
 Since version 3.0 XaoS supports SMP. This is done using threads. Most of
 XaoS routines should be threaded easily — for example `moveoldpoints`
