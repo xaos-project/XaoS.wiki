@@ -443,8 +443,7 @@ Create a random palette. XaoS will automatically pick one of its
 palette-generation algorithms and create one.
 
 Note that changing the palette in truecolor modes forces recalculation of
-the whole screen. To avoid this, you can enable the
-palette emulation filter first.
+the whole screen. To avoid this, you can enable the palette emulation filter first.
 
 **Available as**: menu item, command line option, command
 
@@ -465,8 +464,7 @@ The seed specifies a random seed for the palette; different seeds generate
 different palettes. The last value is the amount by which the palette is shifted.
 
 Note that changing the palette in the truecolor modes forces recalculation of
-the whole screen. To avoid this, you can enable the
-- palette emulation filter first.
+the whole screen. To avoid this, you can enable the palette emulation filter first.
 
 **Available as**: menu item, command line option, command
 
