@@ -1408,16 +1408,76 @@ The filter system is integral to the core of the XaoS engine.  I don't anticipat
 
 ## Fractal Formulae
 
-Relevant headers are `fractal.h` and sources are `formulas.cpp`. This
-library contains the actual fractal calculation routines. It is governed
-by a fractal context, which contains information like the current
-formula, the seed (for julia sets), the palette, and so on.
+Formulas are defined in `formulas.cpp`.  Also of interest is `fractal.h`
+which defines many of the data structures referenced, and `docalc.h`, which
+contains the generic calculation routines that are customized for each individual
+formula. Calculation is governed by the fractal context, which contains information 
+like the current formula, the seed (for julia sets), the palette, and so on.
 
-Functions for calculating the various fractal types and various coloring
-modes are also available here.
+IN `formulas.cpp`, you will find some lines containing macros starting with 
 
-**TODO**: add description of formula definitions.
+```
+#define VARIABLES
+```
 
+or something similar, and ending with
+
+```
+#include "docalc.c"
+```
+
+Every time the file is included, it generates a different set of functions.
+It depends upon how the preceeding macros are defined.  Following is a
+brief description of how formulas are defined in the macros.
+
+Mandelbrot's original formula is z=z^2+c which means
+z[next]=z[previous]^2+c.  Here c represents the pixel coordinates 
+and z[0] is usually 0 (if perturbation was not added).
+
+In the following code z[previous] is described by (zre;zim)
+and z[next] will also be zre and zim after the calculation is
+done. c is described by (pre;pim). Finally rp and ip are helper 
+variables, mostly for checking the bailout (which usually means 
+abs(z)>=4; see BTEST).
+
+Formulas can use both basic C operations and some convenience macros 
+(c_mul, c_pow3, etc.), which are defined in `include/cmplx.h`.
+
+After defining the macros, you must put the description of your formula at
+the end of the structure named `formulas`. You can make it similar to the
+existing formula descriptions. The fields defined for each fractal are
+as follows:
+
+1. FORMULAMAGIC
+2. CALC function (default calculation function)
+3. PERI function (calculation with periodicity checking)
+4. SCALC function (calculation with smooth palette)
+5. SPERI function (smooth palette and periodicity checking)
+6. JULIA function (calculation in julia mode)
+7. {"Name of Mandelbrot", "Name of Julia"}
+8. "short name"
+9. Default position: {x_translate, y_translate, ?, scale}
+10. hassymmetry (0 or 1)
+11. isMandelbrot (or Julia, at startup)
+12. pre -- real part of Julia seed
+13. pim -- imag part of Julia seed
+14. {{}, {}... } structures about the symmetries of the outcoloring modes}
+15. {{}, {}... } structures about the symmetries of the incoloring modes}
+
+These format of the symmetry information is:
+
+```
+{vertical_symmetry, horizontal_symmetry, size_of_other_symmetries, other_symmetries}
+```
+
+Horizontal and vertical symmetries can be `INT_MAX` or `0`, where
+INT_MAX means no symmetry, `0` means symmetry.
+
+The next two entries are like `{... 2, sym6} {... 2, sym8}` or `{... 6, sym16}`
+
+16. Flags, such as `MANDEL_BTRACE` or `JULIA_BTRACE`, which enables boundary tracing on
+new images in Mandelbrot or Julia mode, respectively.  Also, there is a special
+`SFFE_FRACTAL` flag that is only used for the user defined formula (last entry).
 
 -------
 
@@ -1913,16 +1973,13 @@ Writing a QObject-based wrapper for the UI helper library would be the preferred
 
 ---------
 
-
------
-
 ## User Interface
 
 The [user interface](https://github.com/xaos-project/XaoS/tree/master/src/ui) is implemented using Qt.  The [main.cpp](https://github.com/xaos-project/XaoS/blob/master/src/ui/main.cpp) file contains the entry point to XaoS, which initializes various subsystems, processes command line arguments, and instantiates a [MainWindow](https://github.com/xaos-project/XaoS/blob/master/src/ui/mainwindow.cpp), which presents the primary UI for XaoS.  Many of the methods in MainWindow encapsulate the [ui-hlp](https://github.com/xaos-project/XaoS/tree/master/src/ui-hlp) library, which the function registry, file handling, and animation processing on top of the XaoS engine. The `ui-hlp` library is a natural first stop for further integration with the Qt UI, but thus far integration has been limited.
 
 What follows is a somewhat simplified explanation of how to instantiate and initialize a `ui-hlp` context from a user interface.  For more detailed implementation details, refer to the methods in MainWindow.
 
-### initialization
+### Initialization
 
 To initialize the UI helper library, you need to prepare a palette and
 image. The palette is created using the palette library call
@@ -1992,7 +2049,7 @@ Once this is done, the ui\_helper library is fully functional and you
 can enter the main loop.
 
 
-### main loop
+### Main loop
 
 The UI helper library does not have any timing primitives; so it expects
 a standard form of main loop. It asks it caller to redisplay a changed
@@ -2052,7 +2109,7 @@ processbuffer (void)
 ```
 
 
-### closing library
+### Closing the library
 
 This is done using:
 
