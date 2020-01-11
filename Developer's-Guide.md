@@ -85,7 +85,7 @@ Install the following options:
 
 ## Historical Perspective
 
-XaoS is quite an old codebase, originating in 1996.  It was originally designed for extreme portability, supporting Linux, DOS, Windows, MacOS, and even more obscure operating systems like OS/2, BeOS, and Plan 9.  The code was designed around a modular driver system that allowed a minimal amount of code to be written in order to port it to a new operating system.  
+XaoS is quite an old codebase, originating in 1996.  It was originally designed for extreme portability, supporting Linux, DOS, Windows, MacOS, and even more obscure operating systems like OS/2, BeOS, and Plan 9.  The lower level code was encapsulated in a modular driver system that allowed a minimal amount of code to be written in order to port it to a new operating system.  
 
 When I (J.B. Langston) initially got involved with the project in 2006, I found this architecture quite elegant, and it allowed me to quickly write several new drivers for Mac OS X, GTK+ and Qt, with minimal effort. The downside is that XaoS suffered from the lowest common denominator, making it difficult to add features that aren't supported by every platform that it targets.  This means it hasn't kept up with modern expectations and the UI is a bit weird.  Also, the code was riddled with #ifdefs, which made it hard to understand and modify.
 
