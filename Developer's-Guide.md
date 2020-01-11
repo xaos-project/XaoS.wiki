@@ -1541,15 +1541,7 @@ The other possible candidate is [muParserX](https://github.com/beltoforion/mupar
 
 ---------
 
-## Files and Animation
-
-The `ui-hlp` library is responsible for maintaining the current state of the user interface and contains functions devoted to loading and saving parameter or recording and replaying animations. It provides a wrapper for the lower-level engine code, and it is wrapped in turn by the function registry, described below.  The function registry is the primary API used by the user interface.
-
----------
-
 ## Function Registry
-
-**Note**: *the function registry is central to the operation of XaoS, including both the User Interface and processing of position and animation files.  However, its rigid structure is the primary limiting factor in implementing more advanced user interfaces, so its use in the UI may eventually it may be phased out eventually.  However this must be done carefully in order to maintain backwards compatibility with XaoS position and animation files, since the registry controls both the UI menus and the scripting language used by the files.*
 
 XaoS has an ui helper library, which provides functionality used by the
 user interface. All its useful functions are registered into a central
@@ -1899,6 +1891,14 @@ static menudialog uih_viewdialog[] =
     **menu\_available** *(menuitem \*item, char \*root);*  
     Check whether an item is available as one of the entries of root (or
     it’s submenus)
+
+### Future Plans
+
+The function registry is currently central to the operation of XaoS, including both the User Interface and processing of position and animation files.  However, its rigid structure is the primary limiting factor in implementing more advanced user interfaces. Its use in the UI may eventually it may be phased out entirely.  It may be retained in vestigial form in order to maintain backwards compatibility with XaoS position and animation files, since the registry controls both the UI menus and the scripting language used by the files.
+
+Writing a QObject-based wrapper for the UI helper library would be the preferred way to implement more advanced UI features since this would allow it to send and receive signals from the Qt based UI.  The QObject wrapper could also be used to provide JavaScript scripting capability for all XaoS functionality, and JavaScript could eventually replace the XaoS scripting language as the primary animation format, while position files could be reimplemented as JSON.
+
+---------
 
 
 -----
