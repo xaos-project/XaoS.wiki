@@ -1418,7 +1418,7 @@ SFFE is an easy to extend math parser, that is able to efficiently evaluate math
 
 Here are some notes and details on how it is built.
 
-### Basic assumptions
+### Design Goals
 
 The first step was to create a simple math parser for real numbers. Keeping in mind, that it has to be fast and will be used only for function evaluation I made these basic assumptions:
 
@@ -1429,7 +1429,7 @@ The first step was to create a simple math parser for real numbers. Keeping in m
 - easy to extend
 - make it fast
 
-### More assumptions
+### Design
 
 The basic task is to transform a math expression `x * sin( 2 * x / y )` into corresponding stack notation (prefix or reverse Polish notation).
 
