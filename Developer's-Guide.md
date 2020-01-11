@@ -1444,25 +1444,25 @@ Formulas can use both basic C operations and some convenience macros
 (c_mul, c_pow3, etc.), which are defined in `include/cmplx.h`.
 
 After defining the macros, you must put the description of your formula at
-the end of the structure named `formulas`. You can make it similar to the
-existing formula descriptions. The fields defined for each fractal are
-as follows:
+the end of the structure named `formulas` (just before the last entry for
+user defined formulas. You can make it similar to the existing formula 
+descriptions. The fields defined for each fractal are as follows:
 
-1. FORMULAMAGIC
-2. CALC function (default calculation function)
-3. PERI function (calculation with periodicity checking)
-4. SCALC function (calculation with smooth palette)
-5. SPERI function (smooth palette and periodicity checking)
-6. JULIA function (calculation in julia mode)
-7. {"Name of Mandelbrot", "Name of Julia"}
-8. "short name"
-9. Default position: {x_translate, y_translate, ?, scale}
-10. hassymmetry (0 or 1)
-11. isMandelbrot (or Julia, at startup)
-12. pre -- real part of Julia seed
-13. pim -- imag part of Julia seed
-14. {{}, {}... } structures about the symmetries of the outcoloring modes}
-15. {{}, {}... } structures about the symmetries of the incoloring modes}
+ 1. FORMULAMAGIC
+ 2. CALC function (default calculation function)
+ 3. PERI function (calculation with periodicity checking)
+ 4. SCALC function (calculation with smooth palette)
+ 5. SPERI function (smooth palette and periodicity checking)
+ 6. JULIA function (calculation in julia mode)
+ 7. {"Name of Mandelbrot", "Name of Julia"}
+ 8. "short name"
+ 9. Default position: {x_translate, y_translate, ?, scale}
+ 10. hassymmetry (0 or 1)
+ 11. isMandelbrot (or Julia, at startup)
+ 12. pre -- real part of Julia seed
+ 13. pim -- imag part of Julia seed
+ 14. {{}, {}... } structures about the symmetries of the outcoloring modes}
+ 15. {{}, {}... } structures about the symmetries of the incoloring modes}
 
 These format of the symmetry information is:
 
