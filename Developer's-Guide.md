@@ -1525,16 +1525,19 @@ Parse debug trace
 |-----------------------------------------
 ```
 
-### Problems
+### Problems and Alternatives
 
-SFFE frequently crashes on bad input and always crashes when using multiple threads.  The former could be fixed by some dedicated debugging, and the latter could be fixed by introducing a separate SFFE evaluator for each thread. 
+Error detection by the parser is in serious need of improvement. It is easy to crash XaoS by giving the parser bad input.  The parser should reject bad input instead of trying to interpret too many corner cases. The use of `;` to separate function parameters rather than `,` is unexpected and the  `{re;im}` notation for complex numbers is also strange.  Fixing these issues is a high priority.
 
-Due to the number of crashes and lack of continued involvement from Mateusz, replacing this with another formula evaluation library is a possibility.  
+Until recently, SFFE crashed immediately when multithreading was enabled because the evaluation function is not thread safe.  However, this has been solved by creating a thread local interpreter for each thread and adding code to set the formula on each of the thread local interpreters.
 
-Potential candidates include [ExprTk](https://github.com/ArashPartow/exprtk) .  ExprTk performs significantly better than other formula evaluation libraries on benchmarks, but it does not natively support complex math, so using it with XaoS would require adding more features.  It is also a very large library that increases the code size of XaoS considerably. 
- Initial experiments [were done](https://github.com/xaos-project/XaoS/commit/605b7dded7f3785252f65cc31345fa963473682a) but were rolled back due to the amount of additional effort required.
+Due to the number of crashes and lack of continued involvement from Mateusz, replacing this with another formula evaluation library has been considered.  
 
-Another possible candidate is [muParserX](https://github.com/beltoforion/muparserx), which supports complex math but it is considerably slower than other formula evaluation libraries. One possibility for speeding up muParserX is the [AsmJit](https://github.com/asmjit/asmjit) library which provides a C++ interface to JIT assembly on x86(-64) and ARM platfroms.  This has been done in the related muParserSSE library, but that library doesn't support complex math, and it uses SSE, which would limit calculations to 64-bit double precision.
+[ExprTk](https://github.com/ArashPartow/exprtk) would be a potential candidate.  It performs significantly better than most other formula evaluation libraries on [benchmarks](https://github.com/ArashPartow/math-parser-benchmark-project/blob/master/readme.md), but it is extremely complex with over 30K lines of code (more than the entire XaoS codebase). It increases XaoS's compiled size from under 1MB to over 6MB.  It has problems compiling on Windows due to the fact that all 30K lines are in a single header, which exceeds the maximum allowable segment size. Finally it does not natively support complex math. Initial experiments [were done](https://github.com/xaos-project/XaoS/commit/605b7dded7f3785252f65cc31345fa963473682a) to add complex number support and integrate it with XaoS, to the point that it could be used to render a Mandelbrot set (using z*z+c as the formula).  It seemed to be somewhat, but not markedly faster than SFFE based on entirely unscientific measurements. However, the changes were rolled back, primarily due to code size, but also due to the additional effort required to fully support complex numbers.
+
+The other possible candidate is [muParserX](https://github.com/beltoforion/muparserx), which supports complex math already, but it is considerably slower than other formula evaluation libraries on the benchmarks and would likely be significantly slower than SFFE.
+
+[AsmJit](https://github.com/asmjit/asmjit) is a library which provides a C++ interface to JIT assembly on x86(-64) and ARM platforms.  It is used by muParserSSE (a sister project to muParserX), but muParserSSE doesn't support complex math or precision greater than 64-bit doubles.  However, it's possible AsmJit might eventually be used to improve the performance of SFFE.
 
 ---------
 
