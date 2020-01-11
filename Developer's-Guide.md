@@ -872,8 +872,15 @@ while(1)
   else tl_sleep(time);
 }
 ```
+### Future Plans
 
------
+The platform dependent portions of this library have been reimplemented using the C++ std::chrono library so different APIs are no longer necessary on different platforms.  It should be possible to use Qt Timers directly in the GUI portions of the code instead of this library. 
+
+The library is also used by lower-level code in XaoS, where several bugs have been observed. First, the frame time calculation doesn't seem very accurate, so that zooming motion becomes jerky when rendering gets behind.  Any frame rate drop below 60Hz on a modern LCD monitor will result in noticeable stutter. Also, the emulation of animation timers during animation rendering does not seem very accurate. When a morphview is executed during a render, it will go slightly faster than an actual zoom, and when a new animateview command is reached, the view will jump back several frames since the rendering got ahead of the location that was expected.
+
+To alleviate these bugs, additional work will be needed. Whether we fix this library or rewrite the animation recording and rendering code in terms of std::chrono remains to be seen.
+
+------
 
 ## Palettes and Images
 
