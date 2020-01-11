@@ -1479,6 +1479,15 @@ The next two entries are like `{... 2, sym6} {... 2, sym8}` or `{... 6, sym16}`
 new images in Mandelbrot or Julia mode, respectively.  Also, there is a special
 `SFFE_FRACTAL` flag that is only used for the user defined formula (last entry).
 
+### Future Plans
+
+This file is one of the more egregious cases of preprocessor abuse in XaoS, and that's saying something.
+The repeated inclusion of `docalc.h` could possibly be replaced by C++ templates, with templates
+defined on the functions in `docalc.h` referencing inline methods defined in a formula class 
+corresponding to the current macros.  This is assuming we could guarantee that the compiler would
+inline the functions defined in the formula class.  If there is a better way to do this, I invite
+the C++ experts to tell me.
+
 -------
 
 ## User-Defined Formulae
