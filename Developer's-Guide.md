@@ -884,8 +884,6 @@ To alleviate these bugs, additional work will be needed. Whether we fix this lib
 
 ## Palettes and Images
 
-**Note**: *the emphasis on multiple bit depths by this library is outdated when even a limited platform like the Raspberry Pi supports truecolor visuals.  Now that the code is compiling as C++, it would be possible to use templates for much of what is done by preprocessor abuse now.  Code could be simplified further by removing support for unneeded bit depths. However, 256 color support needs to remain for the palette emulation and color cycling, and the edge detection and 3D filters seem to support only 16-bit images. It should be possible to update them to support truecolor though. In addition, the grlib library provides many graphics primitives such as line drawing that can be done better using the Qt QImage and QPainter classes.  The text rendering has already been replaced by native Qt rendering to support TrueType fonts and non-Latin scripts.  Further reimplmentation of drawing primitives using Qt and adding more advanced primitives is a future goal.*
-
 The aim of the palette library is to provide a relatively abstract 
 interface to the various visuals, and hide differences in the hardware 
 and driver implementations. Fixed color, pseudocolor, grayscale and 
@@ -925,6 +923,12 @@ used for 1bit bitmaps).
 ### Future Plans
 
 The platform dependent portions of this library have been reimplemented using the C++ std::chrono library so that different APIs no longer have to be used on each platform.  It should be possible to use Qt Timers directly in the GUI portions of the code instead of this library. However, the library is also used by lower-level code in XaoS.  There are some issues with timing, where the UI stutters because the time to calculate the frame is not calculated accurately, so the frame rate drops.  On a modern monitor, any time the frame rate drop below 60 fps, stuttering will be visible.  Also, there are issues with the rendering library, where a morphview on the emulated timer does not exactly match the time measured during a real zoom, so when the view is reset due to mouse movement, the animation jumps back several frames.
+
+### Future Plans
+
+The emphasis on multiple bit depths by this library is outdated when even a limited platform like the Raspberry Pi supports truecolor visuals.  Now that the code is compiling as C++, it would be possible to use templates for much of what is done by preprocessor abuse now.  Code could be simplified further by removing support for unneeded bit depths. However, 256 color support needs to remain for the palette emulation and color cycling, and the edge detection and 3D filters seem to support only 16-bit images. It should be possible to update them to support truecolor though. 
+
+In addition, the grlib library provides many graphics primitives such as line drawing that can be done better using the Qt QImage and QPainter classes.  The text rendering has already been replaced by native Qt rendering to support TrueType fonts and non-Latin scripts.  Further reimplmentation of drawing primitives using Qt and adding more advanced primitives is a future goal.*
 -----
 
 ## Filters
