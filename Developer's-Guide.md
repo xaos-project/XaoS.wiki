@@ -1415,19 +1415,10 @@ contains the generic calculation routines that are customized for each individua
 formula. Calculation is governed by the fractal context, which contains information 
 like the current formula, the seed (for julia sets), the palette, and so on.
 
-IN `formulas.cpp`, you will find some lines containing macros starting with 
+In `formulas.cpp`, you will find some lines containing macros starting with `#define VARIABLES`
+or similar, and ending with `#include "docalc.h"`.
 
-```
-#define VARIABLES
-```
-
-or something similar, and ending with
-
-```
-#include "docalc.c"
-```
-
-Every time the file is included, it generates a different set of functions.
+Every time `docalc.h` is included, it generates a different set of functions.
 It depends upon how the preceeding macros are defined.  Following is a
 brief description of how formulas are defined in the macros.
 
