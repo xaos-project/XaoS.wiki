@@ -1631,16 +1631,9 @@ registry. This registry is used to generate menus and dialogs as well as
 command line options or scripting language; so it is a very significant
 thing in XaoS design.
 
-This is not just useful for those who want to hack XaoS ui-helper layer,
-but also for authors of drivers, who can use this to add new driver
-dependent functions into XaoS’s menu. The external user interface is
-also based on the registry. The main idea behind external user
-interfaces[<sup>1</sup>](#FOOT1) is this: XaoS transfers its registry to
-the interface (using asimple description language). The user interface
-starts XaoS in its window and builds menus and dialogs based on the
-registry. Then, once user selects some function, the user interface
-creates a command in XaoS’ scripting language and sends it back to XaoS’
-engine.
+This is not just useful for those who want to hack XaoS ui-helper layer
+itself, but also for developers who want to work on the user interface, 
+who will use these functions to interface with XaoS inner layers. 
 
 Knowledge of this part is thus essential for many developers. Please pay
 attention. :)
