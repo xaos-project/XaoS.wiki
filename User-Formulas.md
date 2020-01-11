@@ -1,7 +1,7 @@
 XaoS supports entering your own custom formulas:
 
 1. Select **User formula** from the **Fractal menu** to define a custom fractal formula. 
-2. (Optional) Select **User initialization** to change the sequence starting point *z0*. By default *z0* is set to 0. 
+2. (Optional) Select **User initialization** to calculate a different starting point *z0* for each pixel. By default *z0* is set to 0. 
 
 User formulas should be interpreted as functions in the form *Z(n+1) = formula (Z(n), Z(n-1), C)*. Here *Z(0)* is the same as *z0* above.
 
