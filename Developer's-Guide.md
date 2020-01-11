@@ -799,12 +799,11 @@ to emulate fixed framerates (for animation rendering) or suchlike.
     Return time since last call of tl\_reset\_timer or last activation
     of handler.
 
-Function: *void*
-**tl\_set\_interval** *(tl\_timer \*timer, int interval);*
+  - Function: *void*
+    **tl\_set\_interval** *(tl\_timer \*timer, int interval);*
 
-Function: *void*
-**tl\_set\_handler** *(tl\_timer \*timer, void (\*handler) (void
-\*),void \*userdata);*
+  - Function: *void*
+    **tl\_set\_handler** *(tl\_timer \*timer, void (\*handler) (void \*), void \*userdata);*
 
   - Function: *void*
     **tl\_set\_multihandler** *(tl\_timer \*timer, void (\*handler)
@@ -816,8 +815,8 @@ Function: *void*
     **tl\_add\_timer** *(tl\_group \*group, tl\_timer \*timer)*  
     Add timer to given group. A timer should be in only one group.
 
-Function: *void*
-**tl\_stop\_timer** *(tl\_timer \*timer)*
+  - Function: *void*
+    **tl\_stop\_timer** *(tl\_timer \*timer)*
 
   - Function: *void*
     **tl\_resume\_timer** *(tl\_timer \*timer)*  
