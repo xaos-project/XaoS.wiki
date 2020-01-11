@@ -900,7 +900,7 @@ dialogs, while the rest of the palette is under the control of different
 parts of XaoS.
 
 This library also contains a set of functions to allocate different
-palettes used by other parts of XaOS. I expected that different parts of
+palettes used by other parts of XaoS. I expected that different parts of
 XaoS could share the same palette. This hasn’t happened yet, but the
 functions are kept here just in case.
 
