@@ -1414,7 +1414,7 @@ modes are also available here.
 
 User defined formulae are provided by the [SFFE](https://github.com/malczak/sffe) library by Mateusz Malczak.  Syntax for user formulas is [documented here](https://github.com/xaos-project/XaoS/wiki/User-Formulas). The following implementation details were taken from [Mateusz's blog](https://malczak.info/blog/math-parser/).
 
-SFFE is an easy to extend math parser, that is able to efficiently evaluate math formulas in complex number space. It also includes two complex number arithmetic implementations - nasm fpu (for x86) and GSL.
+SFFE is an easy to extend math parser, that is able to efficiently evaluate math formulas in complex number space. 
 
 Here are some notes and details on how it is built.
 
