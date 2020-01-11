@@ -539,8 +539,6 @@ changes of direction.
 
 ## Threads
 
-**Note**: *Some of the mulithreading code in XaoS is buggy (notably boundary trace). It was written before multi-core systems were common and I don't think it was tested on a real multicore system. This thread library is a thin wrapper around pthreads.  Rewriting multithreaded code in OpenMP might make the threaded code easier to understand and potentially alleviate some of the bugs.*
-
 Since version 3.0 XaoS supports SMP. This is done using threads. Most of
 XaoS routines should be threaded easily — for example `moveoldpoints`
 just divides image into *n* equal parts and each part is computed by one
@@ -685,13 +683,14 @@ Function: *void* **xth\_lock**
     **xth\_wakeall** *(int n)*  
     Similar to wakeup but wake up all threads.
 
+### Future Plans
+
+Some of the mulithreading code in XaoS is buggy (notably, multithreaded boundary trace deadlocks). It was written before multi-core systems were common and I don't know if it was tested on a real multicore system. This thread library is a thin wrapper around pthreads. The existing code can be fixed, or rewriting multithreaded code in OpenMP might make the threaded code easier to understand and potentially alleviate some of the bugs.
 
 -----
 
 
 ## Timers
-
-**Note**: *the platform dependent portions of this library have been reimplemented using the C++ std::chrono library.  It should be possible to use Qt Timers directly in the GUI portions of the code instead of this library. However, the library is also used by lower-level code in XaoS. The API for this library is somewhat unique and it works, so replacing it isn't a high priority.*
 
 The timer library operates with *timers*. They should be created, you
 can measure time since last reset, pause them or set *handler* and
@@ -916,11 +915,12 @@ The last significant information the image structure holds is of course
 the bpp depth. It is counted in bytes, and ranges from 0–4 (where 0 is
 used for 1bit bitmaps).
 
+### Future Plans
+
+The platform dependent portions of this library have been reimplemented using the C++ std::chrono library so that different APIs no longer have to be used on each platform.  It should be possible to use Qt Timers directly in the GUI portions of the code instead of this library. However, the library is also used by lower-level code in XaoS.  There are some issues with timing, where the UI stutters because the time to calculate the frame is not calculated accurately, so the frame rate drops.  On a modern monitor, any time the frame rate drop below 60 fps, stuttering will be visible.  Also, there are issues with the rendering library, where a morphview on the emulated timer does not exactly match the time measured during a real zoom, so when the view is reset due to mouse movement, the animation jumps back several frames.
 -----
 
 ## Filters
-
-**Note**: *The filter system is integral to the core of the XaoS engine.  I don't anticipate that much of this code will be replaced, but it could be refactored into C++ object oriented code.  The underlying C code is already fairly object oriented so it is a natural fit.  Also, certain portions of the code could benefit from template instantiation to avoid the preprocessor abuse currently used to provide generic code.*
 
 This is a brief description of the filter system used internally by
 XaoS. Filters in XaoS provide an object oriented interface to every part
@@ -1375,7 +1375,6 @@ static void convertdown(struct filter *f,int *x,int *y)
 }
 ```
 
-
 ### Filter removal
 
 Before the filter is removed from the queue, the `removefilter` function
@@ -1392,8 +1391,12 @@ edit `src/ui-hlp/ui_helper.c`, add the filter to the uih\_filters
 structure, and increase uih\_nfilters. Note that the order of filters in
 uih\_filter defines the order of the filters in the filter queue.
 
---------
 
+### Future Plans
+
+The filter system is integral to the core of the XaoS engine.  I don't anticipate that much of this code will be replaced, but it could be refactored into C++ object oriented code.  The underlying C code is already fairly object oriented so it is a natural fit.  Also, certain portions of the code could benefit from template instantiation to avoid the preprocessor abuse currently used to provide generic code.
+
+--------
 
 ## Fractal Formulae
 
