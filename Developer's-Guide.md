@@ -1977,7 +1977,7 @@ Writing a QObject-based wrapper for the UI helper library would be the preferred
 
 ## User Interface
 
-The [user interface](https://github.com/xaos-project/XaoS/tree/master/src/ui) is implemented using Qt.  The [main.cpp](https://github.com/xaos-project/XaoS/blob/master/src/ui/main.cpp) file contains the entry point to XaoS, which initializes various subsystems, processes command line arguments, and instantiates a [MainWindow](https://github.com/xaos-project/XaoS/blob/master/src/ui/mainwindow.cpp), which presents the primary UI for XaoS.  Many of the methods in MainWindow encapsulate the [ui-hlp](https://github.com/xaos-project/XaoS/tree/master/src/ui-hlp) library, which the function registry, file handling, and animation processing on top of the XaoS engine. The `ui-hlp` library is a natural first stop for further integration with the Qt UI, but thus far integration has been limited.
+The [user interface](https://github.com/xaos-project/XaoS/tree/master/src/ui), located in the `ui` directory is implemented using Qt.  The [main.cpp](https://github.com/xaos-project/XaoS/blob/master/src/ui/main.cpp) file contains the entry point to XaoS, which initializes various subsystems, processes command line arguments, and instantiates a [MainWindow](https://github.com/xaos-project/XaoS/blob/master/src/ui/mainwindow.cpp), which presents the primary UI for XaoS.  Many of the methods in MainWindow encapsulate the [ui-hlp](https://github.com/xaos-project/XaoS/tree/master/src/ui-hlp) library, which the function registry, file handling, and animation processing on top of the XaoS engine. 
 
 What follows is a somewhat simplified explanation of how to instantiate and initialize a `ui-hlp` context from a user interface.  For more detailed implementation details, refer to the methods in MainWindow.
 
@@ -2123,3 +2123,17 @@ One user of this library is the ugly interface code in XaoS; see the
 `src/ui` directory. Another, much simpler user is `src/ui-hlp/render.c`,
 which does animation rendering.
 
+### Future Plans
+
+Future plans for the User Interface are closely intertwined with plans for encapsulating the interface for the UI helper library (see above). Some specific features I would like to add, which are impaired by the current function registry include:
+
+- Ability to save favorites for later recall:
+  - Favorite palettes
+  - Favorite user formulas
+  - Favorite locations (bookmarks)
+- Customizable keyboard shortcuts (ability to assign any key to any action)
+- Gradient editing and ability to save and load Fractint map files or GIMP gradients
+- Simplified and improved rendering of images and animations in a separate window
+- JavaScript wrapper for XaoS functions
+- Blockly or scratch-like animation scripting
+- Customizable preferences which save automatically independent of xpf files
