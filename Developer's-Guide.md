@@ -539,12 +539,13 @@ changes of direction.
 
 ## Threads
 
-Since version 3.0 XaoS supports SMP. This is done using threads. Most of
+Since version 3.0, XaoS has supported multithreading. Most of
 XaoS routines should be threaded easily — for example `moveoldpoints`
 just divides image into *n* equal parts and each part is computed by one
 processor. The only unthreaded part is the realloc table calculation
-routines. I don’t see any way to paralellize it except for calculating
+routines. I don’t see any way to parallelize it except for calculating
 both *x* and *y* approximations simultaneously (using two processors).
+
 Another interesting algorithm to parallelize is boundary trace; see the
 comments in `src/engine/btrace.c` for discussion of the current
 implementation. The only problem I see in the current implementation is
@@ -685,7 +686,7 @@ Function: *void* **xth\_lock**
 
 ### Future Plans
 
-Some of the mulithreading code in XaoS is buggy (notably, multithreaded boundary trace deadlocks). It was written before multi-core systems were common and I don't know if it was tested on a real multicore system. This thread library is a thin wrapper around pthreads. The existing code can be fixed, or rewriting multithreaded code in OpenMP might make the threaded code easier to understand and potentially alleviate some of the bugs.
+Some of the mulithreading code in XaoS is buggy (notably, multithreaded boundary trace deadlocks). It was written before multi-core systems were common and I don't know if it was originally tested on a real multicore system where race conditions would have been evident. The thread library is a thin wrapper around pthreads. The existing code can be fixed, but rewriting multithreaded code in OpenMP might make the threaded code easier to understand and potentially reduce surface area for bugs.
 
 -----
 
