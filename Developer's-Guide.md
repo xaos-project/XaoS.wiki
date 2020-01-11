@@ -693,11 +693,10 @@ Some of the mulithreading code in XaoS is buggy (notably, multithreaded boundary
 
 ## Timers
 
-The timer library operates with *timers*. They should be created, you
-can measure time since last reset, pause them or set *handler* and
-*interval*. But handler is not yet activated at the given interval.
-Since timer library is not asynchronous, you must activate them
-yourself.
+Timers allow you to measure time since last reset, pause them or set
+*handlers* and *intervals*. In the current implementation, handlers are
+not yet activated at the given interval. Since timer library is not
+asynchronous, you must activate them yourself.
 
 For activating *groups* are used. You should process a group at some
 place in your program, whereupon all timers in the group are checked and
