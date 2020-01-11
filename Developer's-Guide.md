@@ -878,9 +878,7 @@ while(1)
 
 ## Palettes and Images
 
-**Note**: *the emphasis on multiple bit depths by this library is outdated when even a limited platform like the Raspberry Pi supports truecolor visuals.  Now that the code is compiling as C++, it would be possible to use templates for much of what is done by preprocessor abuse now.  Code could be simplified further by removing support for unneeded bit depths. However, 256 color support needs to remain for the palette emulation and color cycling, and the edge detection and 3D filters seem to support only 16-bit images. It should be possible to update them to support truecolor though.
-
-In addition, the grlib library provides many graphics primitives such as line drawing that can be done better using the Qt QImage and QPainter classes.  The text rendering has already been replaced by native Qt rendering to support TrueType fonts and non-Latin scripts.  Further reimplmentation of drawing primitives using Qt and adding more advanced primitives is a future goal.*
+**Note**: *the emphasis on multiple bit depths by this library is outdated when even a limited platform like the Raspberry Pi supports truecolor visuals.  Now that the code is compiling as C++, it would be possible to use templates for much of what is done by preprocessor abuse now.  Code could be simplified further by removing support for unneeded bit depths. However, 256 color support needs to remain for the palette emulation and color cycling, and the edge detection and 3D filters seem to support only 16-bit images. It should be possible to update them to support truecolor though. In addition, the grlib library provides many graphics primitives such as line drawing that can be done better using the Qt QImage and QPainter classes.  The text rendering has already been replaced by native Qt rendering to support TrueType fonts and non-Latin scripts.  Further reimplmentation of drawing primitives using Qt and adding more advanced primitives is a future goal.*
 
 The aim of the palette library is to provide a relatively abstract 
 interface to the various visuals, and hide differences in the hardware 
