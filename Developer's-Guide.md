@@ -2133,3 +2133,4 @@ Future plans for the User Interface are closely intertwined with plans for encap
 - JavaScript wrapper for XaoS functions
 - Blockly or scratch-like animation scripting
 - Customizable preferences which save automatically independent of xpf files
+- Ability to preview different fractal formulae, coloring modes, and palettes using thumbnails
