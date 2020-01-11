@@ -1540,7 +1540,7 @@ Parse debug trace
 |-----------------------------------------
 ```
 
-### Problems and Alternatives
+### Future Plans
 
 Error detection by the parser is in serious need of improvement. It is easy to crash XaoS by giving the parser bad input.  The parser should reject bad input instead of trying to interpret too many corner cases. The use of `;` to separate function parameters rather than `,` is unexpected and the  `{re;im}` notation for complex numbers is also strange.  Fixing these issues is a high priority.
 
