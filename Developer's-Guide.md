@@ -462,7 +462,7 @@ iterations are restored and the last 8 iterations are recalculated
 slowly to get exact values. This especially helps on the Pentium, where
 conditionals in floating point code are slow.
 
-Another stuff is periodicity checking. XaoS has loops with and without
+Another optimization is periodicity checking. XaoS has loops with and without
 periodicity checks. In most cases it uses the no-periodicity-checking
 version. The periodicity check version is used just in the case where
 some inside-set pixel has been found during the solid guessing phase.
@@ -576,8 +576,7 @@ It has the following variables:
 
 It provides the following functions:
 
-  - Function: *void* **xth\_init**
-    *(int threads)*  
+  - Function: *void* **xth\_init** *(int threads)*  
     This function initializes the threading library (starts threads,
     sets ethread to `1` and nthreads to n. threads parameter should be
     set to 0 for auto-detection, or to the number of threads the user
@@ -592,14 +591,12 @@ It provides the following functions:
     threads can’t use any functions from the xthread library.
 
 
-  - Function: *void*
-    **xth\_uninit** *(void)*  
+  - Function: *void* **xth\_uninit** *(void)*  
     This function un-initializes the thread library — kills child
     threads and sets ethread to 0 and nthreads to 1.
 
 
-  - Function: *void*
-    **xth\_function** *(xfunction \*function, void \*data, int range)*  
+  - Function: *void* **xth\_function** *(xfunction \*function, void \*data, int range)*  
     This function is used when the engine wants to perform some
     operation on the image in parallel. It is expected to wait until all
     threads are ready, then start function on all threads, including the
@@ -619,16 +616,14 @@ It provides the following functions:
     This function is called approx. 5–10 times per frame.
 
 
-  - Function: *void* **xth\_sync**
-    *(void)*  
+  - Function: *void* **xth\_sync** *(void)*  
     This function waits until all threads are ready for the next order
     from the main task.
     
     This function is called approx 5–10 times per frame.
 
 
-  - Function: *void*
-    **xth\_bgjob** *(xfunction \*function, void \*data)*  
+  - Function: *void* **xth\_bgjob** *(xfunction \*function, void \*data)*  
     This function is expected to behave as follows: if there are any
     threads waiting for orders, ask one of them to call function with
     similar conventions as in `xth_function` except that the range
@@ -638,18 +633,15 @@ It provides the following functions:
     This function is called once per frame.
 
 
-  - Function: *void*
-    **xth\_nthread** *(struct taskinfo \*s)*  
+  - Function: *void* **xth\_nthread** *(struct taskinfo \*s)*  
     This function should be used to determine the current thread number.
     Do not use `taskinfo->n` instead, since if threads are disabled this
     will be defined to 0 to allow the optimizer to perform better
     optimizations. This function can be called by all threads.
 
-Function: *void* **xth\_lock**
-*(int n)*
+  - Function: *void* **xth\_lock** *(int n)*
 
-  - Function: *void*
-    **xth\_unlock** *(int n)*  
+  - Function: *void* **xth\_unlock** *(int n)*  
     Lock/unlock lock number n. At least `MAXSEMAPHORS` locks must be
     available.     
     Note that locks are used for very short fragments of code, so they
@@ -659,8 +651,7 @@ Function: *void* **xth\_lock**
     calculation of a new image.
 
 
-  - Function: *void*
-    **xth\_sleep** *(int n, int l)*  
+  - Function: *void* **xth\_sleep** *(int n, int l)*  
     Expected to atomically unlock lock l and sleep in queue n. At least
     `MAXCONDS` queues must be available. After the function is woken up,
     lock l again. This mechanism is used by the new image calculation
@@ -668,8 +659,7 @@ Function: *void* **xth\_lock**
     should be called once or twice.
 
 
-  - Function: *void*
-    **xth\_wakeup** *(int n)*  
+  - Function: *void* **xth\_wakeup** *(int n)*  
     Wake up some thread from queue n. The lock used by sleep calls is
     locked in this case. The function should wake up all threads if a
     single-thread awaken is not supported by the host API.
@@ -680,8 +670,7 @@ Function: *void* **xth\_lock**
     happens rarely at two or eight threads in my tests.
 
 
-  - Function: *void*
-    **xth\_wakeall** *(int n)*  
+  - Function: *void* **xth\_wakeall** *(int n)*  
     Similar to wakeup but wake up all threads.
 
 ### Future Plans
@@ -743,33 +732,28 @@ to emulate fixed framerates (for animation rendering) or suchlike.
 
 ### Time functions
 
-  - Function: *void*
-    **tl\_update\_time** *(void)*  
+  - Function: *void* **tl\_update\_time** *(void)*  
     Update time used by timerlib. This must be called at least once in
     the main loop otherwise time will not flow. See above.
 
 
-  - Function: *void* **tl\_sleep**
-    *(int time)*  
+  - Function: *void* **tl\_sleep** *(int time)*  
     Sleep for the given time. Similar to `usleep` in
     <span class="small">POSIX</span>.
 
 
 ### Group functions
 
-  - Function:
-    *tl\_group\** **tl\_create\_group** *(void)*  
+  - Function: *tl\_group\** **tl\_create\_group** *(void)*  
     Allocate and initialize the group header. Returns `NULL` when
     `malloc` fails.
 
 
-  - Function: *void*
-    **tl\_free\_group** *(tl\_group \*group)*  
+  - Function: *void* **tl\_free\_group** *(tl\_group \*group)*  
     Free memory storage used by group structure.
 
 
-  - Function: *int*
-    **tl\_process\_group** *(tl\_group \*group, int \*activated)*  
+  - Function: *int* **tl\_process\_group** *(tl\_group \*group, int \*activated)*  
     Process timers in `group` and activate their handlers. Returns time
     until next invocation; the main loop should sleep for that long. The
     activated parameter is either `NULL`, or a pointer to a variable
@@ -778,84 +762,67 @@ to emulate fixed framerates (for animation rendering) or suchlike.
 
 ### Timer functions
 
-  - Function:
-    *tl\_timer\** **tl\_create\_timer** *(void)*  
+  - Function: *tl\_timer\** **tl\_create\_timer** *(void)*  
     Create timer structure.
 
 
-  - Function: *void*
-    **tl\_free\_timer** *(tl\_timer \*timer)*  
+  - Function: *void* **tl\_free\_timer** *(tl\_timer \*timer)*  
     Free memory storage used by timer structure.
 
 
-  - Function: *void*
-    **tl\_reset\_timer** *(tl\_timer \*timer);*  
+  - Function: *void* **tl\_reset\_timer** *(tl\_timer \*timer);*  
     Reset timer to current time (the time of last actication of
     `tl_update_time`).
 
 
-  - Function: *int*
-    **tl\_lookup\_timer** *(tl\_timer \*timer);*  
+  - Function: *int* **tl\_lookup\_timer** *(tl\_timer \*timer);*  
     Return time since last call of tl\_reset\_timer or last activation
     of handler.
 
-  - Function: *void*
-    **tl\_set\_interval** *(tl\_timer \*timer, int interval);*
+  - Function: *void* **tl\_set\_interval** *(tl\_timer \*timer, int interval);*
 
-  - Function: *void*
-    **tl\_set\_handler** *(tl\_timer \*timer, void (\*handler) (void \*), void \*userdata);*
+  - Function: *void* **tl\_set\_handler** *(tl\_timer \*timer, void (\*handler) (void \*), void \*userdata);*
 
-  - Function: *void*
-    **tl\_set\_multihandler** *(tl\_timer \*timer, void (\*handler)
+  - Function: *void* **tl\_set\_multihandler** *(tl\_timer \*timer, void (\*handler)
     (void \*,int),void \*userdata);*  
     Handler, multihandler and interval control functions
 
 
-  - Function: *void*
-    **tl\_add\_timer** *(tl\_group \*group, tl\_timer \*timer)*  
+  - Function: *void* **tl\_add\_timer** *(tl\_group \*group, tl\_timer \*timer)*  
     Add timer to given group. A timer should be in only one group.
 
-  - Function: *void*
-    **tl\_stop\_timer** *(tl\_timer \*timer)*
+  - Function: *void* **tl\_stop\_timer** *(tl\_timer \*timer)*
 
-  - Function: *void*
-    **tl\_resume\_timer** *(tl\_timer \*timer)*  
+  - Function: *void* **tl\_resume\_timer** *(tl\_timer \*timer)*  
     Stop and resume timer.
 
 
-  - Function: *void*
-    **tl\_slowdown\_timer** *(tl\_timer \*timer,int time)*  
+  - Function: *void* **tl\_slowdown\_timer** *(tl\_timer \*timer,int time)*  
     The time in the timer is moved back to the given time.
 
 
 ### Emulator functions
 
-  - Function: *struct*
-    **timeemulator** *\*tl\_create\_emulator (void);*  
+  - Function: *struct* **timeemulator** *\*tl\_create\_emulator (void);*  
     This function creates new a emulator — you need to create one first
     before emulating.
 
 
-  - Function: *void*
-    **tl\_free\_emulator** *(struct timeemulator \*t);*  
+  - Function: *void* **tl\_free\_emulator** *(struct timeemulator \*t);*  
     Destroy emulator’s data.
 
 
-  - Function: *void*
-    **tl\_elpased** *(struct timeemulator \*t, int elpased);*  
+  - Function: *void* **tl\_elpased** *(struct timeemulator \*t, int elpased);*  
     Move emulated time.
 
 
-  - Function: *void*
-    **tl\_emulate\_timer** *(struct timer \*t, struct timeemulator
-    \*e);*  
+  - Function: *void* **tl\_emulate\_timer** *(struct timer \*t, struct timeemulator \*e);*  
     Set timer to the emulated mode; the passage of time is now
     controlled by the emulator e. All other behavior of timer keeps
     unchanged.
 
 
-  - Function: *void*
-    **tl\_unemulate\_timer** *(struct timer \*t);*  
+  - Function: *void* **tl\_unemulate\_timer** *(struct timer \*t);*  
     Disable emulated mode for the timer.
 
 
@@ -1025,8 +992,7 @@ Although this structure seems to be long and complex, most of the fields
 are currently unused, and the rest of them are filled out automatically
 by a helper function:
 
-  - Function: *struct filter \**
-    **createfilter** *(struct filteraction \*fa);*  
+  - Function: *struct filter \** **createfilter** *(struct filteraction \*fa);*  
     This function should be used to do the dirty work of instance
     creation and fill out the filter structure. The only possibly
     interesting field is data, a pointer reserved for the filter’s
@@ -1195,8 +1161,7 @@ mask of the following constants:
 
 Inheritance is carried out using these functions:
 
-  - Function: *void* **inhermisc**
-    *(struct filter \*f,struct initdata \*i);*  
+  - Function: *void* **inhermisc** *(struct filter \*f,struct initdata \*i);*  
     This function sets fields in the filter structure like fractalc or
     wait\_func. Inheritance of images is quite complex, since the new
     image needs to be prepared for the child filter. In order to save
@@ -1206,8 +1171,7 @@ Inheritance is carried out using these functions:
     to reuse the image where possible:
 
 
-  - Function: *int* **inherimage**
-    *(struct filter \*f,struct initdata \*data, int flags, int width,
+  - Function: *int* **inherimage** *(struct filter \*f,struct initdata \*data, int flags, int width,
     int height, struct palette \*palette, float pixelwidth, float
     pixelheight)*   
     You should call this function in your `initialize` pass. It fills
@@ -1280,8 +1244,7 @@ does nothing.
 
 The calculation is done using the `doit` function:
 
-  - Function:
-    *int* **(\*doit)(struct** *filter \*f,int flags,int time)*  
+  - Function: *int* **(\*doit)(struct** *filter \*f,int flags,int time)*  
     This function is expected to call the child’s calculation function
     when required, and apply its filter to the child’s output.
     
@@ -1905,59 +1868,49 @@ static menudialog uih_viewdialog[] =
 
 ### Modifying the registry
 
-  - Function: *void* **menu\_add**
-    *(menuitem \*item, int n);*  
+  - Function: *void* **menu\_add** *(menuitem \*item, int n);*  
     Add an array of n items to the database.
 
 
-  - Function: *void*
-    **menu\_delete** *(menuitem \*items, int n);*  
+  - Function: *void* **menu\_delete** *(menuitem \*items, int n);*  
     Remove an array of n items from the database.
 
 
 ### Querying registry
 
-  - Function: *menuitem\**
-    **menu\_findkey** *(char \*key, char \*root);*  
+  - Function: *menuitem\** **menu\_findkey** *(char \*key, char \*root);*  
     Find item for given key. root is menu to start (submenus are
     searched recursively).
 
 
-  - Function: *menuitem\**
-    **menu\_findcommand** *(char \*name);*  
+  - Function: *menuitem\** **menu\_findcommand** *(char \*name);*  
     Find item for given short name.
 
 
-  - Function: *char\**
-    **menu\_fullname** *(char \*menu);*   
+  - Function: *char\** **menu\_fullname** *(char \*menu);*   
     Return a long name for a menu, given a short name.
 
 
-  - Function: *menuitem\**
-    **menu\_item** *(char \*menu, int n);*   
+  - Function: *menuitem\** **menu\_item** *(char \*menu, int n);*   
     Return the nth entry in the menu. Return `NULL` if that entry does
     not exist.
 
 
-  - Function: *int*
-    **menu\_enabled** *(menuitem \*item, struct uih\_context \*c);*   
+  - Function: *int* **menu\_enabled** *(menuitem \*item, struct uih\_context \*c);*   
     Check whether the given item is activated (for check-boxed and
     radio-boxed functions).
 
 
-  - Function: *int*
-    **menu\_havedialog** *(menuitem \*item, struct uih\_context \*c);*  
+  - Function: *int* **menu\_havedialog** *(menuitem \*item, struct uih\_context \*c);*  
     Return whether this function has an associated dialog.
 
 
-  - Function:
-    **menu\_getdialog** *(context, m)*  
+  - Function: **menu\_getdialog** *(context, m)*  
     This macro returns a pointer to the dialog structure for a given
     menu item. (If the item doesn’t have a dialog, garbage is returned).
 
 
-  - Function: *int*
-    **menu\_available** *(menuitem \*item, char \*root);*  
+  - Function: *int* **menu\_available** *(menuitem \*item, char \*root);*  
     Check whether an item is available as one of the entries of root (or
     it’s submenus)
 
