@@ -39,4 +39,14 @@ Translation of the tutorials may need some more work. You find the available tra
 
 ## Is your language not yet supported?
 
-In this case you need to work a bit more.
+In this case you may need to work a bit more. Please allow a few hours to go through these steps.
+
+1. Please [download XaoS](https://github.com/xaos-project/XaoS/releases) for your platform.
+2. Install the program.
+3. Check if your language is already listed at the [menu translations](https://github.com/xaos-project/XaoS/tree/master/i18n). Please download it in the following way:
+  - A localization file has the file extension .ts and it contains a two letter country code. If you need, for example, the Icelandic translation, its name is **XaoS_is.ts**. If you cannot find such a file, please [contact us by reporting this issue](https://github.com/xaos-project/XaoS/issues/new), and please wait for further instructions.
+  - In case the localization file for your language already exists, open that file in your browser by clicking on its name and then click **Raw**.
+  - Save the opened file with right-click in your browser.
+4. Download [Qt Linguist](https://www.softpedia.com/get/Others/Home-Education/Qt-Linguist.shtml#download) (in case you use Windows, otherwise install it via the package manager of your system), unzip its contents and start the tool **linguist.exe**. (Note: On some Windows systems this executable seems to contain a virus. That must be a false positive report, the file is safe to use.)
+5. Open the file in Qt Linguist and check all localized texts by following [this tutorial](https://www.youtube.com/watch?v=GNyfkuDchNQ). In case updates or fixes are required, please go ahead.
+6. Save the file and [open a new issue on GitHub](https://github.com/xaos-project/XaoS/issues/new) by attaching your updated .ts file. Thank you!
