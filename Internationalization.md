@@ -1,0 +1,32 @@
+## Which languages are supported and of what level?
+
+XaoS has internationalized menus and tutorials. Translations for both are available in several languages:  Czech, English, French, German, Hungarian, Italian, Portuguese, Romanian, Russian and Spanish. Some of these languages are double checked (including English, German and Hungarian), but the others require verifying if all menu items and tutorial texts are correctly translated.
+
+## Is your language already supported?
+
+If yes, you can still double check if everything is correctly translated. We are thankful for any contribution.
+
+### If you have just 15 minutes to contribute...
+
+1. Please [download XaoS](https://github.com/xaos-project/XaoS/releases) for your platform.
+2. Install the program.
+3. Go through the menu system and verify if all texts are shown in your language (that is, not in English).
+4. If some texts are missing or you find some of the texts incorrect, please [report it to us](https://github.com/xaos-project/XaoS/issues/new). Thank you!
+
+### If you have at least 30 minutes, but at most two hours to contribute...
+
+1. Please [download XaoS](https://github.com/xaos-project/XaoS/releases) for your platform.
+2. Install the program.
+3. Go through the menu system and verify if all texts are shown in your language (that is, not in English).
+4. If some texts are missing or you find some of the texts incorrect, please download [Qt Linguist](https://www.softpedia.com/get/Others/Home-Education/Qt-Linguist.shtml#download) (in case you use Windows, otherwise install it via the package manager of your system), unzip its contents and start the tool **linguist.exe**. (Note: On some Windows systems this executable seems to contain a virus. That must be a false positive report, the file is safe to use.)
+5. [Find your localization file](https://github.com/xaos-project/XaoS/tree/master/i18n) and download it in the following way:
+  - A localization file has the file extension .ts and it contains a two letter country code. If you need, for example, the Portuguese translation, its name is XaoS_pt.ts.
+  - Open that file in your browser by clicking on its name and then click **Raw**.
+  - Save the opened file with right-click in your browser.
+  - Open the file in Qt Linguist and check all localized texts by following [this tutorial](https://www.youtube.com/watch?v=GNyfkuDchNQ).
+  - Save the file and [open a new issue on GitHub](https://github.com/xaos-project/XaoS/issues/new) by attaching your update .ts file. Thank you!
+
+### If you have more than two hours...
+
+Translation of the tutorials may need some more work. You find the available translations in the [catalogs](https://github.com/xaos-project/XaoS/tree/master/catalogs) folder.
+
