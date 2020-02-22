@@ -16,7 +16,7 @@ xaos -render [filename] -size 352x240 -antialiasing -renderframerate 24
 **File to render** (`[filename]`) is the name of the .xaf file, **Basename**
 (`[basename]`) is the name used as the base filename for rendered images. This
 should also include the path where you want to save the images. XaoS adds a
-four digit sequence number and .png extension to this name automatically.
+sequence number and .png extension to this name automatically.
 
 You might also want to change the resolution. Make sure that the resolution you
 choose is supported by the video codec you wish to use.
