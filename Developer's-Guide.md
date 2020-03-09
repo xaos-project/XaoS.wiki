@@ -35,6 +35,8 @@ At the moment the following versions do not work:
 
 ## Build Instructions
 
+![build](https://github.com/xaos-project/XaoS/workflows/build/badge.svg)
+
 XaoS can be built using either `qmake` or the Qt Creator IDE from the `XaoS.pro` project file in the main directory.  Further build instructions will be updated before the final 4.0 release.
 
 ### Prerequisites
