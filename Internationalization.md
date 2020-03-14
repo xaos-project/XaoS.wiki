@@ -1,6 +1,6 @@
 ## Which languages are supported and of what level?
 
-XaoS has internationalized menus and tutorials. Translations for both are available in several languages:  Czech, English, French, German, Hungarian, Italian, Portuguese, Romanian, Russian and Spanish. Some of these languages are double checked (including English, German and Hungarian), but the others require verifying if all menu items and tutorial texts are correctly translated.
+XaoS has internationalized menus and tutorials. Translations for both are available in several languages:  Czech, English, French, German, Hungarian, Icelandic, Italian, Portuguese, Romanian, Russian, Spanish and Swedish. Some of these languages are double checked (including English, German and Hungarian), but the others require verifying if all menu items and tutorial texts are correctly translated.
 
 ## Is your language already supported?
 
