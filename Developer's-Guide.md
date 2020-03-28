@@ -19,13 +19,15 @@ XaoS is free software under the [GPL](https://github.com/xaos-project/XaoS/blob/
 
 ## Supported Platforms
 
-XaoS is built on the [Qt platform](https://www.qt.io/).  XaoS has thus far been tested with the following versions:
+XaoS is built on the [Qt platform](https://www.qt.io/). It requires Qt 5.6 or above.  XaoS has thus far been tested with the following versions:
 
 - Qt 5.12.2-1 on Ubuntu 19.04
 - Qt 5.9.5 on Ubuntu 18.04.2 
 - Qt 5.12.6 on Windows 10
 - Qt 5.12.6 on macOS Catalina
 - Qt 5.7.1 on Raspbian (April 2019)
+- Qt 5.11.3 on Raspbian (February 2020)
+- Qt 5.13.2 on FreeBSD 12
 
 At the moment the following versions do not work:
 
@@ -37,7 +39,7 @@ At the moment the following versions do not work:
 
 ![build](https://github.com/xaos-project/XaoS/workflows/build/badge.svg)
 
-XaoS can be built using either `qmake` or the Qt Creator IDE from the `XaoS.pro` project file in the main directory.  Further build instructions will be updated before the final 4.0 release.
+XaoS can be built using either `qmake` or the Qt Creator IDE from the `XaoS.pro` project file in the main directory.
 
 ### Prerequisites
 
@@ -47,6 +49,8 @@ Install the following packages:
 - build-essential
 - qttools5-dev-tools
 - qt5-default
+
+by issuing `apt install build-essential qttools5-dev-tools qt5-default`.
 
 #### Windows
 
@@ -70,6 +74,12 @@ Install the following options:
 - Default items 
 - Qt 5.12.6 for macOS
 
+#### FreeBSD
+
+Install the package
+- qt5
+
+by issuing `pkg install qt5` as root.
 
 ### Building from the Command Line
 
