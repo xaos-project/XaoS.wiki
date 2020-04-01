@@ -21,12 +21,14 @@ XaoS is free software under the [GPL](https://github.com/xaos-project/XaoS/blob/
 
 XaoS is built on the [Qt platform](https://www.qt.io/). It requires Qt 5.6 or above.  XaoS has thus far been tested with the following versions:
 
-- Qt 5.12.2-1 on Ubuntu 19.04
-- Qt 5.9.5 on Ubuntu 18.04.2 
 - Qt 5.12.6 on Windows 10
 - Qt 5.12.6 on macOS Catalina
-- Qt 5.7.1 on Raspbian (April 2019)
+- Qt 5.12.5 on Ubuntu 20.04
+- Qt 5.12.4 on Ubuntu 19.10
+- Qt 5.12.2-1 on Ubuntu 19.04
+- Qt 5.9.5 on Ubuntu 18.04.2 
 - Qt 5.11.3 on Raspbian (February 2020)
+- Qt 5.7.1 on Raspbian (April 2019)
 - Qt 5.13.2 on FreeBSD 12
 
 At the moment the following versions do not work:
