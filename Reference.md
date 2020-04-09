@@ -1,4 +1,4 @@
-XaoS's functions are accessible from menus, shortcut keys, scripting commands, and command line options.  This section documents all available functions and the ways to access them.  Functions are organized by their location in the menu. A [limited subset](#animation-menu) of commands is available during the replay of animations.  Some functions are only accessible through [scripting commands](#replay-only-commands).
+XaoS's functions are accessible via menus, shortcut keys, scripting commands, and/or command line options.  This section documents all available functions and the ways to access them.  Functions are organized by their location in the menu. A [limited subset](#animation-menu) of commands is available during the replay of animations.  Some functions are only accessible through [scripting commands](#replay-only-commands).
 
 - [Main menu](#main-menu)
 - [Animation menu](#animation-menu)
