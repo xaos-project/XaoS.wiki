@@ -1,4 +1,4 @@
-XaoS is free software under the [GPL](https://github.com/xaos-project/XaoS/blob/master/COPYING). One of the most significant rights its license grants to you is the right to freely get, study and improve its source code.  XaoS has open development model. Source is available on GitHub and pull requests are welcome and encouraged. This guide is intended to give prospective developers a good orientation for hacking on XaoS's codebase.
+XaoS is free software under the [GPL](https://github.com/xaos-project/XaoS/blob/master/COPYING). One of the most important rights its license grants to you is the right to freely get, study and improve its source code.  XaoS has open development model and depends on community contributions for additional features and bug fixes. Source is available here on GitHub and pull requests are welcome and encouraged. This guide is intended to give prospective developers a good orientation for hacking on XaoS's codebase.
 
 ## Table of Contents
 
