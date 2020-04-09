@@ -1,7 +1,4 @@
-All XaoS functions are referenced by a central function registry. The
-scripting language, menus, dialogs and command line options are built
-from this database. This section contains information about all functions
-available in this registry.
+Many of XaoS's functions are accessible from menus, shortcut keys, scripting commands, and command line options.  This section documents all available functions and the ways to access them.  Functions are organized by their location in the menu. A [limited subset](#animation-menu) of commands is available during the replay of animations.  Some functions are only accessible through scripting, and these are documented in [Replay only commands](#replay-only-commands).
 
 - [Main menu](#main-menu)
 - [Animation menu](#animation-menu)
