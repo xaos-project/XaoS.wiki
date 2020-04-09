@@ -16,7 +16,7 @@ Zoom in | `Left` | `Click`
 Zoom out | `Right` | `Ctrl+Click`
 Pan | `Center` or `Left+Right` | `Shift+Click`
 
-Zooming in and out work also with the mouse wheel.
+Zooming in and out also works with the mouse wheel.
 
 On Macs with a single button mouse, use the Mac equivalents to simulate the other buttons. 
 
