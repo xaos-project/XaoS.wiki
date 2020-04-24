@@ -92,7 +92,7 @@ by issuing `pkg install qt5` as root.
 
 1. Start **Qt Creator**.
 2. Start a new project by importing the repository https://github.com/xaos-project/XaoS with **Git Clone**.
-3. Select  **Desktop Qt 5.14.0 MinGW 32-bit** at **Build & Run**.
+3. On Windows, select  **Desktop Qt 5.14.0 MinGW 32-bit** at **Build & Run**. On Linux just click on **Configure Project**.
 4. Click on the green **Run** icon on the left grey panel.
 
 -------
