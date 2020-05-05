@@ -95,6 +95,10 @@ by issuing `pkg install qt5` as root.
 3. On Windows, select  **Desktop Qt 5.14.0 MinGW 32-bit** at **Build & Run**. On Linux just click on **Configure Project**.
 4. Click on the green **Run** icon on the left grey panel.
 
+#### Possible issues with Qt Creator
+
+* Qt Creator (above version 4.7) can show a lot of "semantic errors". This does not influence building and running, but it makes development confusing. To fix this you need to [disable ClangCodeModel in Help > About plugins... > C++](https://bugreports.qt.io/browse/QTCREATORBUG-20855?focusedCommentId=413038&page=com.atlassian.jira.plugin.system.issuetabpanels%3Acomment-tabpanel#comment-413038).
+
 -------
 
 ## Historical Perspective
