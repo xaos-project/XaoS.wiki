@@ -1090,7 +1090,7 @@ want the messages to get in the way of the picture.
 
 Set XaoS language.
 
-Currently XaoS supports languages mentioned at [internationaliozation](https://github.com/xaos-project/XaoS/tree/master/i18n).
+Currently XaoS supports languages mentioned at [internationaliozation](https://github.com/xaos-project/XaoS/wiki/Internationalization#which-languages-are-supported-and-of-what-level).
 
 **Available as**: menu item
 
