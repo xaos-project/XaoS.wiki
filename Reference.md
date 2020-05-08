@@ -337,6 +337,7 @@ value | meaning
 ### Truecolor coloring mode
 **Syntax**: `(intcoloring integer)`
 **Syntax**: `(outtcoloring integer)`
+
 This option is now nested inside incoloring and outcoloring modes as Truecolor incoloring modes and Truecolor outcoloring modes respectively.
 
 Truecolor coloring modes are similar to [incolor](#incoloring) and 
@@ -1037,6 +1038,7 @@ zooming speed, the autopilot, realtime status information, and so on.
 - [Ministatus](#ministatus)
 - [Autopilot](#autopilot)
 - [Hide Messages](#hide-messages)
+- [Set Language] (#set-language)
 - [Stop replay](#stop-replay)
 
 ### Status
@@ -1081,6 +1083,13 @@ be useful if you're using XaoS for a live presentation (VJing) and don't
 want the messages to get in the way of the picture.
 
 **Available as**: menu item, command line option, command
+
+### Set Language
+Set XaoS language.
+
+Currently XaoS supports languages mentioned at [internationaliozation](https://github.com/xaos-project/XaoS/tree/master/i18n).
+
+**Available as**: menu item
 
 ### Stop replay
 Terminate animation replay.
