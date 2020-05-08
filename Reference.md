@@ -53,6 +53,7 @@ currently available submenus. During animation another menu is displayed--the
 Animation menu.
 
 - [File](#file)
+- [Edit](#edit)
 - [Fractal](#fractal)
 - [Calculation](#calculation)
 - [Filters](#filters)
@@ -149,7 +150,7 @@ You might use it as the starting point for next exploration.
 **Syntax**: `(savecfg)`
 
 Save current configuration to `~/.xaosrc` (under Unix) or `xaos.cfg`
-(under DOS and Windows). XaoS automatically reloads the configuration from this
+(under Windows). XaoS automatically reloads the configuration from this
 file when it starts.
 
 **Available as**: menu item, command line option, command
@@ -168,8 +169,6 @@ A fairly ordinary Edit menu.
 
 - [Undo](#undo)
 - [Redo](#redo)
-- [Copy](#copy)
-- [Paste](#paste)
 
 ### Undo
 Undo last operation. `Last operation' is quite hard to define in
@@ -180,20 +179,6 @@ I hope it will do what you want.
 
 ### Redo
 Redo last undone operation. See [undo](#undo).
-
-**Available as**: menu item
-
-### Copy
-Copy fractal to clipboard. This is a platform-dependent operation that may
-not have an analogue on your platform (e.g. there is no concept of a clipboard
-under aalib).
-
-**Available as**: menu item
-
-### Paste
-Paste fractal from clipboard. This is a platform-dependent operation that may
-not have an analogue on your platform (e.g. there is no concept of a clipboard
-under aalib).
 
 **Available as**: menu item
 
@@ -352,6 +337,7 @@ value | meaning
 ### Truecolor coloring mode
 **Syntax**: `(intcoloring integer)`
 **Syntax**: `(outtcoloring integer)`
+This option is now nested inside incoloring and outcoloring modes as Truecolor incoloring modes and Truecolor outcoloring modes respectively.
 
 Truecolor coloring modes are similar to [incolor](#incoloring) and 
 outcolor coloring modes; but instead of using a palette,
@@ -859,7 +845,6 @@ a tutorial chapter about them.
 - [Emboss](#emboss)
 - [Palette emulator](#palette-emulator)
 - [Antialiasing](#antialiasing)
-- [Truecolor emulator](#truecolor-emulator)
 
 **Syntax**: `(filter keyword bool)`
 
@@ -1038,18 +1023,6 @@ requirements. It is useful mainly when you want to save images and want to make
 them look as nice as possible. Antialiasing also helps a lot when you want to
 encode JPEG or MPEG files; they are much shorter if antialiased (MPEG and JPEG
 hate jagged edges).
-
-**Available as**: menu item, command line option
-
-### Truecolor emulator
-
-XaoS can work in either [palette](#palettef) or truecolor mode. Both modes
-have advantages and disadvantages. Palette mode allows effects such as palette
-rotation, while truecolor mode allows smoother [incoloring](#incoloring)
-and [outcoloring](#outcoloring) modes and the
-truecolor coloring modes. If your display is 8bpp, you can enable
-this filter to get truecolor emulation (but, obviously, not with as many colors
-as a real truecolor display).
 
 **Available as**: menu item, command line option
 
@@ -1259,14 +1232,31 @@ XaoS tutorials.
 ## Help
 This menu contains help and tutorials.
 
-- Help
+### Tutorials
+
+This menu item contains various tutorials on multiple topics such as -: 
+- An Introduction to Fractals
+- XaoS features overview
+- Math Behind Fractals
+- Other fractal types in XaoS
 
 ### Help
 **Syntax**: `(help)`
-
 Display the main help page.
 
 **Available as**: menu item, command line option, command
+
+### Send Feedback
+Displays XaoS development page where you can create new issues.
+
+### Get Updates
+Displays XaoS Release page. You can find different XaoS versions and change-log here.
+
+### User Forum
+Launches XaoS Users Forum.
+
+### About
+Gives information about great minds behind XaoS and copyrights.
 
 -----
 
