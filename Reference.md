@@ -170,6 +170,8 @@ A fairly ordinary Edit menu.
 - [Undo](#undo)
 - [Redo](#redo)
 
+**Available as**: menu option
+
 ### Undo
 Undo last operation. `Last operation' is quite hard to define in
 XaoS (where changes are continuous), so it might be surprising.
@@ -1109,7 +1111,6 @@ Miscellaneous actions that are mostly useful when recording animations.  For exa
 - [Color](#color)
 - [Horizontal text position](#horizontal-text-position)
 - [Vertical text position](#vertical-text-position)
-- [Message](#message)
 
 ### Command
 
@@ -1226,16 +1227,6 @@ Select [text](#text) position. The first keyword specifies the horizontal
 position, the second the vertical position. The horizontal position should be
 one of `'left`, `'center`, and `'right`.
 The vertical should be one of `'top`, `'middle`, and `'bottom`.
-
-**Available as**: command line option, command
-
-### Message
-**Syntax**: `(message string)`
-
-This function is almost identical to the [`text`](#text) function,
-except that it uses message catalogs in the `catalog` directory to
-translate messages into other languages. It should be used only in the multi-lingual
-XaoS tutorials.
 
 **Available as**: command line option, command
 
