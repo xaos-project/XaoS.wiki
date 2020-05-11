@@ -1235,7 +1235,7 @@ This menu contains help and tutorials.
 
 ### Tutorials
 
-This menu item contains various tutorials on multiple topics such as -: 
+This menu item contains various tutorials on multiple topics such as: 
 - An Introduction to Fractals
 - XaoS features overview
 - Math Behind Fractals
