@@ -90,10 +90,12 @@ by issuing `pkg install qt5` as root.
 
 ### Building from Qt Creator
 
-1. Start **Qt Creator**.
+1. Start **[Qt Creator](https://www.qt.io/download-open-source)**.
 2. Start a new project by importing the repository https://github.com/xaos-project/XaoS with **Git Clone**.
 3. On Windows, select  **Desktop Qt 5.14.0 MinGW 32-bit** at **Build & Run**. On Linux just click on **Configure Project**.
 4. Click on the green **Run** icon on the left grey panel.
+
+Note: If you are facing any issue configuring the project make sure you selected Qt Desktop GCC x.xx.x during Qt setup.
 
 #### Possible issues with Qt Creator
 
