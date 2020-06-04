@@ -122,7 +122,7 @@ Replay a XaoS animation file (`.xaf`).
 **Available as**: menu item, command line option
 
 ### Save image
-**Syntax**: `(saveimg file)`
+**Syntax**: `(saveimg "file.png")`
 
 Save current state to an image file. This file is in `.png` (portable
 network graphics) format, which can be read by many applications varying from
