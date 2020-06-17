@@ -70,6 +70,7 @@ Animation menu.
 - [Save](#save)
 - [Record](#record)
 - [Replay](#replay)
+- [Open Image](#open-image)
 - [Save image](#save-image)
 - [Render animation](#render-animation)
 - [Load random example](#load-random-example)
@@ -120,6 +121,13 @@ From the scripting language, `(record #t)` enables recording, and
 Replay a XaoS animation file (`.xaf`).
 
 **Available as**: menu item, command line option
+
+### Open image
+**Syntax**: `(loadimg "file.png")`
+
+XaoS has the ability to load image file [saved using XaoS](#save-image) `.png`
+and continue zooming. The image files contains the current state and allows users to
+easily share and load exported images either with png opening programs or with XaoS.
 
 ### Save image
 **Syntax**: `(saveimg "file.png")`
