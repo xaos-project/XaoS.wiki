@@ -67,7 +67,7 @@ Install the following options:
 
 #### macOS
 
-Install Xcode according to these instructions: https://doc.qt.io/qt-5/macos.html
+Install Xcode according to these instructions: https://doc.qt.io/qt-5/macos.html (you need to install Xcode only, nothing else)
 
 Download the Qt installer from https://www.qt.io/download-qt-installer
 
