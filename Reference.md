@@ -37,6 +37,7 @@ Key | Function
 `ESC`, `z` | interrupt
 `/` | status
 `l` | mini-status
+`g` | cartesian-grid
 `!` | command
 `F1`, `h` | help
 `+` / `-` | shift color palette
@@ -1046,6 +1047,7 @@ zooming speed, the autopilot, realtime status information, and so on.
 
 - [Status](#status)
 - [Ministatus](#ministatus)
+- [Cartesian Grid](#cartesian-grid)
 - [Autopilot](#autopilot)
 - [Hide Messages](#hide-messages)
 - [Set Language](#set-language)
@@ -1065,6 +1067,17 @@ also almost completely obscures the current fractal...)
 
 Enable/disable status line. This contains basic information such as how
 much you are zoomed and the framerate.
+
+**Available as**: menu item, command line option, command
+
+### Cartesian Grid
+**Syntax**: `(cartesian-grid bool)`
+
+Enable/disable Cartesian grid. The zoom levels can be identified by enabling
+status and looking at size parameter. A size of ~10^-n suggests one square
+grid is equivalent to 10^-n on Cartesian coordinates.
+
+Note: Cartesian grid are currently supported up-to 10^6 zoom.
 
 **Available as**: menu item, command line option, command
 
