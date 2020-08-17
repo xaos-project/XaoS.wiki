@@ -70,10 +70,9 @@ Animation menu.
 - [New](#new)
 - [Open](#open)
 - [Save](#save)
+- [Save as](#save-as)
 - [Record](#record)
 - [Replay](#replay)
-- [Open Image](#open-image)
-- [Save image](#save-image)
 - [Render animation](#render-animation)
 - [Load random example](#load-random-example)
 - [Save configuration](#save-configuration)
@@ -90,9 +89,13 @@ played with the same settings in effect.
 **Available as**: menu item, command line option, command
 
 ### Open
+**Syntax**: `(loadpos file*.(xpf/png)`
 
-Load a XaoS position file (`*.xpf`). 
+Load a XaoS position file (`*.xpf`) or a XaoS PNG file (`*.png`). 
 See the [format description](File-Format) for more information.
+
+XaoS has the ability to load image file [saved using XaoS](#save-image) `.png`
+and continue zooming.
 
 **Available as**: menu item, command line option
 
@@ -103,6 +106,19 @@ Save current state to a XaoS position file (`*.xpf`). This file is
 human-readable, and can easily be improved by hand after saving, or used as
 a base for animations.
 See the [format description](File-Format) for more information.
+
+**Available as**: menu item, command line option, command
+
+### Save as
+
+- [PNG](#png)
+
+#### PNG
+**Syntax**: `(saveimg "file.png")`
+
+Save current state to an image file. This file is in `.png` (portable
+network graphics) format, which can be read by png compatible image viewers.
+Saved PNGs can be imported back into XaoS using [open](#open) option.
 
 **Available as**: menu item, command line option, command
 
@@ -123,22 +139,6 @@ From the scripting language, `(record #t)` enables recording, and
 Replay a XaoS animation file (`.xaf`).
 
 **Available as**: menu item, command line option
-
-### Open image
-**Syntax**: `(loadimg "file.png")`
-
-XaoS has the ability to load image file [saved using XaoS](#save-image) `.png`
-and continue zooming. The image files contains the current state and allows users to
-easily share and load exported images either with png opening programs or with XaoS.
-
-### Save image
-**Syntax**: `(saveimg "file.png")`
-
-Save current state to an image file. This file is in `.png` (portable
-network graphics) format, which can be read by many applications varying from
-graphics programs all the way to Web browsers.
-
-**Available as**: menu item, command line option, command
 
 ### Render animation
 
@@ -490,7 +490,7 @@ from xpf and png files, select [Default palette](#default-palette).
 #### Load palette config
 **Syntax**: `(loadgpl file.gpl)`
 
-Loads ```.gpl``` containing 31 base colors of palette and updates the palette color 
+Loads `.gpl` containing 31 base colors of palette and updates the palette color 
 configuration. The configuration is also saved in the generated xpf and 
 png if this option is used. To remove this info from xpf and png files, 
 select [Default palette](#default-palette).
@@ -500,7 +500,7 @@ select [Default palette](#default-palette).
 #### Save palette config
 **Syntax**: `(savegpl file.gpl)`
 
-Saves ```.gpl``` containing 31 base colors of palette. This file can be manipulated by 
+Saves `.gpl` containing 31 base colors of palette. This file can be manipulated by 
 importing in [GIMP](https://en.wikipedia.org/wiki/GIMP) or edited manually in a 
 text editor. For accurate results, use only in default mode.
 
