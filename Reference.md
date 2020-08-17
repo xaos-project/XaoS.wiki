@@ -204,6 +204,7 @@ else.
 - [More formulae](#formulae)
 - [User formula](#user-formula)
 - [User initialization](#user-initialization)
+- [Saved user formulas](#saved-user-formulas)
 - [Incoloring mode](#inside-coloring-mode)
 - [Outcoloring mode](#outside-coloring-mode)
 - [True-color coloring modes](#truecolor-coloring-mode)
@@ -267,6 +268,15 @@ Sets the user-defined formula to render.  See [User Formulas](User-Formulas) for
 Sets the initial value for a user-defined formula.  See [User Formulas](User-Formulas) for more information.
 
 **Available as**: menu item, command line option, command
+
+### Saved user formulas
+
+Provides a list of formulas that can be manually saved and reused by the user.
+
+New formulas can be saved using the ```Add``` button, cursor will automatically point to new formula once it is added.
+Existing formulas can be selected and deleted using the ```Delete``` button. ```OK``` button applies the selected formula.
+
+**Available as**: menu item
 
 ### Inside coloring mode
 **Syntax**: `(incoloring integer)`
