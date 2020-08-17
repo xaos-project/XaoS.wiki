@@ -17,10 +17,9 @@ higher powers. See the *Higher-Power Mandelbrots* tutorial chapter.
 
 ## Octo
 
-This is a less well-known fractal that Thomas Marsh discovered 
-in Fractint and added to XaoS.
+This is a less well-known fractal that was discovered by Thomas A. K. Kjaer in [Fractint](https://en.wikipedia.org/wiki/Fractint) and he added it to XaoS.
 It has an interesting shape when displayed in the alternative 
-planes. See the **Octo** tutorial chapter.
+planes. See the *Octo* tutorial chapter.
 
 ## Newton
 
@@ -44,7 +43,7 @@ It produces very nice crystalline Julia sets. See the *Barnsley's Formula* tutor
 ## Phoenix
 
 This fractal was discovered by Shigehiro Ushiki, and published in an article called
-"[Phoenix](https://ieeexplore.ieee.org/document/1825)" in
+[Phoenix](https://ieeexplore.ieee.org/document/1825) in
 IEEE Transactions on Circuits and Systems, Vol. 35, No. 7, July 1988, pp. 788-789. 
 This formula produces very nice Julia sets. See the *Phoenix* tutorial chapter.
 
@@ -53,5 +52,36 @@ This formula produces very nice Julia sets. See the *Phoenix* tutorial chapter.
 The [Magnet](http://paulbourke.net/fractals/magnet/) formulas 
 come from theoretical physics. They are so-named because the formulas are
 derived from the study of magnetic phase transitions. The formulas are
-detailed in [The Beauty of Fractals](https://www.amazon.com/Beauty-Fractals-Complex-Dynamical-Systems/dp/3642617190) pp 129. See the *Magnet* tutorial chapter.
+detailed in [The Beauty of Fractals](https://www.amazon.com/Beauty-Fractals-Complex-Dynamical-Systems/dp/3642617190) p. 129. See the *Magnet* tutorial chapter.
 
+## Triceratops
+
+This fractal was added to XaoS by Árpád Fekete.
+
+## Catseye
+
+This fractal was added to XaoS by Árpád Fekete.
+
+## Mandelbar
+
+The Mandelbar fractal (also known as [Tricorn](https://en.wikipedia.org/wiki/Tricorn_(mathematics)) was introduced by Crowe, Hasson, Rippon and Strain-Clark in 1989. 
+
+## Lambda
+
+The Lambda fractal is related to the [logistic map](https://en.wikipedia.org/wiki/Logistic_map), defined by Verhulst in 1845. Those parameters *r* belong to the fractal that produce a bounded iteration.
+
+## Manowar
+
+This fractal was taken from Fractint, contributed by Scott Taylor and Lee Skinner. It is defined by the formula *z<sub>n+1</sub>=z<sub>n</sub>^2+z<sub>n-1</sub>+c*.
+
+## Spider
+
+This fractal was taken from Fractint, contributed by Scott Taylor and Lee Skinner. It is defined by the Mandelbrot formula *z=z<sup>2</sup>+c*, but c is always overwritten with *c=c/2+z* for the next iteration.
+
+## Sierpinski
+
+This fractal is the well-known [Sierpinski triangle](https://en.wikipedia.org/wiki/Sierpi%C5%84ski_triangle).
+
+## S.Carpet
+
+This fractal is the well-known [Sierpinski carpet](https://en.wikipedia.org/wiki/Sierpinski_carpet).
