@@ -72,7 +72,7 @@ The Lambda fractal is related to the [logistic map](https://en.wikipedia.org/wik
 
 ## Manowar
 
-This fractal was taken from Fractint, contributed by Scott Taylor and Lee Skinner. It is defined by the formula *z<sub>n+1</sub>=z<sub>n</sub>^2+z<sub>n-1</sub>+c*.
+This fractal was taken from Fractint, contributed by Scott Taylor and Lee Skinner. It is defined by the formula *z<sub>n+1</sub>=z<sub>n</sub><sup>2</sup>+z<sub>n-1</sub>+c*.
 
 ## Spider
 
