@@ -85,3 +85,27 @@ This fractal is the well-known [Sierpinski triangle](https://en.wikipedia.org/wi
 ## S.Carpet
 
 This fractal is the well-known [Sierpinski carpet](https://en.wikipedia.org/wiki/Sierpinski_carpet).
+
+## Koch Snowflake
+
+This is the well-known (Koch Snowflake)https://en.wikipedia.org/wiki/Koch_snowflake), defined in 1904 by the Swedish mathematican Helge von Koch.
+
+## Spidron hornflake
+
+The [Spidron](https://en.wikipedia.org/wiki/Spidron) figure was introduced by Dániel Erdély in 1979, but this shape is also known as a [Baravelle spiral](http://old.nationalcurvebank.org/baravelle/baravelle.htm).
+
+## Golden Sierpinski
+
+This fractal is a variant of the Sierpinski triangle. It is a contribution by Árpád Fekete.
+
+## Beryl
+
+This fractal type is contributed by Samuel Bizien and Árpád Fekete in 2007.
+
+## Circle 7
+
+A simple self-similar fractal contributed by Árpád Fekete.
+
+## Sym. Barnsley
+
+This is a variant of the Barsnley fractals.
