@@ -24,6 +24,7 @@ Key | Function
 `i` | plane
 `d` | default palette
 `p` | random palette
+`x` | palette picker
 `y` | color cycling
 `Y` | reverse color cycling
 `m` | Mandelbrot mode
@@ -427,6 +428,9 @@ This menu contains functions to change the palette the fractal is displayed with
 - [Default palette](#default-palette)
 - [Random palette](#random-palette)
 - [Custom palette](#custom-palette)
+- [Palette picker](#palette-picker)
+- [Load palette config](#load-palette-config)
+- [Save palette config](#save-palette-config)
 - [Color cycling](#color-cycling)
 - [Shift palette](#shift-palette)
 
@@ -470,6 +474,35 @@ different palettes. The last value is the amount by which the palette is shifted
 
 Note that changing the palette in the truecolor modes forces recalculation of
 the whole screen. To avoid this, you can enable the palette emulation filter first.
+
+**Available as**: menu item, command line option, command
+
+#### Palette picker
+**Syntax**: `(palettecolors "hexcolor1" "hexcolor2" .. "hexcolor31")`
+
+Palette picker allows to modify 31 base colors of palette to generate the desired 
+palette color configuration. The configuration 
+is also saved in the generated xpf and png if this option is used. To remove this info 
+from xpf and png files, select [Default palette](#default-palette).
+
+**Available as**: menu item, command line option, command
+
+#### Load palette config
+**Syntax**: `(loadgpl file.gpl)`
+
+Loads ```.gpl``` containing 31 base colors of palette and updates the palette color 
+configuration. The configuration is also saved in the generated xpf and 
+png if this option is used. To remove this info from xpf and png files, 
+select [Default palette](#default-palette).
+
+**Available as**: menu item, command line option, command
+
+#### Save palette config
+**Syntax**: `(savegpl file.gpl)`
+
+Saves ```.gpl``` containing 31 base colors of palette. This file can be manipulated by 
+importing in [GIMP](https://en.wikipedia.org/wiki/GIMP) or edited manually in a 
+text editor. For accurate results, use only in default mode.
 
 **Available as**: menu item, command line option, command
 
