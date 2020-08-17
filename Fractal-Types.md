@@ -64,7 +64,7 @@ This fractal was added to XaoS by Árpád Fekete.
 
 ## Mandelbar
 
-The Mandelbar fractal (also known as [Tricorn](https://en.wikipedia.org/wiki/Tricorn_(mathematics)) was introduced by Crowe, Hasson, Rippon and Strain-Clark in 1989. 
+The Mandelbar fractal (also known as [Tricorn](https://en.wikipedia.org/wiki/Tricorn_(mathematics))) was introduced by Crowe, Hasson, Rippon and Strain-Clark in 1989. 
 
 ## Lambda
 
