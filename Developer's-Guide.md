@@ -65,7 +65,7 @@ Install the following options:
 - MINGW 7.3.0 32-bit and 64-bit (under Developer and Design Tools)
 - Qt Installer Framework 3.2
 
-Alternative instructions to avoid Qt's required registration:
+##### Alternative instructions to avoid Qt's required registration
 
 Download and install MSYS2 from https://www.msys2.org/.
 
