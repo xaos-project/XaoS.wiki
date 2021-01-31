@@ -65,6 +65,20 @@ Install the following options:
 - MINGW 7.3.0 32-bit and 64-bit (under Developer and Design Tools)
 - Qt Installer Framework 3.2
 
+Alternative instructions to avoid Qt's required registration:
+
+Download and install MSYS2 from https://www.msys2.org/.
+
+Install the following packages from the MSYS2 MinGW 64-bit shell:
+
+```
+pacman -S make mingw-w64-x86_64-gcc mingw-w64-x86_64-make mingw-w64-x86_64-gdb mingw-w64-x86_64-qt5 mingw-w64-x86_64-qt-creator
+```
+
+Run `qmake` and then `make` to build. 
+
+Note: installing Qt Creator via MSYS2 does not create Start Menu icons. Type `qtcreator` at the MSYS2 prompt to launch Qt Creator IDE.
+
 #### macOS
 
 Install Xcode according to these instructions: https://doc.qt.io/qt-5/macos.html (you need to install Xcode only, nothing else)
