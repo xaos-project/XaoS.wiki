@@ -88,6 +88,17 @@ Install the following options:
 - Default items 
 - Qt 5.12.6 for macOS
 
+##### Alternative to Avoid Qt Required Registration
+
+Download and install homebrew from https://formulae.brew.sh/.
+
+Run Terminal and install the following options:
+
+```
+brew install qt5
+brew install --cask qt-creator
+```
+
 #### FreeBSD
 
 Install the package
