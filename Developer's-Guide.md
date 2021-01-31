@@ -69,7 +69,7 @@ Install the following options:
 
 Download and install MSYS2 from https://www.msys2.org/.
 
-Install the following packages from the MSYS2 MinGW 64-bit shell:
+Launch the MSYS2 MinGW 64-bit shell and install the following packages:
 
 ```
 pacman -S make mingw-w64-x86_64-gcc mingw-w64-x86_64-make mingw-w64-x86_64-gdb mingw-w64-x86_64-qt5 mingw-w64-x86_64-qt-creator
