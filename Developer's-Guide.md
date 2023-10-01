@@ -19,7 +19,11 @@ XaoS is free software under the [GPL](https://github.com/xaos-project/XaoS/blob/
 
 ## Supported Platforms
 
-XaoS is built on the [Qt platform](https://www.qt.io/). It requires Qt 5.6 or above.  XaoS has thus far been tested with the following versions:
+XaoS is built on the [Qt platform](https://www.qt.io/). It requires Qt 5.6 or above. Version 4.3 requires Qt 6.0 or above. 
+
+### XaoS 4.2.1
+
+XaoS 4.2.1 has thus far been tested with the following versions:
 
 - Qt 5.12.6 on Windows 10
 - Qt 5.12.6 and 5.12.9 on macOS Catalina
@@ -35,11 +39,13 @@ At the moment the following versions do not work:
 
 - Qt 5.5.1 on Ubuntu 16.04
 
+### XaoS 4.3
+
+The current version of XaoS requires Qt 6. To compile the WebAssembly version, you will need at least Qt 6.5.2.
+
 -------
 
-## Build Instructions
-
-![build](https://github.com/xaos-project/XaoS/workflows/build/badge.svg)
+## Build Instructions for version 4.2
 
 XaoS can be built using either `qmake` or the Qt Creator IDE from the `XaoS.pro` project file in the main directory.
 
@@ -123,6 +129,51 @@ Note: If you are facing any issue configuring the project make sure you selected
 #### Possible issues with Qt Creator
 
 * Qt Creator (above version 4.7) can show a lot of "semantic errors". This does not influence building and running, but it makes development confusing. To fix this you need to [disable ClangCodeModel in Help > About plugins... > C++](https://bugreports.qt.io/browse/QTCREATORBUG-20855?focusedCommentId=413038&page=com.atlassian.jira.plugin.system.issuetabpanels%3Acomment-tabpanel#comment-413038).
+
+## Build Instructions for version 4.3
+
+![build](https://github.com/xaos-project/XaoS/workflows/build/badge.svg)
+
+XaoS can be built using either `qmake6` or the Qt Creator IDE from the `XaoS.pro` project file in the main directory.
+
+### Prerequisites
+
+#### Ubuntu and Debian
+
+Install the following packages:
+- build-essential
+- qttools5-dev-tools
+- qt6-base-dev
+- libgl1-mesa-dev
+
+by issuing `apt install build-essential qttools5-dev-tools qt6-base-dev ligbl1-mesa-dev`.
+
+#### Windows
+
+Download the Qt installer from https://www.qt.io/download-qt-installer
+
+Install the following options:
+
+- Default items 
+- Qt 6.1.5 for MINGW 11.2.0 64-bit
+- MINGW 11.2.0 64-bit (under Developer and Design Tools)
+- Qt Installer Framework 4.5 (optional)
+
+Newer version of Qt and MINGW should also work.
+
+### Building from the Command Line
+
+1. After cloning the repository, issue the commands `qmake6 && make` in the root folder of XaoS. (On some systems, use `qmake` instead of `qmake6`.)
+2. Change directory to `bin` and start the executable `./xaos`.
+
+### Building from Qt Creator
+
+1. Start **[Qt Creator](https://www.qt.io/download-open-source)**.
+2. Start a new project by importing the repository https://github.com/xaos-project/XaoS with **Git Clone**.
+3. Click on **Configure Project**.
+4. Click on the green **Run** icon on the left grey panel.
+
+Note: If you are facing any issue configuring the project make sure you selected Qt Desktop GCC x.xx.x during Qt setup.
 
 -------
 
