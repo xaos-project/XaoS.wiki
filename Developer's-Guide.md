@@ -193,6 +193,7 @@ if (t.startsWith(statustext)) document.title = t.substring(statustext.length);
 }
 ```
 This allows to be informed in the document title if a fractal needs more time to create than expected.
+
 6. Copy the `bin` folder on a web server. You need to set some server settings, for example, in your Apache configuration you may want to add the following lines:
 ```
 Header set Cross-Origin-Opener-Policy same-origin
