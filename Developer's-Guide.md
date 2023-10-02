@@ -161,19 +161,44 @@ Install the following options:
 
 Newer version of Qt and MINGW should also work.
 
-### Building from the Command Line
+#### WebAssembly
+
+The easiest way is to install the WebAssembly compiler via Qt installer. You need to install Emscripten 3.1.25 first. The minimum Qt version that is needed is 6.5.2.
+
+### Building from the Command Line (native versions: Linux and Windows)
 
 1. After cloning the repository, issue the commands `qmake6 && make` in the root folder of XaoS. (On some systems, use `qmake` instead of `qmake6`.)
 2. Change directory to `bin` and start the executable `./xaos`.
 
-### Building from Qt Creator
+### Building from Qt Creator (all versions)
 
 1. Start **[Qt Creator](https://www.qt.io/download-open-source)**.
 2. Start a new project by importing the repository https://github.com/xaos-project/XaoS with **Git Clone**.
 3. Click on **Configure Project**.
-4. Click on the green **Run** icon on the left grey panel.
+4. Click on the green **Run** icon on the left grey panel and select the platform.
 
-Note: If you are facing any issue configuring the project make sure you selected Qt Desktop GCC x.xx.x during Qt setup.
+### Build the WebAssembly version from the Command Line
+
+1. We assume that you use Ubuntu Linux 22.04.
+2. Install the prerequisites with `apt install build-essential libclang-13-dev cmake ninja-build libgl-dev libegl-dev 
+libfontconfig-dev`.
+3. Go to the `tools` folder and run `./compile-qt-web`. This will create the required toolchain. It may require about 45 GB of disk space and more than an hour of compilation time on a recent machine.
+4. In the same folder run `./compile-xaos-web`. This will take just a couple of minutes. After finished, the WebAssembly version will be put in the `bin` folder.
+5. You may want to change the code `var out=Module["print"]` in `xaos.js` to the following lines:
+```
+var out=
+function mymessage(t) {
+let statustext = "STATUS: ";
+if (t.startsWith(statustext)) document.title = t.substring(statustext.length);
+}
+```
+This allows to be informed in the document title if a fractal needs more time to create than expected.
+6. Copy the `bin` folder on a web server. You need to set some server settings, for example, in your Apache configuration you may want to add the following lines:
+```
+Header set Cross-Origin-Opener-Policy same-origin
+Header set Cross-Origin-Embedder-Policy require-corp
+```
+7. Point your browser to the folder being uploaded. Ready to go! Please note that the web version is significantly slower than the native version, but it is fully functional. (Some features, however, like rendering, are disabled in the web version on purpose.)
 
 -------
 
