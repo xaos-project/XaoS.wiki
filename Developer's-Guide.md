@@ -146,7 +146,7 @@ Install the following packages:
 - qt6-base-dev
 - libgl1-mesa-dev
 
-by issuing `apt install build-essential qttools5-dev-tools qt6-base-dev ligbl1-mesa-dev`.
+by issuing `apt install build-essential qttools5-dev-tools qt6-base-dev libgl1-mesa-dev`.
 
 #### Windows
 
