@@ -203,7 +203,17 @@ Header set Cross-Origin-Embedder-Policy require-corp
 
 ## Build Instructions for version 4.3.3
 
-From this version, you can use either `cmake` or `qmake`. By selecting the file `CMakeLists.txt` or `XaoS.pro`, you can decide for the method you wish.
+From this version, you can use either `cmake` or `qmake`. By selecting the file `CMakeLists.txt` or `XaoS.pro` in Qt Creator, you can decide for the method you wish.
+
+If choosing `cmake` via command line, the following steps can be used to compile XaoS (after cloning the repository):
+```
+mkdir build
+cd build
+cmake ..
+make -j`nproc`
+```
+
+Since Qt seems to move towards `cmake`, we will prefer using `cmake` builds in the future and the `qmake` way may be deprecated or removed.
 
 -------
 
