@@ -201,6 +201,10 @@ Header set Cross-Origin-Embedder-Policy require-corp
 ```
 7. Point your browser to the folder being uploaded. Ready to go! Please note that the web version is significantly slower than the native version, but it is fully functional. (Some features, however, like rendering, are disabled in the web version on purpose.)
 
+## Build Instructions for version 4.3.3
+
+From this version, you can use either `cmake` or `qmake`. By selecting the file `CMakeLists.txt` or `XaoS.pro`, you can decide for the method you wish.
+
 -------
 
 ## Historical Perspective
