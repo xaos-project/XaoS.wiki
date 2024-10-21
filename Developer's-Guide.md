@@ -177,7 +177,7 @@ The easiest way is to install the WebAssembly compiler via Qt installer. You nee
 3. Click on **Configure Project**.
 4. Click on the green **Run** icon on the left grey panel and select the platform.
 
-### Build the WebAssembly version from the Command Line
+### Build the WebAssembly version from the command line
 
 1. We assume that you use Ubuntu Linux 22.04.
 2. Install the prerequisites with `apt install build-essential libclang-13-dev cmake ninja-build libgl-dev libegl-dev 
@@ -205,11 +205,27 @@ Header set Cross-Origin-Embedder-Policy require-corp
 
 From this version, you can use either `cmake` or `qmake`. By selecting the file `CMakeLists.txt` or `XaoS.pro` in Qt Creator, you can decide for the method you wish.
 
-If choosing `cmake` via command line, the following steps can be used to compile XaoS (after cloning the repository):
+### Prerequisites for a `cmake` build
+
+#### Ubuntu and Debian (native)
+
+Install the following packages:
+- build-essential
+- qt6-base-dev
+- qt6-tools-dev
+- qt6-tools-dev-tools
+- qt6-l10n-tool
+- linguist-qt6
+- libgl1-mesa-dev
+
+In case you want an OpenGL build, you also need:
+- freeglut3-dev
+
+### Steps to build XaoS (after cloning the repository)
 ```
 mkdir build
 cd build
-cmake ..
+cmake .. # insert -DOPENGL=ON before .. for an OpenGL build
 make -j`nproc`
 ```
 
