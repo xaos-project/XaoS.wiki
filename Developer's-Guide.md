@@ -225,7 +225,7 @@ In case you want an OpenGL build, you also need:
 ```
 mkdir build
 cd build
-cmake .. # insert -DOPENGL=ON before .. for an OpenGL build
+cmake .. # append -DOPENGL=ON for an OpenGL build
 make -j`nproc`
 ```
 
