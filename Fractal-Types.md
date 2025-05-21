@@ -82,13 +82,13 @@ This fractal was taken from Fractint, contributed by Scott Taylor and Lee Skinne
 
 This fractal is the well-known [Sierpinski triangle](https://en.wikipedia.org/wiki/Sierpi%C5%84ski_triangle).
 
-## S.Carpet
+## Sierpinski Carpet
 
-This fractal is the well-known [Sierpinski carpet](https://en.wikipedia.org/wiki/Sierpinski_carpet).
+This fractal is the well-known [Sierpinski carpet](https://en.wikipedia.org/wiki/Sierpinski_carpet). In newer versions of XaoS, a variant of this can be displayed by dividing the square into 4x4 small squares (instead of 3x3).
 
 ## Koch Snowflake
 
-This is the well-known (Koch Snowflake)https://en.wikipedia.org/wiki/Koch_snowflake), defined in 1904 by the Swedish mathematican Helge von Koch.
+This is the well-known [Koch Snowflake](https://en.wikipedia.org/wiki/Koch_snowflake), defined in 1904 by the Swedish mathematican Helge von Koch.
 
 ## Spidron hornflake
 
@@ -106,6 +106,14 @@ This fractal type is contributed by Samuel Bizien and Árpád Fekete in 2007.
 
 A simple self-similar fractal contributed by Árpád Fekete.
 
-## Sym. Barnsley
+## Symmetric Barnsley
 
 This is a variant of the Barsnley fractals.
+
+## Clock
+
+A nice simple self-similar fractal, based on Circle 7, but each circle is divided into 12+1 parts in the recursion.
+
+## User
+
+See [User formulas](User-formulas).
