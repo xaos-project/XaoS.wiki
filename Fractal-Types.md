@@ -116,4 +116,4 @@ A nice simple self-similar fractal, based on Circle 7, but each circle is divide
 
 ## User
 
-See [User formulas](User-formulas).
+See [User Formulas](User-formulas).
