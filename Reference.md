@@ -249,10 +249,14 @@ keyboard shortcut | keyword | description
 `SHIFT-N` | `'hornflake` | Spidron Hornflake
 `SHIFT-O` | `'mandel9` | Mandelbrot^9
 `SHIFT-P` | `'beryl` | Beryl
-`SHIFT-Q` | `'goldsier` | Golden Seirpenski
+`SHIFT-Q` | `'goldsier` | Golden Sierpenski
 `SHIFT-R` | `'circle7` | Circle 7
-`SHIFT-S` | `'symbarn` | Sym Barnsley
-`SHIFT-T` | `'user` | User Defined
+`SHIFT-S` | `'clock` | Clock
+`SHIFT-T` | `'symbarn` | Sym Barnsley
+`SHIFT-U` | `'carpet4` | Sierpinski Carpet 4
+`SHIFT-V` | `'user` | User Defined
+
+The keyboard shortcut may vary in different versions of XaoS. Some fractal types are supported only in the newest versions.
 
 **Available as**: command, menu item, command line option
 
